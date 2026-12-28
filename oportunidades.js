@@ -13,10 +13,13 @@
     let quiere = false, espera = 0;
     // La imagen se va recién cuando el video ya tiene un cuadro para mostrar
     video.addEventListener("playing", () => { if (quiere) fondo.classList.add("andando"); });
+    // Si la decodificación falla a mitad de camino vuelve la imagen, y la próxima vez se intenta de nuevo
+    video.addEventListener("error", () => fondo.classList.remove("andando"));
     const usar = (si) => {
       if (si === quiere) return;
       quiere = si;
       clearTimeout(espera);
+      if (si && video.error) video.load();
       if (si) video.play().catch(() => {});              // si el navegador no lo deja, queda la imagen
       else { fondo.classList.remove("andando"); espera = setTimeout(() => video.pause(), 500); }
     };

@@ -59,14 +59,14 @@
 .viaje__solapas button{background:none;border:1.5px solid #000;border-radius:999px;padding:7px clamp(12px,1.25vw,18px);font-size:clamp(15px,1.1vw,16px);font-weight:400;line-height:1.4}
 .viaje__solapas button:hover{background:#fff}
 .viaje__solapas button[aria-selected=true]{background:#000;color:#fff}
-.viaje__parte{width:100%;height:250px;min-height:120px;flex:0 1 auto;overflow-y:auto;font-size:17px;font-weight:400;line-height:1.45;scrollbar-width:thin;scrollbar-color:#000 transparent}
+.viaje__parte{width:100%;height:300px;min-height:120px;flex:0 1 auto;overflow-y:auto;font-size:clamp(20px,1.5vw,23px);font-weight:400;line-height:1.45;scrollbar-width:thin;scrollbar-color:#000 transparent}
 .viaje__parte>p{max-width:38em}
 .viaje :is(.viaje__lazos,.viaje__equipo){display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
-.viaje__lazos button,.viaje__equipo li{width:100%;display:flex;align-items:center;gap:12px;padding:4px;background:none;border:0;border-radius:999px;text-align:left;font-size:14px;font-weight:400;line-height:1.25}
+.viaje__lazos button,.viaje__equipo li{width:100%;display:flex;align-items:center;gap:12px;padding:4px;background:none;border:0;border-radius:999px;text-align:left;font-size:17px;font-weight:400;line-height:1.25}
 .viaje__lazos button:hover{background:#fff}
 .viaje :is(.viaje__lazos,.viaje__equipo) :is(img,.viaje__ini){width:46px;height:46px;flex:none;border-radius:50%;object-fit:cover;object-position:center 30%}
 .viaje__ini{display:grid;place-items:center;background:#fff;font-weight:500}
-.viaje :is(.viaje__lazos,.viaje__equipo) strong{display:block;font-size:16px;font-weight:500}
+.viaje :is(.viaje__lazos,.viaje__equipo) strong{display:block;font-size:19px;font-weight:500}
 .viaje__pie{display:flex;align-items:center;gap:10px}
 .redondo{width:48px;height:48px;border-radius:50%;border:1.5px solid #000;background:none;font-size:20px;line-height:1}
 .redondo:hover{background:#000;color:#fff}
@@ -82,7 +82,7 @@
   .viaje__etapa{position:absolute;left:112px;top:76px;font-size:14px}
   .viaje__que{font-size:17px;line-height:1.35}
   .viaje__solapas button{padding:6px 14px;font-size:15px}
-  .viaje__parte{flex:1 1 0;height:auto;font-size:16px}
+  .viaje__parte{flex:1 1 0;height:auto;font-size:18px}
   .viaje__pie{gap:8px}
   .pista{min-height:4.05em;margin-bottom:14px}
   /* En el grafo el botón de volver va abajo: arriba taparía un proyecto */

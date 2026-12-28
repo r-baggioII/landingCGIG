@@ -64,7 +64,7 @@
   }, { passive: true });
 
   const preparar = () => {
-    viva = !quieto.matches && window.innerHeight >= 520;
+    viva = !quieto.matches && window.innerHeight >= (window.innerWidth >= 700 ? 420 : 520);
     seccion.classList.toggle("apertura--viva", viva);
     if (viva && fija.clientHeight) { medir(); actual = meta(); pintar(actual); }
   };

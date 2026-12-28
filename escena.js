@@ -64,7 +64,7 @@
     const cab = cabecera.offsetHeight, vertical = W < H, base = Math.min(W, H) / 900 * (vertical ? 1.25 : 1);
 
     // Orden: CGIC repetido en filas, arriba y abajo del título
-    const cols = vertical ? 4 : 8, filas = vertical ? 2 : 1, aire = vertical ? 0 : .7, celda = Math.min(W / (cols + aire), 190);
+    const cols = vertical ? 4 : 8, filas = vertical ? 2 : 1, aire = vertical ? 0 : .7, celda = W / (cols + aire);
     const arriba = titulo.offsetTop - titulo.offsetHeight / 2, abajo = arriba + titulo.offsetHeight;
     const alto = Math.min(arriba - cab, H - abajo) / filas;
     const uOrden = Math.min(celda * .62, alto * .66) / PALABRA.alto;
@@ -75,11 +75,11 @@
     };
 
     // Palabra CGIC al centro
-    const anchoP = Math.min(W * (vertical ? .82 : .56), 820), uP = anchoP / PALABRA.ancho, yP = H * .47 + cab * .2;
+    const anchoP = Math.min(W * (vertical ? .82 : .56), Math.max(820, H * 1.15)), uP = anchoP / PALABRA.ancho, yP = H * .47 + cab * .2;
     nombre.style.top = `${yP + PALABRA.alto * uP / 2 + Math.max(24, H * .045)}px`;
 
     // Apertura: la misma palabra, más grande y centrada en la pantalla
-    const anchoA = Math.min(W * (vertical ? .86 : .68), (H - cab) * 1.9, 1100), uA = anchoA / PALABRA.ancho, yA = (H + cab) / 2 - 8;
+    const anchoA = Math.min(W * (vertical ? .86 : .68), (H - cab) * 1.9), uA = anchoA / PALABRA.ancho, yA = (H + cab) / 2 - 8;
 
     // La bajada se lee centrada en su columna y después baja a su lugar
     const subida = texto.offsetHeight / 2 - (bajada.offsetTop - texto.offsetTop + bajada.offsetHeight / 2);
@@ -262,7 +262,7 @@
   const quieto = matchMedia("(prefers-reduced-motion: reduce)");
   const preparar = () => {
     const visible = escena.offsetWidth > 0;
-    viva = !quieto.matches && window.innerHeight >= 520;
+    viva = !quieto.matches && window.innerHeight >= (window.innerWidth >= 700 ? 420 : 520);
     raiz.style.setProperty("--cab", `${cabecera.offsetHeight}px`);
     escena.classList.toggle("escena--viva", viva);
     if (!viva) [titulo, nombre, pista, h1, bajada, botones, ...palabras].forEach((el) => el.removeAttribute("style"));
