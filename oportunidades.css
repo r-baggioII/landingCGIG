@@ -1,0 +1,17 @@
+/* Oportunidades con video de fondo (ver oportunidades.js): imagen fija en reposo, video mientras se señala la tarjeta.
+   Para sumar video a otra tarjeta: clase opp--video y el bloque opp__fondo, igual que en la 1 y la 4. */
+.opp--video{position:relative;isolation:isolate;color:#fff}
+.opp__fondo{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:inherit}
+.opp__fondo :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 50%}
+.opp__fondo video{opacity:0;transition:opacity .5s}
+.opp__fondo.andando video{opacity:1}
+/* Sombra para que el texto se lea sobre cualquier cuadro; se refuerza cuando aparece el texto completo */
+.opp__fondo::before,.opp__fondo::after{content:"";position:absolute;inset:0;z-index:1}
+.opp__fondo::before{background:linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,.12) 34%,rgba(0,0,0,.12) 52%,rgba(0,0,0,.82))}
+.opp__fondo::after{background:linear-gradient(180deg,rgba(0,0,0,0) 14%,rgba(0,0,0,.56) 56%);opacity:0;transition:opacity .45s}
+.opp--video:is(:hover,:focus,:focus-within) .opp__fondo::after{opacity:1}
+@media (max-width:860px){
+  .opp--video{min-height:560px}
+  .opp__fondo::after{opacity:1}
+  .opp--video .btn--amarillo{background:var(--amarillo);border-color:var(--amarillo);color:#000}
+}

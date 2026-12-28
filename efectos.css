@@ -1,0 +1,4 @@
+/* Efectos al hacer scroll (ver efectos.js). Sin JavaScript o con movimiento reducido no se aplica ninguno. */
+.por-ver{opacity:0}
+.crece{will-change:clip-path}
+@media print{.por-ver{opacity:1}}

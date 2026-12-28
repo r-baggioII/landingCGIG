@@ -1,0 +1,63 @@
+/* "¿Por qué existimos?" (ver existimos.js).
+   En pantallas anchas las cifras pasan solas, una por vez. En celular, o con movimiento reducido, son tres tarjetas. */
+.existimos{width:var(--bloque);margin-inline:auto}
+.existimos__panel{background:#000;color:#fff;border-radius:24px;padding:clamp(40px,5vw,72px) clamp(24px,5vw,80px)}
+.existimos__cab{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.existimos__cab .grande{font-weight:300;max-width:30em}
+.dato__detalle{font-size:18px}
+.existimos__datos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.dato{display:flex;flex-direction:column;gap:28px;border:1.5px solid #fff;border-radius:20px;padding:28px 24px}
+/* La figura va en blanco, sola sobre el negro */
+.dato__tarjeta{position:relative;height:260px}
+.dato__tarjeta img{position:absolute;inset:0;margin:auto;width:100%;height:100%;object-fit:contain}
+.dato__txt{display:flex;flex-direction:column;gap:10px}
+.dato__cifra{font-size:clamp(64px,7vw,104px);font-weight:500;line-height:1;letter-spacing:-.03em;color:var(--amarillo);font-variant-numeric:tabular-nums}
+.dato h3{font-size:clamp(26px,2vw,30px);font-weight:600;line-height:1.15;color:var(--amarillo);text-wrap:balance}
+.dato .fuente{margin-top:6px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Slides */
+.existimos--slides .existimos__panel{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;column-gap:clamp(32px,5vw,96px);row-gap:clamp(16px,3vh,40px);min-height:min(100vh - var(--cab) - 28px,900px);padding-block:clamp(28px,5.5vh,64px);overflow:hidden}
+.existimos--slides .t2{font-size:clamp(32px,min(4.4vw,7.2vh),68px)!important}
+.existimos--slides .existimos__cab{gap:clamp(8px,1.6vh,16px)}
+.existimos--slides .existimos__cab .grande{font-size:clamp(18px,min(1.9vw,2.9vh),32px)}
+.existimos--slides :is(.existimos__datos,.dato){display:contents}
+.existimos--slides .dato__txt{grid-area:2/1;align-self:center;gap:clamp(4px,1.1vh,12px)}
+.existimos--slides .dato__txt>*{opacity:0;transform:translateY(28px);transition:opacity .3s,transform .3s}
+.existimos--slides .activo .dato__txt>*{opacity:1;transform:none;transition:opacity .6s,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(.3s + var(--n,0) * .09s)}
+.dato__txt>:nth-child(2){--n:1}.dato__txt>:nth-child(3){--n:2}.dato__txt>:nth-child(4){--n:3}
+.existimos--slides .dato__cifra{font-size:clamp(84px,min(13vw,22vh),260px);margin-left:-.04em}
+.existimos--slides .dato h3{font-size:clamp(25px,min(2.65vw,4.6vh),50px)}
+.existimos--slides .dato__detalle{font-size:clamp(17px,min(1.45vw,2.6vh),24px);max-width:32em}
+/* La silueta se acerca: la que sale crece y se va, la siguiente llega desde adentro */
+.existimos--slides .dato__tarjeta{grid-area:1/2/-1/3;height:auto;min-height:0}
+.existimos--slides .dato__tarjeta img{opacity:0;transform:scale(.3);transition:opacity .4s,transform 1.1s cubic-bezier(.5,0,.2,1)}
+.existimos--slides .pasado .dato__tarjeta img{transform:scale(1.5)}
+.existimos--slides .activo .dato__tarjeta img{opacity:1;transform:none;transition:opacity .6s .2s,transform 1.1s cubic-bezier(.3,.1,.2,1)}
+.existimos__avance{grid-area:3/1;display:flex;align-items:center;gap:8px}
+/* La barra se ve fina, pero el área para tocarla es de 40 px de alto */
+.existimos__barra{position:relative;width:56px;height:40px;padding:0;border:0;background:none}
+.existimos__barra::before,.existimos__barra i{content:"";position:absolute;left:0;right:0;top:18px;height:4px;border-radius:4px;background:#5a5a5a}
+.existimos__barra i{background:var(--amarillo);transform:scaleX(0);transform-origin:left}
+.existimos__barra:hover::before{background:#a0a0a0}
+.existimos__flecha{width:40px;height:40px;padding:0;border:1.5px solid #fff;border-radius:50%;background:none;font-size:18px;line-height:1}
+.existimos__barra+.existimos__flecha{margin-left:12px}
+.existimos__flecha:hover{background:#fff;color:#000}
+.existimos--slides .dato__tarjeta{cursor:pointer}
+.existimos__pausa{width:40px;height:40px;margin-right:8px;border:1.5px solid #fff;border-radius:50%;background:none;display:grid;place-items:center;padding:0}
+.existimos__pausa:hover{background:#fff;color:#000}
+.existimos__pausa::before{content:"";width:10px;height:12px;border:solid currentColor;border-width:0 3px}
+.existimos__pausa.en-pausa::before{width:0;height:0;border-width:7px 0 7px 11px;border-color:transparent currentColor;margin-left:3px}
+
+@media (max-width:860px){
+  .existimos{width:100%}
+  .existimos__panel{border-radius:0;padding:56px 20px}
+  .existimos__datos{grid-template-columns:1fr;gap:16px;margin-top:36px}
+  .dato{padding:20px 20px 28px}
+  .dato__tarjeta{height:300px}
+  .dato__cifra{font-size:clamp(80px,26vw,120px)}
+}
+@media (min-width:600px) and (max-width:860px){
+  .dato{flex-direction:row;align-items:center;gap:40px}
+  .dato__tarjeta{width:260px;height:260px;flex:none}
+}

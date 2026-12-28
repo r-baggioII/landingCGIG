@@ -1,0 +1,282 @@
+/* Escena de inicio: el scroll mueve la animación hacia adelante y hacia atrás.
+   Guion:
+     0. Apertura: el logo CGIC entero sobre negro, sin texto
+     1. "De la crisis": el logo se rompe y sus letras se dispersan
+     2. "a la resiliencia": las letras se ordenan
+     3. Se reúnen y forman CGIC, Centro de Gestión Integral de Crisis
+     4. CGIC se cierra en el isotipo; sus tres círculos son actores, tecnología y territorio
+     5. Queda la portada completa, con el isotipo enmarcado en un cuadrado amarillo
+   Hay dos versiones con el mismo guion: esta dibuja en 2D; con index.html?escena=3d dibuja escena-3d.js. */
+(() => {
+  "use strict";
+  const escena = document.querySelector(".escena");
+  if (!escena) return;
+  const $ = (s) => escena.querySelector(s);
+  const fija = $(".escena__fija"), lienzo = $(".escena__lienzo");
+  const titulo = $(".escena__titulo"), linea2 = $(".escena__l2"), nombre = $(".escena__nombre"), pista = $(".escena__pista");
+  const texto = $(".portada__txt"), h1 = $("h1"), bajada = $(".portada__bajada"), botones = $(".botones"), marco = $(".portada__logo");
+  const cabecera = document.querySelector(".cabecera"), raiz = document.documentElement;
+
+  /* ---------- Marca: medidas tomadas de cgic-negro.svg y cgic-circular.svg ---------- */
+  const NEGRO = "#000", BLANCO = "#fff", AMARILLO = "#FFFF66", ROJO = "#FF4A4A", SALMON = "#FFC4A6", PIEDRA = "#CECEAA", MARRON = "#937A55";
+  const PALABRA = { ancho: 431.43, alto: 127.96, x: [63.84, 199.44, 286.64, 373.83] };   // centros de C, G, I, C
+  const ISOTIPO = { lado: 256.88, x: [69.24, 187.65, 69.24, 187.65], y: [69.24, 69.24, 187.65, 187.65] };
+  const PILARES = [[0, "Actores", SALMON], [1, "Tecnología", PIEDRA], [3, "Territorio", MARRON]];
+
+  // Letras dispersas: x, y (fracción de la pantalla), tamaño y giro. Dejan libre la franja del título.
+  const APAISADO = [
+    [.07, .30, 1.9, 40], [.27, .21, .8, -70], [.41, .21, .9, 35], [.55, .20, .7, 160],
+    [.72, .23, 1.1, -120], [.80, .39, .7, 80], [.86, .57, .8, -50], [.92, .26, 1.6, 200],
+    [.06, .85, 1.6, 100], [.14, .57, .7, 130], [.37, .87, 1.2, 70], [.24, .78, 1.2, -160],
+    [.68, .91, .7, -30], [.59, .80, .9, 20], [.97, .61, 1, -20], [.86, .86, 2.1, 75]];
+  const VERTICAL = [
+    [.08, .20, 2, 40], [.42, .17, 1.2, -70], [.65, .22, 1.3, 35], [.93, .18, 1.8, 160],
+    [.27, .30, .8, -120], [.50, .30, .9, 80], [.75, .32, .8, -50], [.96, .32, .8, 200],
+    [.08, .69, 1.3, -30], [.30, .77, 1.6, 130], [.53, .71, 1.1, 70], [.76, .75, 1.5, -160],
+    [.07, .90, 1.6, 100], [.35, .89, .8, 20], [.63, .88, 1.1, -20], [.95, .90, 1.9, 75]];
+  const COLORES = { 4: ROJO, 9: SALMON, 5: AMARILLO, 11: ROJO, 14: PIEDRA };
+
+  /* ---------- Utilidades ---------- */
+  const tramo = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+  const suave = (k) => k * k * (3 - 2 * k);
+  const paso = (t, a, b) => suave(tramo(t, a, b));
+  const mezcla = (a, b, k) => a + (b - a) * k;
+  // La apertura ocupa el primer tramo del scroll; después t va de 0 a 1 en el resto del guion
+  const APERTURA = .12, tiempo = (avance) => tramo(avance, APERTURA, 1);
+  const TAU = Math.PI * 2, rad = (g) => g * Math.PI / 180;
+
+  // Las palabras de la bajada se encienden una a una
+  bajada.innerHTML = bajada.textContent.trim().split(/\s+/).map((p) => `<span>${p}</span>`).join(" ");
+  const palabras = [...bajada.children];
+  const INICIO_LECTURA = .61, FIN_LECTURA = .80;
+  const momento = (i) => mezcla(INICIO_LECTURA, FIN_LECTURA, i / palabras.length);
+  const pilares = PILARES.map(([pieza, rotulo, color]) => {
+    const i = palabras.findIndex((p) => p.textContent.toLowerCase().startsWith(rotulo.toLowerCase()));
+    return { pieza, rotulo, color, desde: momento(i) };
+  });
+
+  /* ---------- Medidas (se recalculan al cambiar el tamaño) ---------- */
+  let W, H, M = null, viva = false;
+  const medir = () => {
+    W = fija.clientWidth; H = fija.clientHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    lienzo.width = Math.round(W * dpr); lienzo.height = Math.round(H * dpr);
+    const cab = cabecera.offsetHeight, vertical = W < H, base = Math.min(W, H) / 900 * (vertical ? 1.25 : 1);
+
+    // Orden: CGIC repetido en filas, arriba y abajo del título
+    const cols = vertical ? 4 : 8, filas = vertical ? 2 : 1, aire = vertical ? 0 : .7, celda = W / (cols + aire);
+    const arriba = titulo.offsetTop - titulo.offsetHeight / 2, abajo = arriba + titulo.offsetHeight;
+    const alto = Math.min(arriba - cab, H - abajo) / filas;
+    const uOrden = Math.min(celda * .62, alto * .66) / PALABRA.alto;
+    const orden = (i) => {
+      const f = Math.floor(i / cols), inferior = f >= filas;
+      const y0 = inferior ? abajo : cab, y1 = inferior ? H : arriba;
+      return [W / 2 + (i % cols - (cols - 1) / 2 + (i % cols < cols / 2 ? -aire : aire) / 2) * celda, y0 + (y1 - y0) * ((f % filas) + .5) / filas];
+    };
+
+    // Palabra CGIC al centro
+    const anchoP = Math.min(W * (vertical ? .82 : .56), Math.max(820, H * 1.15)), uP = anchoP / PALABRA.ancho, yP = H * .47 + cab * .2;
+    nombre.style.top = `${yP + PALABRA.alto * uP / 2 + Math.max(24, H * .045)}px`;
+
+    // Apertura: la misma palabra, más grande y centrada en la pantalla
+    const anchoA = Math.min(W * (vertical ? .86 : .68), (H - cab) * 1.9), uA = anchoA / PALABRA.ancho, yA = (H + cab) / 2 - 8;
+
+    // La bajada se lee centrada en su columna y después baja a su lugar
+    const subida = texto.offsetHeight / 2 - (bajada.offsetTop - texto.offsetTop + bajada.offsetHeight / 2);
+
+    // Cuadrado amarillo del final, en el lugar que le reserva la portada, y el isotipo dentro
+    const rf = fija.getBoundingClientRect(), r = marco.getBoundingClientRect(), lado = Math.min(r.width, r.height);
+    const cuadrado = { x: r.left - rf.left + (r.width - lado) / 2, y: r.top - rf.top + (r.height - lado) / 2, lado, radio: Math.min(24, lado * .08) };
+    const isotipo = (cx, cy, ancho) => (k) => {
+      const u = ancho / ISOTIPO.lado;
+      return { x: cx + (ISOTIPO.x[k] - ISOTIPO.lado / 2) * u, y: cy + (ISOTIPO.y[k] - ISOTIPO.lado / 2) * u, u, giro: 0 };
+    };
+    const final = isotipo(cuadrado.x + lado / 2, cuadrado.y + lado / 2, lado * .7);
+    // Mientras se lee la bajada el isotipo va más grande: todavía no hay cuadrado ni título
+    const techo = texto.offsetTop + bajada.offsetTop - texto.offsetTop + subida;
+    const libre = Math.min(techo - cab - 40, W * .74, 460);
+    const lectura = vertical || W <= 860 ? isotipo(W / 2, (cab + techo) / 2, libre) : isotipo(cuadrado.x + lado / 2, cuadrado.y + lado / 2, lado * .92);
+
+    M = {
+      piezas: (vertical ? VERTICAL : APAISADO).map(([x, y, s, giro], i) => {
+        const k = i % 4, [ox, oy] = orden(i);
+        return {
+          k, color: COLORES[i] || BLANCO,
+          entero: { x: (W - anchoA) / 2 + PALABRA.x[k] * uA, y: yA, u: uA, giro: 0 },
+          disperso: { x: x * W, y: y * H, u: s * base, giro: rad(giro) },
+          orden: { x: ox, y: oy, u: uOrden, giro: 0 },
+          palabra: { x: (W - anchoP) / 2 + PALABRA.x[k] * uP, y: yP, u: uP, giro: 0 },
+          lectura: lectura(k), final: final(k),
+        };
+      }),
+      centro: { x: W / 2, y: yP }, apertura: { x: W / 2, y: yA }, cuadrado, subida,
+    };
+  };
+
+  /* ---------- Guion: qué hay en pantalla en el momento t ---------- */
+  const alcance = (c) => Math.hypot(Math.max(c.x, W - c.x), Math.max(c.y, H - c.y)) + 2;
+  const entre = (a, b, k) => ({ x: mezcla(a.x, b.x, k), y: mezcla(a.y, b.y, k), u: mezcla(a.u, b.u, k), giro: mezcla(a.giro, b.giro, k) });
+
+  const cuadroDe = (avance) => {
+    const t = tiempo(avance), romper = paso(avance, .006, APERTURA);
+    const ordenar = paso(t, .015, .19), reunir = paso(t, .26, .40), aIsotipo = paso(t, .52, .61), encuadre = paso(t, .82, .90);
+    const c = { t, W, H, romper, apertura: M.apertura, ordenar, reunir, aIsotipo, encuadre, cierre: paso(t, .55, .64), cuadrado: M.cuadrado, pilares: [], amarillo: null };
+    if (reunir < 1) {
+      c.piezas = M.piezas.map((p) => ({ k: p.k, color: p.color, ...entre(entre(entre(p.entero, p.disperso, romper), p.orden, ordenar), p.palabra, reunir) }));
+      if (!romper) c.piezas.length = 4;              // todavía hay un solo logo
+      c.blanco = { ...M.centro, r: alcance(M.centro) * tramo(t, .315, .40) ** 1.6 };
+      return c;
+    }
+    c.blanco = { ...M.centro, r: 1e5 };
+    const [base] = M.piezas, estados = M.piezas.slice(0, 4).map((p) => entre(p.palabra, p.lectura, aIsotipo));
+    // La fila de abajo primero baja y recién después se acomoda, para no cruzarse con la de arriba
+    [2, 3].forEach((k) => {
+      const { palabra: a, lectura: b } = M.piezas[k];
+      const bajar = 136 * estados[k].u * paso(t, .485, .54);
+      estados[k].y = estados[0].y + mezcla(bajar, b.y - base.lectura.y, paso(t, .56, .62));
+      estados[k].x = mezcla(a.x, b.x, paso(t, .525, .61));
+    });
+    c.piezas = estados.map((e, k) => ({ k, color: NEGRO, ...entre(e, M.piezas[k].final, encuadre) }));
+    c.pilares = pilares.map((p) => ({ ...p, k: paso(t, p.desde - .005, p.desde + .025) })).filter((p) => p.k > 0);
+    // El amarillo sale del círculo chico y se detiene en el borde del cuadrado
+    const a = tramo(t, .862, .925) ** 1.5, { x, y, lado } = M.cuadrado, o = c.piezas[2];
+    if (a > 0) c.amarillo = { x: o.x, y: o.y, r: mezcla(14 * o.u, Math.hypot(Math.max(o.x - x, x + lado - o.x), Math.max(o.y - y, y + lado - o.y)) + 2, a) };
+    return c;
+  };
+
+  /* ---------- Dibujo en 2D ---------- */
+  const dibujo2D = () => {
+    const ctx = lienzo.getContext("2d");
+    // cierre: 0 = letra, 1 = círculo del isotipo
+    const pieza = (k, e, cierre, color) => {
+      ctx.save();
+      ctx.translate(e.x, e.y); ctx.rotate(e.giro); ctx.scale(e.u, e.u);
+      ctx.fillStyle = ctx.strokeStyle = color;
+      if (k === 2) {                                   // I → círculo chico
+        const w = mezcla(19.55, 68.1, cierre), h = mezcla(124.34, 68.1, cierre), hueco = 14 * cierre;
+        ctx.beginPath();
+        ctx.roundRect(-w / 2, -h / 2, w, h, w / 2 * cierre);
+        if (hueco > .2) { ctx.moveTo(hueco, 0); ctx.arc(0, 0, hueco, 0, TAU, true); }
+        ctx.fill("evenodd");
+      } else {                                         // C y G → círculos grandes
+        const r = mezcla(53.67, 59.2, cierre), abierto = 1 - cierre;
+        ctx.lineWidth = mezcla(20.33, 20.07, cierre);
+        ctx.beginPath();
+        if (k === 1) ctx.arc(0, 0, r, 0, TAU - rad(43.2) * abierto);
+        else ctx.arc(0, 0, r, rad(27.5) * abierto, TAU - rad(25.6) * abierto);
+        if (cierre >= .999) ctx.closePath();
+        ctx.stroke();
+        if (k === 1 && abierto > .01) {                // travesaño de la G
+          const x = mezcla(50, -4.3, abierto);
+          ctx.fillRect(x, -6.78, 63.4 - x, 20.99);
+        }
+      }
+      ctx.restore();
+    };
+    const disco = (x, y, r, color) => { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, Math.max(0, r), 0, TAU); ctx.fill(); };
+
+    return {
+      medir: () => ctx.setTransform(lienzo.width / W, 0, 0, lienzo.height / H, 0, 0),
+      pintar: (c) => {
+        const { x, y, r } = c.blanco;
+        ctx.fillStyle = r >= 1e5 ? BLANCO : NEGRO; ctx.fillRect(0, 0, W, H);
+        if (c.reunir < 1) {
+          const orden = [...c.piezas].reverse();     // las blancas quedan encima de las de color
+          orden.forEach((p) => pieza(p.k, p, 0, p.color));
+          if (r > 0) {                               // dentro del blanco, las letras pasan a negro
+            ctx.save();
+            ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.clip();
+            ctx.fillStyle = BLANCO; ctx.fillRect(0, 0, W, H);
+            orden.forEach((p) => pieza(p.k, p, 0, NEGRO));
+            ctx.restore();
+          }
+          return;
+        }
+        c.pilares.forEach((p) => {
+          const e = c.piezas[p.pieza], o = p.k * (1 - c.encuadre);
+          disco(e.x, e.y, 59.2 * e.u * o, p.color);
+          ctx.globalAlpha = tramo(o, .6, 1);
+          ctx.fillStyle = NEGRO; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.font = `500 ${49.17 * e.u * .33}px Outfit, Arial, sans-serif`;
+          ctx.fillText(p.rotulo, e.x, e.y + 1);
+          ctx.globalAlpha = 1;
+        });
+        if (c.amarillo) {
+          const q = c.cuadrado;
+          ctx.save();
+          ctx.beginPath(); ctx.roundRect(q.x, q.y, q.lado, q.lado, q.radio); ctx.clip();
+          disco(c.amarillo.x, c.amarillo.y, c.amarillo.r, AMARILLO);
+          ctx.restore();
+        }
+        c.piezas.forEach((p) => pieza(p.k, p, c.cierre, NEGRO));
+      },
+    };
+  };
+
+  // Si se pide la versión 3D y el navegador no puede con ella, queda la 2D
+  const quiere3D = new URLSearchParams(location.search).get("escena") === "3d";
+  const dibujo = (quiere3D && window.CGIC_ESCENA_3D?.(lienzo, () => { if (viva && M) { dibujo.medir(); pintar(actual); } })) || dibujo2D();
+
+  const pintar = (avance) => {
+    const t = tiempo(avance), llegaTitulo = paso(avance, .062, .105);
+    dibujo.pintar(cuadroDe(avance));
+
+    /* Textos */
+    const ver = (el, o, y = 0) => { el.style.opacity = o; el.style.transform = y ? `translateY(${y}px)` : ""; el.style.visibility = o > 0 ? "" : "hidden"; };
+    const sale = paso(t, .255, .305);
+    ver(titulo, llegaTitulo * (1 - sale), 28 * (1 - llegaTitulo) - sale * H * .08);
+    linea2.style.clipPath = `inset(-10% ${100 - 100 * paso(t, .09, .18)}% -10% 0)`;
+    ver(pista, 1 - tramo(avance, .006, .035));
+    ver(nombre, Math.min(tramo(t, .395, .425), 1 - tramo(t, .46, .485)), mezcla(18, 0, paso(t, .395, .425)));
+
+    // El contenido real no se oculta a los lectores de pantalla: solo cambia su opacidad
+    const llega = paso(t, .875, .945), poner = (el, o, y) => { el.style.opacity = o; el.style.transform = y ? `translateY(${y}px)` : ""; };
+    poner(h1, llega, 24 * (1 - llega));
+    poner(botones, llega, 24 * (1 - llega));
+    botones.style.pointerEvents = llega > .5 ? "" : "none";
+    poner(bajada, paso(t, .575, .61), M.subida * (1 - paso(t, .82, .90)));
+    palabras.forEach((p, i) => { p.style.opacity = mezcla(.22, 1, tramo(t, momento(i) - .008, momento(i) + .008)); });
+  };
+
+  /* ---------- Scroll ---------- */
+  let actual = 0, cuadro = 0, antes = 0;
+  const meta = () => { const r = escena.getBoundingClientRect(); return tramo(-r.top, 0, r.height - H); };
+  const estadoCabecera = () => {
+    const visible = viva && escena.offsetHeight > 0 && escena.getBoundingClientRect().bottom >= H - 1;
+    raiz.classList.toggle("sobre-escena", visible);
+    raiz.classList.toggle("en-negativo", visible && tiempo(actual) < .405);
+  };
+  const avanzar = (ahora) => {
+    const m = meta(), dt = Math.min(64, ahora - antes || 16);
+    antes = ahora;
+    actual += (m - actual) * (1 - Math.exp(-dt / 95));      // sigue al scroll con un poco de inercia
+    if (Math.abs(m - actual) < .0002) actual = m;
+    pintar(actual); estadoCabecera();
+    cuadro = actual === m ? 0 : requestAnimationFrame(avanzar);
+  };
+  const alMover = () => {
+    if (!viva || !fija.clientHeight) return;
+    if (!cuadro) { antes = performance.now(); cuadro = requestAnimationFrame(avanzar); }
+  };
+
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)");
+  const preparar = () => {
+    const visible = escena.offsetWidth > 0;
+    viva = !quieto.matches && window.innerHeight >= (window.innerWidth >= 700 ? 420 : 520);
+    raiz.style.setProperty("--cab", `${cabecera.offsetHeight}px`);
+    escena.classList.toggle("escena--viva", viva);
+    if (!viva) [titulo, nombre, pista, h1, bajada, botones, ...palabras].forEach((el) => el.removeAttribute("style"));
+    else if (visible) { medir(); dibujo.medir(); actual = meta(); pintar(actual); }
+    estadoCabecera();
+  };
+  window.addEventListener("scroll", alMover, { passive: true });
+  quieto.addEventListener("change", preparar);
+  new ResizeObserver(preparar).observe(fija);          // también avisa al entrar o salir de Inicio
+  window.addEventListener("resize", preparar);
+  document.fonts?.ready.then(preparar);
+  // Con teclado, al llegar a los botones la escena va a su final
+  botones.addEventListener("focusin", () => {
+    if (viva && meta() < .95) window.scrollTo(0, escena.offsetTop + escena.offsetHeight - H);
+  });
+  preparar();
+})();
