@@ -22,6 +22,8 @@
   <link rel="stylesheet" href="red.css">
   <link rel="stylesheet" href="oportunidades.css">
   <link rel="stylesheet" href="filas.css">
+  <link rel="stylesheet" href="trayecto.css">
+  <link rel="stylesheet" href="antecedentes.css">
   <link rel="stylesheet" href="efectos.css">
 </head>
 <body>
@@ -277,35 +279,55 @@
 
     <!-- ======== ANTECEDENTES ======== -->
     <div data-vista="antecedentes" hidden>
-      <section class="wrap intro">
-        <p class="etiqueta">Antecedentes</p>
-        <h1 tabindex="-1">Trayectoria, <b>informes y logros</b></h1>
-        <p>El recorrido de CGIC y el lugar donde reunimos los informes de proceso, los logros y los recursos que producimos.</p>
+      <!-- La trayectoria es una sola línea que avanza con el scroll y rodea cada antecedente (ver trayecto.js) -->
+      <section class="trayecto">
+        <div class="trayecto__fija">
+          <div class="trayecto__pista">
+            <svg class="trayecto__linea" aria-hidden="true"></svg>
+            <div class="trayecto__intro">
+              <p class="etiqueta">Antecedentes</p>
+              <h1 tabindex="-1">Trayectoria, <b>informes y logros</b></h1>
+              <p class="trayecto__bajada">El recorrido de CGIC y el lugar donde reunimos los informes de proceso, los logros y los recursos que producimos.</p>
+              <a class="btn btn--borde" href="#documentos" data-ancla>Ir a los documentos ↓</a>
+            </div>
+            <h2 class="oculto">Línea del tiempo</h2>
+            <ol class="hitos" id="hitos"></ol>
+          </div>
+        </div>
       </section>
-      <section class="wrap seccion seccion--corta">
-        <h2 class="t3">Línea del tiempo</h2>
-        <ol class="hitos" id="hitos"></ol>
-      </section>
-      <section class="fondo-piedra">
+      <section class="fondo-piedra" id="documentos" tabindex="-1">
         <div class="wrap seccion">
           <p class="etiqueta">Documentos</p>
           <h2 class="t2">Informes, logros y <b>recursos</b></h2>
           <div class="filtros" id="docs-filtros" role="group" aria-label="Tipo de documento">
             <button type="button" data-v="informes">Informes de proceso</button><button type="button" data-v="logros">Logros</button><button type="button" data-v="recursos">Recursos</button>
           </div>
-          <ul class="docs" id="docs" aria-live="polite"></ul>
+          <div class="archivo">
+            <ul class="docs" id="docs" aria-live="polite"></ul>
+            <div class="mesa" id="docs-mesa" aria-hidden="true"></div>
+          </div>
         </div>
       </section>
       <section class="wrap seccion">
         <p class="etiqueta">Resultados</p>
         <h2 class="t2">Impacto en nuestro <b>primer año</b></h2>
-        <div class="resultados">
-          <div><strong>28</strong>instituciones articuladas</div>
-          <div><strong>135</strong>personas alcanzadas</div>
-          <div><strong>21</strong>personas en el equipo</div>
-          <div><strong>+AR$9M</strong>gestionados</div>
-        </div>
+        <!-- --v: valor de cada barra; --max: el valor más alto, que marca el largo total. Los pesos van aparte: no se comparan con personas (ver antecedentes.js) -->
+        <ul class="resultados" style="--max:135">
+          <li style="--v:28"><span class="barra"></span><p><strong>28</strong> instituciones articuladas</p></li>
+          <li style="--v:135"><span class="barra"></span><p><strong>135</strong> personas alcanzadas</p></li>
+          <li style="--v:21"><span class="barra"></span><p><strong>21</strong> personas en el equipo</p></li>
+          <li class="resultados__fondos"><p><strong>+AR$9M</strong> gestionados</p></li>
+        </ul>
       </section>
+      <dialog class="visor" aria-label="Fotos del antecedente">
+        <figure><img alt=""><figcaption></figcaption></figure>
+        <div class="visor__controles">
+          <button type="button" class="redondo" data-paso="-1" aria-label="Foto anterior">←</button>
+          <span class="visor__cuenta"></span>
+          <button type="button" class="redondo" data-paso="1" aria-label="Foto siguiente">→</button>
+          <button type="button" class="visor__cerrar">Cerrar</button>
+        </div>
+      </dialog>
     </div>
 
     <!-- ======== QUIÉNES SOMOS ======== -->
@@ -360,16 +382,18 @@
       <div class="pie__cols">
         <div><img src="assets/logos/cgic-blanco.svg" alt="CGIC" width="140" height="42"><p>Soluciones situadas, replicables y con impacto territorial.</p></div>
         <nav aria-label="Secciones"><h2 class="rotulo">Secciones</h2><a href="#inicio">Inicio</a><a href="#proyectos">Proyectos</a><a href="#antecedentes">Antecedentes</a><a href="#quienes-somos">Quiénes somos</a><a href="#noticias">Noticias</a><a href="#sumate">Sumate</a></nav>
-        <address><h2 class="rotulo">Contacto</h2><a href="mailto:cgic.argentina@gmail.com">cgic.argentina@gmail.com</a><a href="tel:+5492616327027">+54 9 261 6327027</a><a href="https://www.instagram.com/cgic.argentina/" target="_blank" rel="noopener">@cgic.argentina</a><a href="https://linkedin.com/company/centro-de-gestion-integral-de-crisis-cgic" target="_blank" rel="noopener">LinkedIn</a></address>
+        <address><h2 class="rotulo">Contacto</h2>
+          <a href="mailto:cgic.argentina@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 7 9 6.5L21 7"/></svg><span>cgic.argentina@gmail.com</span></a>
+          <a href="https://wa.me/5492616327027" target="_blank" rel="noopener" aria-label="WhatsApp: +54 9 261 6327027"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span>+54 9 261 6327027</span></a>
+          <a href="https://www.instagram.com/cgic.argentina/" target="_blank" rel="noopener" aria-label="Instagram: @cgic.argentina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" stroke="none"/></svg><span>@cgic.argentina</span></a>
+          <a href="https://linkedin.com/company/centro-de-gestion-integral-de-crisis-cgic" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="3.6" cy="3.6" r="2.5"/><path d="M1.5 8.2h4.2V22H1.5zM8.6 8.2h4v1.9c.7-1.2 2.1-2.2 4.2-2.2 4.3 0 5.4 2.7 5.4 6.6V22H18v-6.8c0-1.9-.3-3.5-2.4-3.5s-2.8 1.5-2.8 3.4V22H8.6z"/></svg><span>LinkedIn</span></a>
+        </address>
       </div>
-      <div class="pie__legal"><span>© 2026 CGIC — Centro de Gestión Integral de Crisis</span>
-        <div class="pie__redes">
-          <a href="https://www.instagram.com/cgic.argentina/" target="_blank" rel="noopener" aria-label="Instagram de CGIC"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" stroke="none"/></svg></a>
-          <a href="https://linkedin.com/company/centro-de-gestion-integral-de-crisis-cgic" target="_blank" rel="noopener" aria-label="LinkedIn de CGIC"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="3.6" cy="3.6" r="2.5"/><path d="M1.5 8.2h4.2V22H1.5zM8.6 8.2h4v1.9c.7-1.2 2.1-2.2 4.2-2.2 4.3 0 5.4 2.7 5.4 6.6V22H18v-6.8c0-1.9-.3-3.5-2.4-3.5s-2.8 1.5-2.8 3.4V22H8.6z"/></svg></a>
-        </div>
-      </div>
+      <div class="pie__legal"><span>© 2026 CGIC — Centro de Gestión Integral de Crisis</span></div>
     </div>
   </footer>
+
+  <a class="whatsapp" href="https://wa.me/5492616327027" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 
   <script src="data.js"></script>
   <script src="scripts.js"></script>
@@ -382,6 +406,8 @@
   <script src="existimos.js"></script>
   <script src="etapas.js"></script>
   <script src="filas.js"></script>
+  <script src="trayecto.js"></script>
+  <script src="antecedentes.js"></script>
   <script src="efectos.js"></script>
 </body>
 </html>

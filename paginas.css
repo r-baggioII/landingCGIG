@@ -14,8 +14,7 @@ main{--radio:24px;--suave:color-mix(in srgb,var(--gris) 50%,#fff)}
 .micelio::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--rojo)}
 .micelio img{mix-blend-mode:multiply}
 
-/* Fotos y noticias */
-.hito__fotos>*{border-radius:14px}
+/* Noticias */
 .noticia{border-top:0;padding-top:0}
 .noticia__img{border-radius:var(--radio);padding:20px}
 [data-vista="inicio"] .fondo-piedra+.seccion{padding-top:16px}

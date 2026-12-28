@@ -2,8 +2,7 @@
    - los textos y tarjetas suben y aparecen al entrar en pantalla, una sola vez;
    - los bloques de color se abren hasta ocupar todo el ancho;
    - el propósito se enciende palabra por palabra;
-   - la foto de "¿Qué es CGIC?" se desplaza dentro de su marco;
-   - la línea del tiempo se pinta a medida que se recorre. */
+   - la foto de "¿Qué es CGIC?" se desplaza dentro de su marco. */
 (() => {
   "use strict";
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
@@ -14,7 +13,7 @@
   /* ---------- Aparecer ---------- */
   const APARECEN = [
     ".seccion>:is(.etiqueta,.t2,.t3,.grande,.bajada,.link,.botones)", ".que-es>*>*", ".que-es>img", ".sumate>*>*", ".existimos__cab>*",
-    ".etapa", ".grilla>*", ".lineas>div", ".hito", ".docs>li", ".noticia", ".opp", ".aliados__cab>*", ".resultados>*", ".micelio",
+    ".etapa", ".grilla>*", ".lineas>div", ".docs>li", ".noticia", ".opp", ".aliados__cab>*", ".micelio",
   ].join(",");
   const vistos = new WeakSet();
   const revelar = (el, orden = 0) => {
@@ -68,7 +67,6 @@
     }
     r = foto.getBoundingClientRect();
     if (cerca(r)) foto.style.objectPosition = `50% ${100 - 70 * tramo(r.top, H, -r.height)}%`;
-    $$(".hito__cuerpo").forEach((c) => { const q = c.getBoundingClientRect(); if (q.height) c.style.setProperty("--avance", tramo(H * .62, q.top, q.bottom).toFixed(3)); });
   };
   const pedir = () => { if (!pedido) pedido = requestAnimationFrame(mover); };
   window.addEventListener("scroll", pedir, { passive: true });

@@ -1,0 +1,116 @@
+/* Antecedentes, línea del tiempo (ver trayecto.js).
+   Una sola línea recorre la página, rodea cada antecedente como los anillos del isotipo y termina dibujándolo.
+   En pantallas anchas avanza de costado con el scroll. En celular baja, de un lado al otro.
+   Con movimiento reducido queda en vertical y ya dibujada. */
+.trayecto{--trazo:clamp(8px,.85vw,13px);--aire:120px;position:relative}
+.trayecto__fija{position:relative;overflow:hidden;overflow:clip}
+.trayecto__pista{position:relative;max-width:calc(var(--tope) + 2 * var(--margen));margin-inline:auto;padding:64px var(--margen) 24px}
+.trayecto__linea{position:absolute;z-index:2;left:0;top:0;overflow:visible;fill:none;stroke:var(--rojo);stroke-width:var(--trazo);stroke-linecap:round;pointer-events:none}
+.trayecto__intro{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.trayecto__bajada{font-size:var(--texto-1);line-height:1.4;max-width:27em}
+
+/* Antecedente: el círculo y su texto */
+.hitos{display:flex;flex-direction:column;margin-top:56px}
+.hito{display:flex;gap:calc(min(40vw,440px)*.34);align-items:center;padding-bottom:var(--aire)}
+.hito:last-child{padding-bottom:48px}
+.hito--der{flex-direction:row-reverse}
+.anillo{--d:min(40vw,440px);position:relative;flex:none;width:var(--d);height:var(--d)}
+.anillo--fecha{--d:min(34vw,300px)}
+.anillo__foto{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:50%;overflow:hidden;background:var(--amarillo)}
+.anillo img{width:100%;height:100%;object-fit:cover;object-position:var(--encuadre,50% 50%)}
+.anillo__foto img{scale:1.12;transition:scale .7s cubic-bezier(.2,.7,.2,1)}
+.anillo--fecha .anillo__foto{display:grid;place-items:center}
+.hito__fecha{font-size:clamp(44px,4.4vw,70px);font-weight:300;line-height:1;letter-spacing:-.025em;white-space:nowrap}
+.anillo--fecha .hito__fecha{font-size:calc(var(--d)*.2);line-height:1.02;text-align:center;white-space:pre-line}
+.hito__txt{width:clamp(310px,26vw,450px);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.hito h3{font-size:clamp(24px,1.95vw,32px);font-weight:500;line-height:1.18;letter-spacing:-.008em;text-wrap:balance}
+.hito__txt .hito__fecha{margin-bottom:8px}
+.hito__txt>p:not(.hito__fecha){font-size:clamp(18px,1.4vw,23px);line-height:1.45}
+.hito__ver{background:none;border:0;padding:6px 0;font-size:16px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
+.hito__ver:hover{text-decoration-thickness:2px}
+
+/* Las otras fotos: círculos chicos sueltos, como el del isotipo */
+.satelite{position:absolute;z-index:3;padding:0;border:0;border-radius:50%;overflow:hidden;background:var(--gris);width:calc(var(--d)*.3);height:calc(var(--d)*.3)}
+.satelite+.satelite{width:calc(var(--d)*.2);height:calc(var(--d)*.2)}
+.satelite img{transition:scale .5s cubic-bezier(.2,.7,.2,1)}
+.hito--der .satelite{left:-24%;top:0}
+.hito--der .satelite+.satelite{left:-27%;top:35%}
+.hito--izq .satelite{left:94%;top:70%}
+.hito--izq .satelite+.satelite{left:107%;top:45%}
+@media (hover:hover){
+  .anillo:has(.anillo__foto:hover) .anillo__foto img{scale:1.2}
+  .satelite:hover img{scale:1.14}
+}
+
+/* Último tramo: tres anillos, uno por plan, y el círculo chico de Micelio */
+.anillo--planes{--d:min(46vw,440px)}
+.anillo--planes svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.anillo--planes circle{transform-box:fill-box;transform-origin:center;scale:var(--k,1)}
+.anillo--planes text{font-size:.24px;font-weight:500;text-anchor:middle;dominant-baseline:central;opacity:var(--k,1)}
+.anillo--planes .micelio-punto text{font-size:.2px}
+
+/* Con movimiento: el texto entra cuando la línea llega */
+.trayecto--viva .hito__txt>*{transition:opacity .6s,translate .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--n,0)*70ms)}
+.hito__txt>:nth-child(2){--n:1}.hito__txt>:nth-child(3){--n:2}.hito__txt>:nth-child(4){--n:3}
+.trayecto--viva .hito:not(.visto) .hito__txt>*{opacity:0;translate:0 26px}
+.trayecto--viva .anillo__foto img{translate:0 calc(var(--p,0)*4%)}
+.trayecto--viva .satelite{transition:transform .7s cubic-bezier(.3,1.35,.5,1)}
+.trayecto--viva .satelite+.satelite{transition-delay:.09s}
+.trayecto--viva .hito:not(.cerrado) .satelite{transform:scale(0)}
+.trayecto--viva .micelio-punto{transform-box:fill-box;transform-origin:center;transition:scale .6s cubic-bezier(.3,1.35,.5,1)}
+.trayecto--viva .hito:not(.cerrado) .micelio-punto{scale:0}
+
+/* De costado. --alto: la pantalla sin la cabecera. La línea va por abajo en un antecedente y por arriba en el siguiente. */
+.trayecto--fija{--alto:calc(100vh - var(--cab,93px));--alto:calc(100svh - var(--cab,93px));--borde:max(var(--margen),(100vw - var(--tope)) / 2);--sube:calc(var(--alto)*.12);--baja:calc(var(--alto)*.09)}
+.trayecto--fija .trayecto__fija{position:sticky;top:var(--cab,93px);height:var(--alto)}
+.trayecto--fija .trayecto__pista{display:flex;width:max-content;max-width:none;height:100%;margin:0;padding:0 var(--borde) 0 0;will-change:transform}
+.trayecto--fija .trayecto__intro{width:50vw;padding:0 0 calc(var(--sube) + 20px) var(--borde);justify-content:center;gap:clamp(14px,2.6vh,26px)}
+[data-vista="antecedentes"] .trayecto--fija h1{font-size:clamp(38px,min(5.3vw,11vh),92px)}
+.trayecto--fija .trayecto__bajada{font-size:clamp(18px,min(1.75vw,3vh),29px)}
+.trayecto--fija .hitos{flex-direction:row;margin:0}
+.trayecto--fija .hito{position:relative;flex-direction:row;height:100%;padding:0;gap:clamp(32px,4vw,64px);margin-left:clamp(150px,13.5vw,250px);align-items:flex-end}
+.trayecto--fija .hito:first-child{margin-left:max(2vw,(50vw - min(var(--alto)*.62,36vw)) / 2)}
+.trayecto--fija .hito--alto{align-items:flex-start}
+.trayecto--fija .anillo{--d:min(calc(var(--alto)*.62),36vw)}
+.trayecto--fija .anillo--fecha{--d:min(calc(var(--alto)*.42),25vw)}
+.trayecto--fija .anillo--planes{--d:min(calc(var(--alto)*.72),42vw)}
+.trayecto--fija .hito--bajo .anillo{margin-bottom:var(--sube)}
+.trayecto--fija .hito--alto .anillo{margin-top:var(--baja)}
+.trayecto--fija .hito--bajo .hito__txt{margin-bottom:calc(var(--sube) + clamp(24px,4vh,44px))}
+.trayecto--fija .hito--alto .hito__txt{margin-top:calc(var(--baja) + clamp(24px,4vh,44px))}
+.trayecto--fija .hito--planes .hito__txt{align-self:center;margin:0}
+.trayecto--fija .anillo__foto img{translate:calc(var(--p,0)*4%) 0}
+/* Pegados al círculo grande, para no pisar el texto en ninguna pantalla */
+.trayecto--fija .hito--bajo .satelite{left:79%;top:-18%}
+.trayecto--fija .hito--bajo .satelite+.satelite{left:52%;top:-21%}
+.trayecto--fija .hito--alto .satelite{left:79%;top:88%}
+.trayecto--fija .hito--alto .satelite+.satelite{left:52%;top:101%}
+
+@media (max-width:767px){
+  .trayecto{--aire:104px}
+  .trayecto__pista{padding-top:40px}
+  .hitos{margin-top:40px}
+  .hito,.hito--der{flex-direction:column;align-items:flex-start;gap:26px}
+  .hito--der .anillo{align-self:flex-end}
+  .anillo{--d:min(70vw,420px)}
+  .anillo--fecha{--d:min(56vw,260px)}
+  .anillo--planes{--d:min(82vw,380px)}
+  .hito__txt{width:100%;padding-left:28px}
+  .hito--der .hito__txt{padding:0 28px 0 0}
+  .hito--planes .hito__txt{padding-left:0}
+  .hito__txt .hito__fecha{font-size:clamp(44px,13.5vw,58px)}
+}
+
+/* Una foto se abre desde su círculo hasta ocupar la pantalla */
+.visor{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:clamp(20px,4vw,56px);background:#000;color:#fff;overflow:hidden;touch-action:pinch-zoom;overscroll-behavior:contain}
+.visor[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+.visor::backdrop{background:none}
+.visor figure{margin:0;min-height:0;display:flex;flex-direction:column;align-items:center;gap:16px}
+.visor img{min-height:0;max-width:100%;max-height:calc(100vh - 220px);max-height:calc(100svh - 220px);width:auto;height:auto;border-radius:20px}
+.visor figcaption{font-size:18px;line-height:1.35;text-align:center;text-wrap:balance}
+.visor__controles{display:flex;align-items:center;gap:14px;font-size:16px;font-variant-numeric:tabular-nums}
+.visor .redondo,.visor__cerrar{border:1.5px solid #fff;background:none;color:#fff}
+.visor__cerrar{height:48px;border-radius:999px;padding:0 24px;margin-left:10px}
+.visor :is(.redondo,.visor__cerrar):hover{background:#fff;color:#000}
+.visor--una :is(.redondo,.visor__cuenta){display:none}
+

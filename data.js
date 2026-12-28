@@ -115,7 +115,10 @@ const CONEXIONES = [
   ["micelio", "armar", "Equipamiento para instituciones", "Armar Hogar provee equipamiento modular a las instituciones que Micelio fortalece."]
 ];
 
-/* fotos: [archivo en assets/fotos/ (sin extensión), texto alternativo]. Si un hito no tiene fotos, no se ofrece la galería. */
+/* Línea del tiempo (ver trayecto.js).
+   fotos: [archivo en assets/fotos/ (sin extensión), texto alternativo, encuadre dentro del círculo (opcional, "50% 50%" si no se indica)].
+   La primera foto va en el círculo grande y las demás, hasta dos, en los chicos.
+   Un hito sin fotos muestra su fecha dentro de un círculo amarillo. figura: "planes" dibuja el isotipo; va en el último. */
 const HITOS = [
   { fecha: "2020–2025", titulo: "Primeras subvenciones y trabajo territorial", texto: "Dos subvenciones para el desarrollo de proyectos. Para sostener la estructura, talleres y cine-debates.",
     fotos: [["hito-cinedebate-1", "Equipo organizador del cine-debate"], ["hito-cinedebate-2", "Participantes del cine-debate al aire libre"], ["hito-taller-hub", "Mesa de trabajo en un taller"]] },
@@ -123,29 +126,30 @@ const HITOS = [
     fotos: [["hito-refugio-2", "Render del refugio bioclimático, vista exterior con invernadero"], ["hito-refugio-5", "Render del interior del refugio bioclimático"], ["hito-refugio-6", "Render del refugio bioclimático frente a la cordillera"]] },
   { fecha: "Antecedente", titulo: "Diagnóstico de incendios en Luján de Cuyo", texto: "Concluyó que el municipio tiene buenas herramientas de alerta temprana pero faltan estrategias preventivas con la comunidad. Derivó en un ciclo de formación para que la ciudadanía lea su territorio y sepa actuar.",
     fotos: [["hito-incendios-1", "Equipo de CGIC en una mesa de trabajo"], ["hito-incendios-2", "Equipo del proyecto con el certificado del fondo de acción climática"]] },
-  { fecha: "Mayo 2026", reciente: true, titulo: "Smart City Expo Santiago del Estero", texto: "CGIC presenta su trabajo en resiliencia territorial y soluciones basadas en la naturaleza." },
-  { fecha: "Ago–sep 2026", reciente: true, titulo: "Convocatorias de financiamiento", texto: "Postulaciones al Fondo Juvenil de Acción Climática en Ciudad de Mendoza, Godoy Cruz y Luján de Cuyo, y al concurso Banco Tu Futuro." },
-  { fecha: "Nov 2026", reciente: true, titulo: "Los proyectos se ordenan en tres planes", texto: "Prevenir, Gestionar y Recuperar, más el programa transversal Micelio." }
+  { fecha: "Mayo 2026", titulo: "Smart City Expo Santiago del Estero", texto: "CGIC presenta su trabajo en resiliencia territorial y soluciones basadas en la naturaleza." },
+  { fecha: "Ago–sep 2026", titulo: "Convocatorias de financiamiento", texto: "Postulaciones al Fondo Juvenil de Acción Climática en Ciudad de Mendoza, Godoy Cruz y Luján de Cuyo, y al concurso Banco Tu Futuro." },
+  { fecha: "Nov 2026", titulo: "Los proyectos se ordenan en tres planes", texto: "Prevenir, Gestionar y Recuperar, más el programa transversal Micelio.", figura: "planes" }
 ];
 
-/* Documentos y logros tomados de la versión anterior de la web (proyectos.html y trayectoria.html). */
+/* Documentos y logros tomados de la versión anterior de la web (proyectos.html y trayectoria.html).
+   portada: imagen en assets/portadas/ (sin extensión). */
 const DRIVE = "https://drive.google.com/open?id=";
 const DOCUMENTOS = {
   informes: [
-    { titulo: "Informe de proceso Hub de Innovación Climática y Hábitat", meta: "2025 · Informe ↗", url: DRIVE + "1mg2Pq_5mp_yQeGZxinz9XCMI5caOKqeS" },
-    { titulo: "Diagnóstico socio-territorial Hub de Innovación Climática y Hábitat", meta: "2025 · Informe ↗", url: DRIVE + "1b-5_ijsp32P83ZQMIgjTaWEY3N1is_WL" },
-    { titulo: "Diagnóstico · Gestión preventiva de incendios", meta: "Informe ↗", url: DRIVE + "112KN6r0oNo0UTwaFg4WyktAxcYsJJXRB" },
-    { titulo: "Entrevistas a referentes · Gestión preventiva de incendios", meta: "Informe ↗", url: DRIVE + "1faOhihP7wCrr1a4Wo1969zd0AkSvMxGO" },
-    { titulo: "Análisis de antecedentes · Gestión preventiva de incendios", meta: "Informe ↗", url: DRIVE + "1Ti65o1loj9esi162LUQdPcqqz80RH9AJ" }
+    { titulo: "Informe de proceso Hub de Innovación Climática y Hábitat", meta: "2025 · Informe ↗", url: DRIVE + "1mg2Pq_5mp_yQeGZxinz9XCMI5caOKqeS", portada: "hub-informe" },
+    { titulo: "Diagnóstico socio-territorial Hub de Innovación Climática y Hábitat", meta: "2025 · Informe ↗", url: DRIVE + "1b-5_ijsp32P83ZQMIgjTaWEY3N1is_WL", portada: "hub-diagnostico" },
+    { titulo: "Diagnóstico · Gestión preventiva de incendios", meta: "Informe ↗", url: DRIVE + "112KN6r0oNo0UTwaFg4WyktAxcYsJJXRB", portada: "incendios-diagnostico" },
+    { titulo: "Entrevistas a referentes · Gestión preventiva de incendios", meta: "Informe ↗", url: DRIVE + "1faOhihP7wCrr1a4Wo1969zd0AkSvMxGO", portada: "incendios-entrevistas" },
+    { titulo: "Análisis de antecedentes · Gestión preventiva de incendios", meta: "Informe ↗", url: DRIVE + "1Ti65o1loj9esi162LUQdPcqqz80RH9AJ", portada: "incendios-analisis" }
   ],
   logros: [
-    { titulo: "Tercer puesto en Vendimia Tech con Acción del Sur Blockchain", meta: "2026 · Premio" },
-    { titulo: "Semifinalistas de Emprende U, edición XII", meta: "2025 · Selección nacional" },
-    { titulo: "Mención al Compromiso Ambiental, Universidad de Congreso", meta: "2025 · Reconocimiento" }
+    { titulo: "Tercer puesto en Vendimia Tech con Acción del Sur Blockchain", meta: "2026 · Premio", portada: "vendimia-tech" },
+    { titulo: "Semifinalistas de Emprende U, edición XII", meta: "2025 · Selección nacional", portada: "emprende-u" },
+    { titulo: "Mención al Compromiso Ambiental, Universidad de Congreso", meta: "2025 · Reconocimiento", portada: "mencion-ambiental" }
   ],
   recursos: [
-    { titulo: "Guía de prevención de incendios", meta: "Guía ↗", url: DRIVE + "1ID1fsO3_wPtVtKTcLK0EKupXCBdhre1q" },
-    { titulo: "Fichas socio-territoriales", meta: "Fichas ↗", url: DRIVE + "1DLcmWNdQ87eDgjvz642YPvo1grMIZ6UQ" }
+    { titulo: "Guía de prevención de incendios", meta: "Guía ↗", url: DRIVE + "1ID1fsO3_wPtVtKTcLK0EKupXCBdhre1q", portada: "incendios-guia" },
+    { titulo: "Fichas socio-territoriales", meta: "Fichas ↗", url: DRIVE + "1DLcmWNdQ87eDgjvz642YPvo1grMIZ6UQ", portada: "fichas" }
   ]
 };
 

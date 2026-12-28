@@ -13,27 +13,6 @@
 
   $("#liderazgo").innerHTML = EQUIPO.micelio.map(persona).join("");
 
-  /* ---------- Línea del tiempo ---------- */
-  $("#hitos").innerHTML = HITOS.map((h, i) => `
-    <li class="hito${h.reciente ? " hito--reciente" : ""}">
-      <span class="hito__fecha">${h.fecha}</span>
-      <div class="hito__cuerpo">
-        ${h.fotos
-          ? `<button type="button" aria-expanded="false" aria-controls="fotos-${i}"><strong>${h.titulo}</strong><span>${h.texto}</span><span class="hito__cta">Ver fotos +</span></button>
-        <div class="hito__fotos" id="fotos-${i}" hidden>${h.fotos.map(([f, alt]) => `<img src="assets/fotos/${f}.jpg" alt="${alt}" width="900" height="675" loading="lazy">`).join("")}</div>`
-          : `<div class="hito__texto"><strong>${h.titulo}</strong><span>${h.texto}</span></div>`}
-      </div>
-    </li>`).join("");
-  $$("#hitos button").forEach((b) => b.addEventListener("click", () => {
-    const abrir = b.getAttribute("aria-expanded") !== "true";
-    $$("#hitos button").forEach((o) => {
-      const a = o === b && abrir;
-      o.setAttribute("aria-expanded", a);
-      $(".hito__cta", o).textContent = a ? "Ocultar fotos −" : "Ver fotos +";
-      o.nextElementSibling.hidden = !a;
-    });
-  }));
-
   /* ---------- Documentos y noticias ---------- */
   // El filtro elegido queda en la dirección (#noticias/gestionar), así se puede compartir
   const filtros = (vista, cont, alElegir) => {
@@ -49,11 +28,14 @@
     }));
     return elegir;
   };
+  // Cada documento va en la lista y su portada, en la pila de al lado (ver antecedentes.js)
+  const portada = (d) => `<img src="assets/portadas/${d.portada}.jpg" alt="" loading="lazy">`;
   const elegirDocs = filtros("antecedentes", $("#docs-filtros"), (v) => {
     $("#docs").innerHTML = DOCUMENTOS[v].map((d) => {
-      const fila = `<span>${d.titulo}</span><span class="doc__meta">${d.meta}</span>`;
+      const fila = `${portada(d)}<span>${d.titulo}</span><span class="doc__meta">${d.meta}</span>`;
       return `<li>${d.url ? `<a href="${d.url}" target="_blank" rel="noopener">${fila}</a>` : `<div>${fila}</div>`}</li>`;
     }).join("");
+    $("#docs-mesa").innerHTML = DOCUMENTOS[v].map((d, i) => `<span${i ? "" : ` class="arriba"`} style="--n:${i}">${portada(d)}</span>`).join("");
   });
   const elegirNoticias = filtros("noticias", $("#noticias-filtros"), (v) => {
     const lista = NOTICIAS.filter((n) => v === "todas" || n.categoria.toLowerCase() === v);
