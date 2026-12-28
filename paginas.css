@@ -8,18 +8,11 @@ main{--radio:24px;--suave:color-mix(in srgb,var(--gris) 50%,#fff)}
 /* Bloques de color sobre fondo blanco */
 [data-vista]:not([data-vista="inicio"]) .fondo-piedra{width:var(--bloque);margin-inline:auto;border-radius:var(--radio)}
 [data-vista]:not([data-vista="inicio"]) .fondo-piedra>.wrap{padding:72px 64px}
-[data-vista="sumate"] .fondo-piedra{margin-bottom:96px}
 
-/* Red y Micelio */
-.red-scroll{border:1px solid var(--gris);border-radius:var(--radio)}
+/* Micelio */
 .micelio{border:0;border-radius:var(--radio);background:var(--suave);position:relative;padding:46px 40px 40px;margin-top:16px;overflow:hidden}
 .micelio::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--rojo)}
 .micelio img{mix-blend-mode:multiply}
-
-/* Conexiones */
-#ficha .grilla{gap:16px;padding:0}
-#ficha .card{box-shadow:none;border-radius:var(--radio);background:var(--suave);padding:28px 24px}
-#ficha .card:hover,#ficha .card:focus-visible{background:var(--amarillo)}
 
 /* Equipo */
 .equipo{gap:16px}
@@ -28,13 +21,10 @@ main{--radio:24px;--suave:color-mix(in srgb,var(--gris) 50%,#fff)}
 .equipo-card--direccion .persona{font-size:22px}
 .equipo-card--direccion .persona__txt>span{font-size:18px}
 
-/* Fotos, noticias y aliados */
+/* Fotos y noticias */
 .hito__fotos>*{border-radius:14px}
 .noticia{border-top:0;padding-top:0}
 .noticia__img{border-radius:var(--radio);padding:20px}
-.aliados{background:none;gap:12px;padding:0}
-.aliados li{border-radius:16px}
-.aliados img[alt="BLOK Design"]{height:44px}
 [data-vista="inicio"] .fondo-piedra+.seccion{padding-top:16px}
 
 @media (min-width:1144px){
@@ -46,7 +36,5 @@ main{--radio:24px;--suave:color-mix(in srgb,var(--gris) 50%,#fff)}
   main{--bloque:100%;--radio:20px}
   [data-vista]:not([data-vista="inicio"]) .fondo-piedra{border-radius:0}
   [data-vista]:not([data-vista="inicio"]) .fondo-piedra>.wrap{padding:56px 20px}
-  [data-vista="sumate"] .fondo-piedra{margin-bottom:0}
   .micelio{padding:38px 24px 28px}
-  .aliados{gap:8px}
 }

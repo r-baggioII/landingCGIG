@@ -59,7 +59,7 @@ h1{font-size:clamp(40px,5.6vw,72px);line-height:1.05;font-weight:400;letter-spac
 .saltar{position:fixed;left:16px;top:-80px;z-index:50;background:#000;color:#fff;border-radius:999px;padding:12px 24px}
 .saltar:focus{top:12px}
 .link--inactivo{text-decoration:none}
-.sin-cursor,.red-ayuda{display:none}
+.sin-cursor{display:none}
 @media (hover:none){.con-cursor{display:none}.sin-cursor{display:inline}}
 
 /* Cabecera */
@@ -88,7 +88,6 @@ h1{font-size:clamp(40px,5.6vw,72px);line-height:1.05;font-weight:400;letter-spac
 .grilla--4{grid-template-columns:repeat(4,1fr)}
 .card{display:flex;flex-direction:column;gap:12px;padding:28px 24px;font-size:clamp(17px,1.3vw,21px);background:#fff;box-shadow:0 0 0 1px #000}
 .card:hover,.card:focus-visible{background:var(--amarillo)}
-.card__nombre{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:500;line-height:1.2}
 .card__titulo{font-size:30px;font-weight:400;line-height:1.15}
 .card__cta{margin-top:auto;padding-top:8px;font-size:15px;font-weight:500}
 .card--espacio{min-height:260px}
@@ -102,37 +101,7 @@ h1{font-size:clamp(40px,5.6vw,72px);line-height:1.05;font-weight:400;letter-spac
 .leyenda .punto{width:16px;height:16px}
 .leyenda--grande{font-size:clamp(20px,2.4vw,30px);gap:14px 40px}
 
-/* Red */
-.red-scroll{overflow-x:auto;overscroll-behavior-x:contain;border-block:1px solid #000}
-.red{position:relative;width:1080px;height:700px;margin-inline:auto}
-.red svg{position:absolute;inset:0;fill:none;stroke-linecap:round;pointer-events:none}
-.radio{stroke:#9A9A9A;stroke-width:1.5;opacity:.55}
-.arista path{transition:opacity .25s,stroke .25s}
-.fina{stroke:#000;stroke-width:1;opacity:.4}
-.gruesa{stroke:#000;stroke-width:2;opacity:.8}
-.flujo{stroke:var(--amarillo);stroke-width:2.5;stroke-dasharray:2 18;opacity:0}
-.activa .radio{opacity:.25}
-.activa .fina{opacity:.05}
-.activa .gruesa{opacity:.1}
-.activa .radio.on{stroke:var(--rojo);opacity:.6}
-.activa .on .fina{stroke:var(--rojo);opacity:.6}
-.activa .on .gruesa{stroke:var(--rojo);stroke-width:4;opacity:1}
-.activa .on .flujo{opacity:1;animation:flujo 2.8s linear infinite}
-@keyframes flujo{to{stroke-dashoffset:-80}}
-.hub{position:absolute;left:502px;top:262px;width:116px;text-align:center;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;z-index:2}
-.hub b{font-weight:500;background:#fff;padding:2px 4px}
-.hub span{display:block;width:116px;height:116px;border-radius:50%;background:#fff;padding:14px;margin-bottom:6px}
-.hub img{width:100%;height:100%}
-.hub:hover span,.hub:focus-visible span{background:var(--amarillo)}
-.nodo{position:absolute;width:150px;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:2;transition:opacity .25s;outline:none}
-.nodo__emblema{width:96px;height:96px;border-radius:50%;background:var(--c);outline:2px dashed transparent;outline-offset:6px;transition:transform .3s,outline-color .3s}
-.nodo__emblema img{width:100%;height:100%;border-radius:50%}
-.nodo__nombre{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500;line-height:1.25;background:#fff;padding:0 6px;border-radius:999px;white-space:nowrap}
-.activa .nodo:not(.on){opacity:.3}
-.nodo.sel{z-index:3}
-.nodo.sel .nodo__emblema{transform:scale(1.12);outline-color:var(--rojo)}
-.flecha{position:absolute;border-block:7px solid transparent;border-left:12px solid var(--rojo);pointer-events:none;z-index:2}
-.pildora{position:absolute;transform:translate(-50%,-50%);background:var(--amarillo);border:1px solid #000;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:500;line-height:1.2;white-space:nowrap;pointer-events:none;z-index:4}
+/* Micelio (la red de proyectos está en red.css) */
 .micelio{border:1px solid #000;border-top:6px solid var(--rojo);padding:32px;margin-top:32px;display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;font-size:var(--texto-2)}
 .micelio>div{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:12px}
 
@@ -146,21 +115,12 @@ h1{font-size:clamp(40px,5.6vw,72px);line-height:1.05;font-weight:400;letter-spac
 .opp__mas>div{overflow:hidden;width:400px;max-width:100%;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .opp__mas p:first-child{padding-top:16px}
 
-/* Ficha y página CGIC */
+/* Página CGIC (las fichas de proyecto están en red.css) */
 .volver{padding-top:40px}
 .ficha__cab{padding-block:40px 72px;display:flex;flex-direction:column;align-items:flex-start;gap:24px}
 .ficha__logos{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px}
 .ficha__cgic{height:40px;width:auto}
-.ficha__logo{height:96px;width:auto;object-fit:contain}
 .regla{width:2px;height:72px;background:#000}
-.ficha__programa,.ficha__etapa{display:flex;align-items:center;gap:14px;font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
-.ficha__programa img{height:44px;width:auto}
-.ficha__etapa .punto{width:18px;height:18px}
-.ficha__que{font-size:var(--texto-1);line-height:1.4;font-weight:400;max-width:36em}
-.ficha__cols{font-size:clamp(17px,1.3vw,21px)}
-.ficha__cols{padding-block:72px;display:grid;grid-template-columns:repeat(3,1fr);gap:56px}
-.ficha__cols section{border-top:2px solid #000;padding-top:20px;display:flex;flex-direction:column;gap:16px}
-.ficha__cols h2{font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
 .guiones li{display:flex;gap:12px;padding-bottom:10px}
 .guiones li::before{content:"—";font-weight:600}
 .lineas{display:grid;grid-template-columns:1fr 1fr;gap:48px 64px;margin-top:32px}
@@ -237,9 +197,6 @@ h1{font-size:clamp(40px,5.6vw,72px);line-height:1.05;font-weight:400;letter-spac
 .podes{width:100%;border-top:1px solid #000}
 .podes li{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid #000;font-size:19px;font-weight:400}
 .podes li::before{content:"—";color:var(--rojo);font-weight:600}
-.aliados{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;width:100%;margin-top:16px;padding:1px;background:#000}
-.aliados li{background:#fff;height:140px;padding:24px;display:flex;align-items:center;justify-content:center}
-.aliados img{max-width:170px;width:100%;height:76px;object-fit:contain}
 
 /* Pie */
 .pie{background:#000;color:#fff;padding-block:80px 40px;font-size:16px}
@@ -255,7 +212,6 @@ h1{font-size:clamp(40px,5.6vw,72px);line-height:1.05;font-weight:400;letter-spac
   .opp:hover,.opp:focus,.opp:focus-within{flex-grow:2.4;background:#000;color:#fff}
   .opp:hover .opp__mas,.opp:focus .opp__mas,.opp:focus-within .opp__mas{grid-template-rows:1fr;opacity:1;visibility:visible}
 }
-@media (max-width:1143px){.red-ayuda{display:block;font-size:15px;margin-bottom:12px}}
 @media (max-width:1020px){
   .grilla--4{grid-template-columns:1fr 1fr}
   .equipo-card,.equipo-card:nth-child(4),.equipo-card:nth-child(5){grid-column:span 3}
@@ -268,18 +224,15 @@ h1{font-size:clamp(40px,5.6vw,72px);line-height:1.05;font-weight:400;letter-spac
   .cabecera__in{flex-wrap:wrap;padding-block:14px}
   .menu{display:none;width:100%;flex-direction:column;align-items:flex-start;gap:12px;padding-block:20px 12px;font-size:20px}
   .menu.abierto{display:flex}
-  .portada__in,.que-es,.sumate,.lineas,.ficha__cols,.pie__cols{grid-template-columns:1fr}
+  .portada__in,.que-es,.sumate,.lineas,.pie__cols{grid-template-columns:1fr}
   .portada__in{gap:32px;padding-block:32px 0}
   .que-es,.sumate{gap:48px}
   .que-es img{height:auto;aspect-ratio:4/5}
   .opps-ayuda{display:none}
   .intro{padding-block:40px 32px}
-  .ficha__cols{gap:40px;padding-block:56px}
   .opps{flex-direction:column;height:auto}
   .opp{flex:none;gap:28px}
   .opp__mas{grid-template-rows:1fr;opacity:1;visibility:visible}
-  .aliados{grid-template-columns:1fr 1fr}
-  .aliados li{height:112px;padding:16px}
   .resultados{grid-template-columns:1fr 1fr;justify-content:stretch}
   .pie__cols{gap:40px}
 }
@@ -294,7 +247,6 @@ h1{font-size:clamp(40px,5.6vw,72px);line-height:1.05;font-weight:400;letter-spac
   .hito__fotos{grid-template-columns:1fr 1fr}
   .ficha__logos{gap:16px}
   .ficha__cgic{height:28px}
-  .ficha__logo{height:64px}
   .regla{height:48px}
   .resultados{gap:28px 20px}
   .resultados strong{font-size:34px}

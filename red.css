@@ -1,0 +1,96 @@
+/* Proyectos: slider, conexiones y ficha (ver red.js). --d: diámetro de un proyecto; --cw y --ch: tamaño de la tarjeta. */
+.red{position:relative;height:clamp(540px,100svh - 178px,820px);overflow:hidden;overflow:clip;touch-action:pan-y;border-radius:var(--radio,24px);--piso:#F4F4F4;background:var(--piso);color:#000;isolation:isolate;user-select:none;-webkit-user-select:none}
+.red:fullscreen{height:100%;border-radius:0}
+.red canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* Proyectos: el punto 0,0 es el centro. Tamaño, forma y lugar los mueve red.js: tarjeta en el slider, círculo en el grafo. */
+.nodo{position:absolute;left:0;top:0;width:0;height:0}
+.nodo__boton{position:absolute;left:0;top:0;translate:-50% -50%;padding:0;border:0;background:var(--c);color:#000;overflow:hidden;text-align:left;cursor:pointer;-webkit-touch-callout:none}
+[data-estado=grafo] .nodo__boton{overflow:visible;touch-action:none;cursor:grab}
+.nodo__boton:focus-visible{outline:3px solid #000;outline-offset:5px}
+.nodo__emblema{position:absolute;left:50%;top:50%;width:var(--d);height:var(--d);pointer-events:none}
+.nodo__emblema img{width:100%;height:100%;border-radius:50%}
+.nodo__texto{position:absolute;left:50%;top:50%;translate:-50% -50%;width:var(--cw);height:var(--ch);padding:22px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;pointer-events:none}
+.nodo__texto strong{font-size:clamp(22px,calc(var(--cw)*.092),30px);font-weight:500;line-height:1.1;letter-spacing:-.01em}
+.nodo__etapa{font-size:14px;font-weight:400;line-height:1.2}
+.nodo__que{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:15px;font-weight:400;line-height:1.35}
+.nodo__cta{margin-top:6px;font-size:15px;font-weight:500}
+.arrastrando,.arrastrando .nodo__boton{cursor:grabbing!important}
+.nodo__pie{position:absolute;left:0;top:calc(var(--d)/2 + 8px);translate:-50% 0;width:max-content;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;pointer-events:none}
+.nodo__nombre{font-size:15px;font-weight:500;line-height:1.2;background:var(--piso);border-radius:8px;padding:1px 6px}
+.nodo__lazo{max-width:172px;padding:1px 6px;border-radius:8px;background:var(--piso);font-size:14px;font-weight:400;line-height:1.25;opacity:0;scale:.8;transition:.4s cubic-bezier(.2,.7,.2,1);transition-property:opacity,scale}
+.nodo__lazo.on{opacity:1;scale:1}
+.central .nodo__lazo{background:#000;color:#fff;border-radius:999px;padding:5px 13px;font-size:12px;font-weight:500}
+[data-estado=grafo] .central .nodo__pie{pointer-events:auto;cursor:pointer}
+
+/* Pasos, sobre el escenario */
+
+/* Flechas del slider */
+.slider{position:absolute;left:0;right:0;bottom:20px;z-index:5;display:flex;justify-content:center;align-items:center;gap:16px;pointer-events:none;transition:opacity .3s,visibility .3s}
+.slider button{pointer-events:auto;background:#fff}
+.slider button:hover{background:#000}
+.slider__cuenta{min-width:52px;text-align:center;font-size:16px;font-variant-numeric:tabular-nums}
+.red:not([data-estado=slider]) .slider{opacity:0;visibility:hidden}
+
+/* Botones del escenario */
+/* La oración que guía, arriba del escenario: cambia en cada paso sin moverlo de lugar */
+.pista{display:flex;align-items:flex-end;min-height:2.7em;max-width:52em;margin-bottom:18px;font-size:clamp(18px,1.6vw,22px);line-height:1.35;font-weight:400}
+.red__boton{background:#fff;color:#000;border:1.5px solid #000;border-radius:999px;padding:8px 18px;font-size:15px;font-weight:400;line-height:1.4}
+.red__boton:hover{background:#000;color:#fff}
+.red__botones{position:absolute;right:20px;top:20px;z-index:5;display:flex;gap:10px}
+.dentro .red__reordenar{display:none}
+.red__volver{position:absolute;left:20px;top:20px;z-index:5;transition:opacity .3s,visibility .3s}
+.red[data-estado=slider] .red__volver{opacity:0;visibility:hidden}
+
+/* Dentro de un proyecto */
+.viaje{position:absolute;z-index:4;left:47%;right:5%;top:0;bottom:0;padding-block:68px 36px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px;color:#000;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;user-select:text;-webkit-user-select:text}
+.viaje.abierto{opacity:1;visibility:visible;transition:opacity .2s}
+.viaje.abierto>*{animation:llega .6s cubic-bezier(.2,.7,.2,1) backwards}
+.viaje.abierto>:nth-child(2){animation-delay:.06s}
+.viaje.abierto>:nth-child(3){animation-delay:.12s}
+.viaje.abierto>:nth-child(4){animation-delay:.18s}
+.viaje.abierto>:nth-child(5){animation-delay:.24s}
+.viaje.abierto>:nth-child(6){animation-delay:.3s}
+@keyframes llega{from{opacity:0;translate:36px 0}}
+.viaje__etapa{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500}
+.viaje h2{font-size:clamp(32px,4vw,60px);font-weight:300;line-height:1.05;letter-spacing:-.022em;text-wrap:balance;outline:none}
+.viaje__que{font-size:clamp(18px,1.5vw,23px);line-height:1.38;font-weight:400;max-width:34em}
+.viaje__solapas{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.viaje__solapas button{background:none;border:1.5px solid #000;border-radius:999px;padding:7px clamp(12px,1.25vw,18px);font-size:clamp(15px,1.1vw,16px);font-weight:400;line-height:1.4}
+.viaje__solapas button:hover{background:#fff}
+.viaje__solapas button[aria-selected=true]{background:#000;color:#fff}
+.viaje__parte{width:100%;height:250px;min-height:120px;flex:0 1 auto;overflow-y:auto;font-size:17px;font-weight:400;line-height:1.45;scrollbar-width:thin;scrollbar-color:#000 transparent}
+.viaje__parte>p{max-width:38em}
+.viaje :is(.viaje__lazos,.viaje__equipo){display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+.viaje__lazos button,.viaje__equipo li{width:100%;display:flex;align-items:center;gap:12px;padding:4px;background:none;border:0;border-radius:999px;text-align:left;font-size:14px;font-weight:400;line-height:1.25}
+.viaje__lazos button:hover{background:#fff}
+.viaje :is(.viaje__lazos,.viaje__equipo) :is(img,.viaje__ini){width:46px;height:46px;flex:none;border-radius:50%;object-fit:cover;object-position:center 30%}
+.viaje__ini{display:grid;place-items:center;background:#fff;font-weight:500}
+.viaje :is(.viaje__lazos,.viaje__equipo) strong{display:block;font-size:16px;font-weight:500}
+.viaje__pie{display:flex;align-items:center;gap:10px}
+.redondo{width:48px;height:48px;border-radius:50%;border:1.5px solid #000;background:none;font-size:20px;line-height:1}
+.redondo:hover{background:#000;color:#fff}
+
+/* Igual que "angosto" en red.js: el escenario mide menos de 720 px */
+@media (max-width:790px){
+  .red{height:clamp(600px,100svh - 190px,740px)}
+  .nodo__nombre{font-size:14px;max-width:112px;padding:0 3px}
+  .nodo__lazo{font-size:12px;max-width:126px;padding:0 3px}
+  .central .nodo__nombre{font-size:13px;max-width:96px}
+  .viaje :is(.viaje__lazos,.viaje__equipo){grid-template-columns:1fr}
+  .viaje{left:20px;right:20px;padding-block:132px 20px;justify-content:flex-start;gap:12px}
+  .viaje__etapa{position:absolute;left:112px;top:76px;font-size:14px}
+  .viaje__que{font-size:17px;line-height:1.35}
+  .viaje__solapas button{padding:6px 14px;font-size:15px}
+  .viaje__parte{flex:1 1 0;height:auto;font-size:16px}
+  .viaje__pie{gap:8px}
+  .pista{min-height:4.05em;margin-bottom:14px}
+  /* En el grafo el botón de volver va abajo: arriba taparía un proyecto */
+  .red__volver{padding:7px 14px;font-size:14px}
+  .red[data-estado=grafo] .red__volver{left:16px;top:auto;bottom:16px}
+  .dentro .red__volver{left:auto;right:16px;top:16px}
+  .red__botones{right:16px;top:auto;bottom:16px}
+  .red__pantalla{display:none}
+  .dentro .red__botones{display:none}
+}
+@media (max-width:790px) and (max-height:760px){.viaje{padding-top:126px;gap:9px}}

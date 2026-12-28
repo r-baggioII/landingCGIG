@@ -15,8 +15,12 @@
   <link rel="stylesheet" href="home-figma.css">
   <link rel="stylesheet" href="paginas.css">
   <link rel="stylesheet" href="escena.css">
-  <link rel="stylesheet" href="existimos.css">
+  <link rel="stylesheet" href="aliados.css">
+  <link rel="stylesheet" href="existimos.css?v=2">
   <link rel="stylesheet" href="etapas.css">
+  <link rel="stylesheet" href="apertura.css">
+  <link rel="stylesheet" href="red.css">
+  <link rel="stylesheet" href="oportunidades.css">
   <link rel="stylesheet" href="efectos.css">
 </head>
 <body>
@@ -78,7 +82,7 @@
           </div>
           <div class="existimos__datos">
             <article class="dato" data-mapa="mundo">
-              <div class="dato__tarjeta"><img src="assets/iconos/mundo.svg" width="800" height="800" alt="" loading="lazy"></div>
+              <div class="dato__tarjeta"><img src="assets/iconos/mundo.svg?v=2" width="800" height="800" alt="" loading="lazy"></div>
               <div class="dato__txt">
                 <p class="dato__cifra"><span class="oculto">350M</span><span aria-hidden="true" data-pre="" data-cuenta="350" data-suf="M">350M</span></p>
                 <h3>personas al año</h3>
@@ -87,7 +91,7 @@
               </div>
             </article>
             <article class="dato" data-mapa="latinoamerica">
-              <div class="dato__tarjeta"><img src="assets/iconos/latinoamerica.svg" width="715" height="800" alt="" loading="lazy"></div>
+              <div class="dato__tarjeta"><img src="assets/iconos/latinoamerica.svg?v=2" width="715" height="800" alt="" loading="lazy"></div>
               <div class="dato__txt">
                 <p class="dato__cifra"><span class="oculto">17M</span><span aria-hidden="true" data-pre="" data-cuenta="17" data-suf="M">17M</span></p>
                 <h3>migrantes climáticos</h3>
@@ -96,7 +100,7 @@
               </div>
             </article>
             <article class="dato" data-mapa="argentina">
-              <div class="dato__tarjeta"><img src="assets/iconos/argentina.svg" width="384" height="800" alt="" loading="lazy"></div>
+              <div class="dato__tarjeta"><img src="assets/iconos/argentina.svg?v=2" width="384" height="800" alt="" loading="lazy"></div>
               <div class="dato__txt">
                 <p class="dato__cifra"><span class="oculto">+5M</span><span aria-hidden="true" data-pre="+" data-cuenta="5" data-suf="M">+5M</span></p>
                 <h3>personas en barrios populares</h3>
@@ -146,6 +150,33 @@
         </div>
       </section>
 
+      <!-- Aliados: dos filas de logos en movimiento (ver aliados.js) -->
+      <section class="aliados" aria-labelledby="aliados-titulo">
+        <div class="aliados__cab">
+          <p class="etiqueta">Red</p>
+          <h2 class="t2" id="aliados-titulo">Aliados y <b>articulaciones</b></h2>
+          <p class="grande">Organizaciones, universidades y redes globales que nos acompañaron en 2025.</p>
+        </div>
+        <div class="aliados__cinta">
+          <ul>
+            <li><button type="button" aria-pressed="false"><img src="assets/aliados/aurora.png" width="191" height="49" alt="Aurora Humanitarian Initiative"></button></li>
+            <li><button type="button" aria-pressed="false"><img src="assets/aliados/blok.png" width="124" height="48" alt="BLOK Design"></button></li>
+            <li><button type="button" aria-pressed="false"><img src="assets/aliados/uclg.png" width="145" height="65" alt="UCLG"></button></li>
+            <li><button type="button" aria-pressed="false"><img src="assets/aliados/lupa.png" width="135" height="69" alt="Fundación Lupa"></button></li>
+            <li><button type="button" aria-pressed="false"><img src="assets/aliados/steel-framing.png" width="188" height="50" alt="Escuela de Steel Framing"></button></li>
+            <li><button type="button" aria-pressed="false"><img src="assets/aliados/asuntos-del-sur.png" width="152" height="62" alt="Asuntos del Sur"></button></li>
+          </ul>
+          <ul>
+            <li><button type="button" aria-pressed="false"><img src="assets/aliados/uncuyo.png" width="164" height="57" alt="UNCUYO"></button></li>
+            <li><button type="button" aria-pressed="false"><img src="assets/aliados/bloomberg.png" width="179" height="52" alt="Bloomberg Center"></button></li>
+            <li><button type="button" aria-pressed="false"><img src="assets/aliados/oikos.png" width="110" height="85" alt="Oikos Red Ambiental"></button></li>
+            <li><button type="button" aria-pressed="false"><img src="assets/aliados/extrabrut.png" width="186" height="51" alt="Grupo ExtraBrut"></button></li>
+            <li><button type="button" aria-pressed="false"><img src="assets/aliados/lujan-sustentable.png" width="117" height="81" alt="Luján Sustentable"></button></li>
+            <li><button type="button" aria-pressed="false"><img src="assets/aliados/universidad-congreso.png" width="186" height="50" alt="Universidad de Congreso"></button></li>
+          </ul>
+        </div>
+      </section>
+
       <section class="wrap seccion">
         <p class="etiqueta">Recorré la web</p>
         <h2 class="t2">Cuatro espacios para <b>conocernos</b></h2>
@@ -153,32 +184,40 @@
           <a class="card card--espacio" href="#proyectos"><span class="num">01</span><span class="card__titulo">Proyectos</span><span>Una red de proyectos que se retroalimentan.</span><span class="card__cta">Entrar →</span></a>
           <a class="card card--espacio" href="#antecedentes"><span class="num">02</span><span class="card__titulo">Antecedentes</span><span>Línea del tiempo, informes de proceso y logros.</span><span class="card__cta">Entrar →</span></a>
           <a class="card card--espacio" href="#quienes-somos"><span class="num">03</span><span class="card__titulo">Quiénes somos</span><span>Las personas que hacen CGIC.</span><span class="card__cta">Entrar →</span></a>
-          <a class="card card--espacio" href="#sumate"><span class="num">04</span><span class="card__titulo">Sumate</span><span>Articulemos juntos y conocé a nuestros aliados.</span><span class="card__cta">Entrar →</span></a>
+          <a class="card card--espacio" href="#sumate"><span class="num">04</span><span class="card__titulo">Sumate</span><span>Articulemos juntos y sumate a nuestra red de aliados.</span><span class="card__cta">Entrar →</span></a>
         </div>
       </section>
     </div>
 
     <!-- ======== PROYECTOS: RED ======== -->
     <div data-vista="proyectos" hidden>
-      <section class="wrap intro">
-        <p class="etiqueta">Proyectos</p>
-        <h1 tabindex="-1">Un <span class="marca marca--roja">ecosistema</span> de proyectos que se retroalimentan</h1>
-        <p>En CGIC los proyectos no funcionan por separado. Cada uno comparte datos, personas y metodologías con los otros, como en un micelio. <span class="con-cursor">Pasá el cursor por un proyecto para ver con cuáles se conecta y hacé clic para abrir su ficha.</span><span class="sin-cursor">Tocá un proyecto para abrir su ficha y ver con cuáles se conecta.</span></p>
-        <ul class="leyenda">
-          <li><span class="punto" style="--c:#FFFF66"></span>Prevenir</li>
-          <li><span class="punto" style="--c:#FFC4A6"></span>Gestionar</li>
-          <li><span class="punto" style="--c:#CECEAA"></span>Recuperar</li>
-          <li><span class="punto" style="--c:#FF4A4A"></span>Articulación transversal (Micelio)</li>
-        </ul>
+      <!-- Apertura que avanza con el scroll (ver apertura.js) -->
+      <section class="apertura">
+        <div class="apertura__fija">
+          <div class="apertura__orbita" aria-hidden="true"></div>
+          <div class="wrap apertura__txt">
+            <h1 tabindex="-1">Un <span class="marca marca--roja">ecosistema</span> de proyectos que se retroalimentan</h1>
+            <a class="btn btn--borde apertura__ir" href="#recorrido" data-ancla>Ver los proyectos ↓</a>
+          </div>
+        </div>
       </section>
-      <section class="wrap" aria-label="Red interactiva de proyectos">
-        <p class="red-ayuda">Deslizá hacia los lados para ver toda la red.</p>
-        <div class="red-scroll" id="red-scroll">
+      <section class="wrap explorar" aria-label="Red interactiva de proyectos">
+        <div class="recorrido" id="recorrido">
+          <p class="pista" aria-live="polite"></p>
           <div class="red" id="red">
-            <svg id="red-lineas" width="1080" height="700" viewBox="0 0 1080 700" aria-hidden="true"></svg>
-            <a class="hub" href="#cgic"><span><img src="assets/logos/cgic-circular.svg" alt=""></span><b>Conocé CGIC</b></a>
+            <canvas aria-hidden="true"></canvas>
             <div id="red-nodos"></div>
-            <div id="red-etiquetas" aria-hidden="true"></div>
+            <article class="viaje"></article>
+            <div class="slider">
+              <button type="button" class="redondo" data-mover="-1" aria-label="Proyecto anterior">←</button>
+              <span class="slider__cuenta"></span>
+              <button type="button" class="redondo" data-mover="1" aria-label="Proyecto siguiente">→</button>
+            </div>
+            <button type="button" class="red__boton red__volver">← Todos los proyectos</button>
+            <div class="red__botones">
+              <button type="button" class="red__boton red__reordenar" hidden>Reordenar</button>
+              <button type="button" class="red__boton red__pantalla" hidden>Pantalla completa</button>
+            </div>
           </div>
         </div>
       </section>
@@ -197,16 +236,13 @@
         <h2 class="t2">Oportunidades para <b>trabajar en conjunto</b></h2>
         <p class="bajada">Estos son los proyectos que necesitamos articular con otros para hacerlos realidad. <span class="con-cursor opps-ayuda">Pasá el cursor por cada ficha para conocerlos.</span><span class="sin-cursor opps-ayuda">Tocá cada ficha para conocerlos.</span></p>
         <div class="opps">
-          <article class="opp" tabindex="0" style="--bg:#CECEAA"><div class="opp__top"><span>01</span><span>Hábitat y clima</span></div><div><h3>Refugio bioclimático comunitario</h3><div class="opp__mas"><div><p>Refugio comunitario con criterios bioclimáticos, co-diseñado por el Hub de Innovación Climática y Hábitat de CGIC.</p><p>Buscamos organizaciones, instituciones y empresas con quienes articular para hacerlo posible.</p><a class="btn btn--amarillo" href="#sumate">Quiero articular →</a></div></div></div></article>
+          <article class="opp opp--video" tabindex="0" style="--bg:#CECEAA"><div class="opp__fondo" aria-hidden="true"><img src="assets/videos/refugio.jpg" alt="" width="960" height="720" loading="lazy"><video src="assets/videos/refugio.mp4" width="960" height="720" muted loop playsinline preload="none" tabindex="-1"></video></div><div class="opp__top"><span>01</span><span>Hábitat y clima</span></div><div><h3>Refugio bioclimático comunitario</h3><div class="opp__mas"><div><p>Refugio comunitario con criterios bioclimáticos, co-diseñado por el Hub de Innovación Climática y Hábitat de CGIC.</p><p>Buscamos organizaciones, instituciones y empresas con quienes articular para hacerlo posible.</p><a class="btn btn--amarillo" href="#sumate">Quiero articular →</a></div></div></div></article>
           <article class="opp" tabindex="0" style="--bg:#FFC4A6"><div class="opp__top"><span>02</span><span>Gestionar</span></div><div><h3>AR.terrIA</h3><div class="opp__mas"><div><p>Herramienta digital de inteligencia territorial que releva necesidades en el territorio y digitaliza procesos y aportes.</p><p>Buscamos organizaciones, instituciones y empresas con quienes articular para hacerlo posible.</p><a class="btn btn--amarillo" href="#sumate">Quiero articular →</a></div></div></div></article>
           <article class="opp" tabindex="0" style="--bg:#FFFF66"><div class="opp__top"><span>03</span><span>Prevenir</span></div><div><h3>Campamento intercuidado</h3><div class="opp__mas"><div><p>Espacio de inter-cuidado para fortalecer las capacidades individuales y colectivas de quienes trabajan en la primera línea de la gestión de emergencias.</p><p>Buscamos organizaciones, instituciones y empresas con quienes articular para hacerlo posible.</p><a class="btn btn--amarillo" href="#sumate">Quiero articular →</a></div></div></div></article>
-          <article class="opp" tabindex="0" style="--bg:#937A55;--fg:#fff"><div class="opp__top"><span>04</span><span>Recuperar</span></div><div><h3>Mobiliario Armar Hogar</h3><div class="opp__mas"><div><p>Mobiliario modular y equipamiento a partir de plástico reciclado, para responder a necesidades habitacionales y comunitarias.</p><p>Buscamos organizaciones, instituciones y empresas con quienes articular para hacerlo posible.</p><a class="btn btn--amarillo" href="#sumate">Quiero articular →</a></div></div></div></article>
+          <article class="opp opp--video" tabindex="0" style="--bg:#937A55;--fg:#fff"><div class="opp__fondo" aria-hidden="true"><img src="assets/videos/mobiliario.jpg" alt="" width="796" height="616" loading="lazy" style="object-position:21% 50%"><video src="assets/videos/mobiliario.mp4" width="800" height="586" muted loop playsinline preload="none" tabindex="-1"></video></div><div class="opp__top"><span>04</span><span>Recuperar</span></div><div><h3>Mobiliario Armar Hogar</h3><div class="opp__mas"><div><p>Mobiliario modular y equipamiento a partir de plástico reciclado, para responder a necesidades habitacionales y comunitarias.</p><p>Buscamos organizaciones, instituciones y empresas con quienes articular para hacerlo posible.</p><a class="btn btn--amarillo" href="#sumate">Quiero articular →</a></div></div></div></article>
         </div>
       </section>
     </div>
-
-    <!-- ======== FICHA DE PROYECTO (se completa desde data.js) ======== -->
-    <div data-vista="ficha" id="ficha" hidden></div>
 
     <!-- ======== PÁGINA CGIC ======== -->
     <div data-vista="cgic" hidden>
@@ -314,27 +350,6 @@
           <a class="btn" href="#contacto" data-ancla>Hablemos</a>
         </div>
       </section>
-      <section class="fondo-piedra">
-        <div class="wrap seccion">
-          <p class="etiqueta">Red</p>
-          <h2 class="t2">Aliados y <b>articulaciones</b></h2>
-          <p class="bajada">Organizaciones, universidades y redes globales que nos acompañaron en 2025:</p>
-          <ul class="aliados">
-            <li><img src="assets/aliados/aurora.png" width="720" height="186" alt="Aurora Humanitarian Initiative" loading="lazy"></li>
-            <li><img src="assets/aliados/uncuyo.png" width="231" height="81" alt="UNCUYO" loading="lazy"></li>
-            <li><img src="assets/aliados/blok.png" width="500" height="194" alt="BLOK Design" loading="lazy"></li>
-            <li><img src="assets/aliados/bloomberg.png" width="489" height="143" alt="Bloomberg Center" loading="lazy"></li>
-            <li><img src="assets/aliados/uclg.png" width="446" height="199" alt="UCLG" loading="lazy"></li>
-            <li><img src="assets/aliados/oikos.png" width="294" height="227" alt="Oikos Red Ambiental" loading="lazy"></li>
-            <li><img src="assets/aliados/lupa.png" width="273" height="140" alt="Fundación Lupa" loading="lazy"></li>
-            <li><img src="assets/aliados/extrabrut.png" width="479" height="130" alt="Grupo ExtraBrut" loading="lazy"></li>
-            <li><img src="assets/aliados/steel-framing.png" width="361" height="96" alt="Escuela de Steel Framing" loading="lazy"></li>
-            <li><img src="assets/aliados/lujan-sustentable.png" width="273" height="189" alt="Luján Sustentable" loading="lazy"></li>
-            <li><img src="assets/aliados/asuntos-del-sur.png" width="308" height="126" alt="Asuntos del Sur" loading="lazy"></li>
-            <li><img src="assets/aliados/universidad-congreso.png" width="720" height="195" alt="Universidad de Congreso" loading="lazy"></li>
-          </ul>
-        </div>
-      </section>
     </div>
   </main>
 
@@ -351,8 +366,12 @@
 
   <script src="data.js"></script>
   <script src="scripts.js"></script>
+  <script src="apertura.js"></script>
+  <script src="red.js"></script>
+  <script src="oportunidades.js"></script>
   <script src="escena-3d.js"></script>
   <script src="escena.js"></script>
+  <script src="aliados.js"></script>
   <script src="existimos.js"></script>
   <script src="etapas.js"></script>
   <script src="efectos.js"></script>
