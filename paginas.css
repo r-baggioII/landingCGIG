@@ -1,0 +1,52 @@
+/* Páginas internas: mismo lenguaje que Inicio (home-figma.css), con los pesos y colores del documento.
+   Para comparar con el diseño anterior, quitar el <link> a este archivo en index.html. */
+main{--radio:24px;--suave:color-mix(in srgb,var(--gris) 50%,#fff)}
+[data-vista]:not([data-vista="inicio"]) h1{font-size:clamp(42px,6.4vw,84px);font-weight:300;line-height:1.04;letter-spacing:-.022em;max-width:1000px}
+[data-vista]:not([data-vista="inicio"]) .t2{font-size:clamp(34px,4.6vw,58px);font-weight:300;line-height:1.1}
+[data-vista]:not([data-vista="inicio"]) .marca{border-radius:8px}
+
+/* Bloques de color sobre fondo blanco */
+[data-vista]:not([data-vista="inicio"]) .fondo-piedra{width:var(--bloque);margin-inline:auto;border-radius:var(--radio)}
+[data-vista]:not([data-vista="inicio"]) .fondo-piedra>.wrap{padding:72px 64px}
+[data-vista="sumate"] .fondo-piedra{margin-bottom:96px}
+
+/* Red y Micelio */
+.red-scroll{border:1px solid var(--gris);border-radius:var(--radio)}
+.micelio{border:0;border-radius:var(--radio);background:var(--suave);position:relative;padding:46px 40px 40px;margin-top:16px;overflow:hidden}
+.micelio::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--rojo)}
+.micelio img{mix-blend-mode:multiply}
+
+/* Conexiones */
+#ficha .grilla{gap:16px;padding:0}
+#ficha .card{box-shadow:none;border-radius:var(--radio);background:var(--suave);padding:28px 24px}
+#ficha .card:hover,#ficha .card:focus-visible{background:var(--amarillo)}
+
+/* Equipo */
+.equipo{gap:16px}
+.equipo-card{border:0;border-radius:var(--radio);background:var(--suave);padding:28px 24px}
+.equipo-card .persona__ini{background:#fff}
+.equipo-card--direccion .persona{font-size:22px}
+.equipo-card--direccion .persona__txt>span{font-size:18px}
+
+/* Fotos, noticias y aliados */
+.hito__fotos>*{border-radius:14px}
+.noticia{border-top:0;padding-top:0}
+.noticia__img{border-radius:var(--radio);padding:20px}
+.aliados{background:none;gap:12px;padding:0}
+.aliados li{border-radius:16px}
+.aliados img[alt="BLOK Design"]{height:44px}
+[data-vista="inicio"] .fondo-piedra+.seccion{padding-top:16px}
+
+@media (min-width:1144px){
+  .equipo-card:nth-child(4) .persona,.equipo-card:nth-child(5) .persona{width:116px}
+}
+@media (max-width:860px){
+  /* Las fichas quedan abiertas sobre su color: el botón va en negro para que se distinga */
+  .opp .btn--amarillo{background:#000;border-color:#000;color:#fff}
+  main{--bloque:100%;--radio:20px}
+  [data-vista]:not([data-vista="inicio"]) .fondo-piedra{border-radius:0}
+  [data-vista]:not([data-vista="inicio"]) .fondo-piedra>.wrap{padding:56px 20px}
+  [data-vista="sumate"] .fondo-piedra{margin-bottom:0}
+  .micelio{padding:38px 24px 28px}
+  .aliados{gap:8px}
+}

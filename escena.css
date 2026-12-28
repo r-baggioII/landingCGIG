@@ -1,0 +1,47 @@
+/* Escena de inicio que avanza con el scroll (ver escena.js).
+   Sin JavaScript, con movimiento reducido o en pantallas muy bajas queda la portada fija, con todo el contenido. */
+.escena__lienzo,.escena__titulo,.escena__nombre,.escena__pista{display:none}
+.portada__logo{display:grid;place-items:center;aspect-ratio:1;width:100%;background:var(--amarillo);border-radius:24px}
+.portada__logo img{display:block;width:70%;height:auto}
+[data-vista="inicio"] .portada__in{grid-template-columns:1.15fr 1fr;padding-block:56px 72px}
+[data-vista="inicio"] .portada__bajada{font-size:clamp(19px,min(2.1vw,3.3vh),30px);font-weight:340;line-height:1.35;max-width:640px}
+[data-vista="inicio"] .portada h1{font-size:clamp(42px,min(5.8vw,10vh),84px);line-height:1.17}
+
+/* Escena viva */
+.escena--viva{height:620vh;height:620svh;margin-top:calc(var(--cab) * -1);background:none}
+.escena--viva .escena__fija{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+.escena--viva .escena__lienzo{display:block;position:absolute;inset:0;width:100%;height:100%}
+.escena--viva .portada__in{position:relative;height:100%;padding-block:var(--cab) 24px}
+.escena--viva .portada__logo{visibility:hidden}
+.escena--viva .portada__txt>*{will-change:opacity,transform}
+
+.escena--viva .escena__titulo{display:block;position:absolute;left:0;right:0;top:50%;translate:0 -50%;margin-top:calc(var(--cab) / 2 - 12px);padding-inline:20px;color:#fff;text-align:center}
+.escena__frase{font-size:clamp(48px,min(9vw,17vh),148px);font-weight:300;line-height:1.08;letter-spacing:-.025em}
+.escena__frase>span{display:block;white-space:nowrap}
+.escena__frase .escena__l2{margin-top:.09em}
+.escena--viva .escena__nombre{display:block;position:absolute;left:0;right:0;padding-inline:20px;text-align:center;font-size:clamp(22px,2.9vw,42px);font-weight:300;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+.escena--viva .escena__pista{display:block;position:absolute;left:0;right:0;bottom:max(24px,env(safe-area-inset-bottom));color:#fff;text-align:center;font-size:15px;font-weight:400}
+
+/* Cabecera sobre la escena: transparente, y en negativo mientras el fondo es negro */
+.sobre-escena .cabecera{background:none}
+.sobre-escena .cabecera:has(.menu.abierto){background:#fff}
+.en-negativo .cabecera:not(:has(.menu.abierto)){mix-blend-mode:difference;color:#fff}
+.en-negativo .cabecera:not(:has(.menu.abierto)) :is(a[aria-label] img){filter:invert(1)}
+.en-negativo .cabecera:not(:has(.menu.abierto)) .menu a[aria-current]:not(.btn){border-color:#fff}
+.en-negativo .cabecera:not(:has(.menu.abierto)) .btn{background:#fff;border-color:#fff;color:#000}
+.en-negativo .cabecera:not(:has(.menu.abierto)) .menu-boton{border-color:#fff}
+
+@media (max-width:860px){
+  [data-vista="inicio"] .portada__in{grid-template-columns:1fr;gap:20px;padding-block:32px 40px}
+  .portada__logo{order:-1}
+  .portada__logo{max-width:260px}
+  .escena .portada__txt{gap:18px}
+  .escena--viva .portada__in{grid-template-rows:minmax(0,1fr) auto;padding-block:calc(var(--cab) + 8px) max(24px,env(safe-area-inset-bottom))}
+  .escena--viva .portada__logo{aspect-ratio:auto;height:100%;max-width:none;min-height:0}
+}
+@media (min-width:600px) and (max-width:860px) and (min-height:900px){
+  [data-vista="inicio"] .portada h1{font-size:72px}
+  [data-vista="inicio"] .portada__bajada{font-size:26px}
+  .escena .portada__txt{gap:26px}
+  .escena--viva .portada__in{padding-bottom:48px}
+}

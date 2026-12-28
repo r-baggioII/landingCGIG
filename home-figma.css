@@ -1,0 +1,43 @@
+/* Figma-style restyle of the home view only (layout ideas from DESIGN.md; CGIC colors, logo and Outfit).
+   To compare with the previous design, remove the <link> to this file in index.html. */
+
+[data-vista="inicio"]{--radio:24px}
+
+/* Type and buttons */
+[data-vista="inicio"] h1{font-size:clamp(46px,7.4vw,96px);font-weight:340;line-height:1.04;letter-spacing:-.022em}
+[data-vista="inicio"] .t2{font-size:clamp(36px,5vw,64px);font-weight:340;line-height:1.1}
+[data-vista="inicio"] b{font-weight:540}
+[data-vista="inicio"] .etiqueta{font-size:15px;font-weight:400;letter-spacing:.08em}
+[data-vista="inicio"] .marca{border-radius:8px}
+[data-vista="inicio"] .btn{font-size:18px;font-weight:480;padding:11px 26px}
+
+/* About */
+[data-vista="inicio"] .que-es img{border-radius:var(--radio)}
+[data-vista="inicio"] .que-es .link{border:1.5px solid #000;border-radius:999px;padding:11px 26px;font-size:18px;font-weight:480;text-decoration:none}
+[data-vista="inicio"] .que-es .link:hover{background:#000;color:#fff}
+
+/* Color blocks: context (black) and purpose (yellow), with white canvas between them */
+[data-vista="inicio"] .fondo-amarillo{width:var(--bloque);margin-inline:auto;border-radius:var(--radio)}
+[data-vista="inicio"] .fondo-amarillo .seccion{padding:80px 64px}
+[data-vista="inicio"] .fondo-amarillo{margin-top:96px}
+[data-vista="inicio"] .fondo-amarillo .seccion{align-items:center;text-align:center;padding-block:96px}
+[data-vista="inicio"] .proposito{font-weight:340;letter-spacing:-.012em;max-width:1080px}
+
+/* Stages: one sticky note per stage, in the color each stage already uses */
+[data-vista="inicio"] .fondo-piedra{background:none}
+
+/* Four spaces: separate soft tiles */
+[data-vista="inicio"] .grilla--4{gap:16px;padding:0}
+[data-vista="inicio"] .card{box-shadow:none;border-radius:var(--radio);background:color-mix(in srgb,var(--gris) 50%,#fff);padding:32px 24px 24px}
+[data-vista="inicio"] .card:hover,
+[data-vista="inicio"] .card:focus-visible{background:var(--amarillo)}
+[data-vista="inicio"] .card__titulo{font-weight:540;font-size:28px}
+[data-vista="inicio"] .card__cta{margin-top:auto;align-self:flex-start;background:#000;color:#fff;border-radius:999px;padding:8px 20px}
+
+/* Phone and small tablet: blocks and photo go edge to edge */
+@media (max-width:860px){
+  [data-vista="inicio"]{--bloque:100%;--radio:20px}
+  [data-vista="inicio"] .fondo-amarillo{border-radius:0}
+  [data-vista="inicio"] .fondo-amarillo .seccion{padding:56px 20px}
+  [data-vista="inicio"] .fondo-amarillo{margin-top:40px}
+}

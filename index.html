@@ -2,542 +2,359 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
   <title>CGIC — Centro de Gestión Integral de Crisis</title>
   <meta name="description" content="Desarrollamos soluciones innovadoras que brinden respuesta a emergencias climáticas y humanitarias, articulando actores, tecnología y territorio.">
   <meta property="og:title" content="CGIC — Centro de Gestión Integral de Crisis">
-  <meta property="og:description" content="De la crisis a la resiliencia, impulsamos soluciones desde el territorio.">
+  <meta property="og:description" content="De la crisis a la resiliencia. Soluciones situadas, replicables y con impacto territorial.">
   <meta property="og:type" content="website">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/logos/cgic-circular.svg">
+  <link rel="preload" href="assets/fonts/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <link rel="icon" type="image/png" href="images/logo-cgic.png">
+  <link rel="stylesheet" href="home-figma.css">
+  <link rel="stylesheet" href="paginas.css">
+  <link rel="stylesheet" href="escena.css">
+  <link rel="stylesheet" href="existimos.css">
+  <link rel="stylesheet" href="etapas.css">
+  <link rel="stylesheet" href="efectos.css">
 </head>
 <body>
-  <!-- Preloader -->
-  <div class="preloader" id="preloader"><div class="preloader__spinner"></div></div>
-  <div class="mobile-overlay" id="mobile-overlay"></div>
-
-  <!-- ======== NAVBAR ======== -->
-  <nav class="navbar" id="navbar">
-    <div class="container navbar__inner">
-      <a href="index.html" class="navbar__logo">
-        <img loading="eager" fetchpriority="high" decoding="async" src="images/logo-cgic.png" alt="CGIC — Centro de Gestión Integral de Crisis" class="navbar__logo-img">
-      </a>
-      <div class="navbar__links" id="nav-links">
-        <a href="index.html" class="navbar__link navbar__link--active">Inicio</a>
-        <a href="proyectos.html" class="navbar__link">Proyectos</a>
-        <a href="equipo.html" class="navbar__link">Equipo</a>
-        <a href="trayectoria.html" class="navbar__link">Historia</a>
-        <a href="#contacto" class="btn btn--primary btn--sm navbar__cta">Sumate</a>
-      </div>
-      <button class="navbar__toggle" id="nav-toggle" aria-label="Menú">
-        <span></span><span></span><span></span>
-      </button>
+  <a class="saltar" href="#contenido" data-ancla>Ir al contenido</a>
+  <header class="cabecera">
+    <div class="wrap cabecera__in">
+      <a href="#inicio" aria-label="CGIC, ir al inicio"><img src="assets/logos/cgic-negro.svg" alt="CGIC" width="84" height="25"></a>
+      <button type="button" class="menu-boton" id="menu-boton" aria-expanded="false" aria-controls="menu">Menú</button>
+      <nav class="menu" id="menu" aria-label="Principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#antecedentes">Antecedentes</a>
+        <a href="#quienes-somos">Quiénes somos</a>
+        <a href="#noticias">Noticias</a>
+        <a href="#sumate" class="btn">Sumate</a>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <!-- ======== HERO ======== -->
-  <section class="hero" id="hero">
-    <!-- Slider de fondo -->
-    <div class="hero__slider" id="hero-slider">
-      <div class="hero__slide hero__slide--active">
-        <img loading="eager" fetchpriority="high" decoding="async" src="images/slider/slider1.png" alt="CGIC en acción — imagen 1" class="hero__slide-img">
-      </div>
-      <div class="hero__slide">
-        <img loading="lazy" decoding="async" src="images/slider/slider2.png" alt="CGIC en acción — imagen 2" class="hero__slide-img">
-      </div>
-      <div class="hero__slide">
-        <img loading="lazy" decoding="async" src="images/slider/slider3.png" alt="CGIC en acción — imagen 3" class="hero__slide-img">
-      </div>
-    </div>
-    <!-- Overlay oscuro -->
-    <div class="hero__mesh"></div>
-    <!-- Contenido superpuesto -->
-    <div class="container hero__content">
-      <h1 class="hero__title">De la crisis a la <span class="highlight">resiliencia</span></h1>
-      <p class="hero__tagline">Impulsamos soluciones desde el territorio</p>
-      <p class="hero__subtitle">Desarrollamos soluciones innovadoras que brinden respuesta a emergencias climáticas y humanitarias, articulando actores, tecnología y territorio.</p>
-      <div class="hero__actions">
-        <a href="#que-es" class="btn btn--primary btn--lg">Conocer más
-          <span class="icon icon--sm" style="color:#fff"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </a>
-        <a href="#contacto" class="btn btn--outline btn--lg" style="border-color:rgba(255,255,255,.4);color:#fff;">Sumate</a>
-      </div>
-    </div>
-    <!-- Controles -->
-    <button class="hero__slider-btn hero__slider-btn--prev" id="slider-prev" aria-label="Imagen anterior">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-    </button>
-    <button class="hero__slider-btn hero__slider-btn--next" id="slider-next" aria-label="Imagen siguiente">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-    </button>
-
-  </section>
-
-  <!-- ======== ¿QUÉ ES CGIC? ======== -->
-  <section class="section" id="que-es">
-    <div class="container">
-      <div class="about__grid">
-        <div class="about__content reveal-left">
-          <span class="section-label">Sobre nosotros</span>
-          <h2 class="section-title">¿Qué es <span class="accent">CGIC</span>?</h2>
-          <p class="about__text">CGIC impulsa soluciones innovadoras para responder a crisis climáticas y humanitarias, fortaleciendo comunidades desde el territorio.</p>
-          <p class="about__text">Integramos innovación, tecnología y trabajo territorial en un modelo de acción sistemático y replicable, desarrollando soluciones situadas que se adaptan y activan según cada crisis.</p>
-          <a href="proyectos.html" class="btn btn--primary">Ver proyectos
-            <span class="icon icon--sm" style="color:#fff"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-          </a>
-        </div>
-        <div class="about__visual reveal-right">
-          <div class="about__image-wrapper">
-            <img loading="lazy" decoding="async" src="images/losAngeles.jpg" alt="Equipo CGIC en taller territorial">
+  <main id="contenido" tabindex="-1">
+    <!-- ======== INICIO ======== -->
+    <div data-vista="inicio">
+      <section class="portada escena">
+        <div class="escena__fija">
+          <canvas class="escena__lienzo" aria-hidden="true"></canvas>
+          <div class="escena__titulo" aria-hidden="true">
+            <p class="escena__frase"><span>De la crisis</span><span class="escena__l2">a la <span class="marca marca--roja">resiliencia</span></span></p>
           </div>
-          <div class="about__accent-shape"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======== ¿POR QUÉ EXISTIMOS? — Compact stats ======== -->
-  <section class="section--compact section--alt" id="por-que">
-    <div class="container">
-      <div class="text-center reveal" style="margin-bottom:var(--space-lg);">
-        <span class="section-label">El contexto</span>
-        <h2 class="section-title mx-auto">¿Por qué <span class="accent">existimos</span>?</h2>
-        <p class="section-subtitle mx-auto">Las crisis climáticas y humanitarias son cada vez más frecuentes, intensas y complejas.</p>
-      </div>
-      <div class="stats-row stagger-children">
-        <div class="stat-card">
-          <div class="stat-card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          </div>
-          <div class="stat-card__number"><span class="count-up" data-target="350" data-suffix=" M">0</span></div>
-          <p class="stat-card__text">personas al año afectadas por desastres climáticos</p>
-          <div class="stat-card__reference">(OCHA, 2018)</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-card__icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div>
-          <div class="stat-card__number"><span class="count-up" data-target="17" data-suffix=" M">0</span></div>
-          <p class="stat-card__text">migrantes climáticos proyectados en Latinoamérica para 2050</p>
-          <div class="stat-card__reference">(CAF, 2023)</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-card__icon" style="font-family: var(--font-heading); font-size: 1.8rem; line-height: 40px;">
-            $USD
-          </div>
-          <div class="stat-card__number"><span class="count-up" data-target="4" data-prefix="$" data-suffix=" a $15">0</span></div>
-          <p class="stat-card__text">USD ahorra cada dólar invertido en prevención</p>
-          <div class="stat-card__reference">(UNDRR, 2021)</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======== PROPÓSITO ======== -->
-  <section class="purpose section--compact" id="proposito">
-    <div class="container reveal">
-      <span class="section-label" style="color:rgba(255,255,255,.5)">Propósito</span>
-      <h2 class="section-title text-center mx-auto" style="color:#fff">Nuestro propósito</h2>
-      <p class="purpose__text">Transformar el paradigma de respuesta hacia uno <strong>proactivo, articulado y territorial</strong>, que impulse la resiliencia climática y evite que las emergencias se conviertan en catástrofes.</p>
-    </div>
-  </section>
-
-  <!-- ======== VALORES — 5 compact cards ======== -->
-  <section class="section--compact" id="valores">
-    <div class="container">
-      <div class="text-center reveal" style="margin-bottom:var(--space-md)">
-        <span class="section-label">Lo que nos guía</span>
-        <h2 class="section-title mx-auto">Nuestros <span class="accent">valores</span></h2>
-      </div>
-      <div class="values-grid stagger-children">
-        <div class="value-card">
-          <div class="value-card__icon value-card__icon--img">
-            <img loading="lazy" decoding="async" src="images/valor-personas.png" alt="Centrado en las personas">
-          </div>
-          <h3 class="value-card__title">Centrado en las personas</h3>
-          <p class="value-card__text">Tecnología al servicio de experiencias más cercanas y humanas.</p>
-        </div>
-        <div class="value-card">
-          <div class="value-card__icon value-card__icon--img">
-            <img loading="lazy" decoding="async" src="images/valor-territorial.png" alt="Territorial">
-          </div>
-          <h3 class="value-card__title">Territorial</h3>
-          <p class="value-card__text">Desde las comunidades, adaptando cada solución al contexto local.</p>
-        </div>
-        <div class="value-card">
-          <div class="value-card__icon value-card__icon--img">
-            <img loading="lazy" decoding="async" src="images/valor-vision.png" alt="Visión de futuro">
-          </div>
-          <h3 class="value-card__title">Visión de futuro</h3>
-          <p class="value-card__text">Soluciones más allá de lo convencional, hacia nuevos paradigmas.</p>
-        </div>
-        <div class="value-card">
-          <div class="value-card__icon value-card__icon--img">
-            <img loading="lazy" decoding="async" src="images/valor-elastico.png" alt="Elástico">
-          </div>
-          <h3 class="value-card__title">Elástico</h3>
-          <p class="value-card__text">Estrategias flexibles para comunidades que se adaptan y fortalecen.</p>
-        </div>
-        <div class="value-card">
-          <div class="value-card__icon value-card__icon--img">
-              <img loading="lazy" decoding="async" src="images/valor-colaborativo.png" alt="Colaborativo">
+          <p class="escena__nombre" aria-hidden="true">Centro de Gestión Integral de Crisis</p>
+          <p class="escena__pista" aria-hidden="true">Deslizá para avanzar ↓</p>
+          <div class="wrap portada__in">
+            <div class="portada__txt">
+              <h1 tabindex="-1">De la crisis a&nbsp;la&nbsp;<span class="marca marca--roja">resiliencia</span></h1>
+              <p class="portada__bajada">Desarrollamos soluciones innovadoras que brinden respuesta a emergencias climáticas y humanitarias, articulando actores, tecnología y territorio.</p>
+              <div class="botones"><a class="btn" href="#que-es" data-ancla>Conocer más</a><a class="btn btn--borde" href="#sumate">Sumate</a></div>
             </div>
-          <h3 class="value-card__title">Colaborativo</h3>
-          <p class="value-card__text">Codiseño que reúne múltiples voces y diversidad de pensamiento.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======== ENFOQUE — 3 phases ======== -->
-  <section class="section--compact section--alt" id="enfoque">
-    <div class="container">
-      <div class="text-center reveal" style="margin-bottom:var(--space-md)">
-        <span class="section-label">Enfoque</span>
-        <h2 class="section-title mx-auto">Tres etapas <span class="accent">clave</span></h2>
-      </div>
-      <div class="approach__phases stagger-children">
-        <div class="phase">
-          <div class="phase__icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <div class="portada__logo"><img src="assets/logos/cgic-circular.svg" alt="Isotipo de CGIC" width="257" height="257"></div>
           </div>
-          <h3 class="phase__title">Prevención</h3>
-          <p class="phase__subtitle">Anticipación y preparación</p>
         </div>
-        <div class="phase">
-          <div class="phase__icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          </div>
-          <h3 class="phase__title">Respuesta</h3>
-          <p class="phase__subtitle">Acción inmediata</p>
-        </div>
-        <div class="phase">
-          <div class="phase__icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-          </div>
-          <h3 class="phase__title">Recuperación</h3>
-          <p class="phase__subtitle">Reconstrucción resiliente</p>
-        </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <!-- ======== CÓMO ACTUAMOS — 2 plans ======== -->
-  <section class="section--compact" id="como-actuamos">
-    <div class="container">
-      <div class="reveal" style="margin-bottom:var(--space-md)">
-        <span class="section-label">Estrategia</span>
-        <h2 class="section-title">Cómo <span class="accent">actuamos</span></h2>
-        <p class="section-subtitle">Dos planes de acción complementarios:</p>
-      </div>
-      <div class="action-plans stagger-children">
-        <div class="action-plan">
-          <div class="action-plan__header">
-            <div class="action-plan__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-            </div>
-            <h3 class="action-plan__title">Emergencias climáticas</h3>
+      <section class="wrap seccion que-es" id="que-es">
+        <div class="pila">
+          <p class="etiqueta">Sobre nosotros</p>
+          <h2 class="t2">¿Qué es <b>CGIC</b>?</h2>
+          <p class="grande">CGIC impulsa soluciones innovadoras para responder a crisis climáticas y humanitarias, fortaleciendo comunidades desde el territorio.</p>
+          <p>Integramos innovación, tecnología y trabajo territorial en un modelo de acción sistemático y replicable, desarrollando soluciones situadas que se adaptan y activan según cada crisis.</p>
+          <a class="link" href="#proyectos">Ver proyectos →</a>
+        </div>
+        <img src="assets/fotos/taller-territorial.jpg" alt="Equipo CGIC en taller territorial" width="1000" height="1333" loading="lazy">
+      </section>
+
+      <section class="existimos" id="por-que-existimos">
+        <div class="existimos__panel">
+          <div class="existimos__cab">
+            <p class="etiqueta">El contexto</p>
+            <h2 class="t2">¿Por qué <b>existimos</b>?</h2>
+            <p class="grande">Las crisis climáticas y humanitarias son cada vez más frecuentes, intensas y complejas.</p>
           </div>
-          <p class="action-plan__text">Fortalecemos capacidades locales para prevenir, responder y recuperarse frente a fenómenos climáticos extremos.</p>
-        </div>
-        <div class="action-plan">
-          <div class="action-plan__header">
-            <div class="action-plan__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            </div>
-            <h3 class="action-plan__title">Emergencias humanitarias</h3>
+          <div class="existimos__datos">
+            <article class="dato" data-mapa="mundo">
+              <div class="dato__tarjeta"><img src="assets/iconos/mundo.svg" width="800" height="800" alt="" loading="lazy"></div>
+              <div class="dato__txt">
+                <p class="dato__cifra"><span class="oculto">350M</span><span aria-hidden="true" data-pre="" data-cuenta="350" data-suf="M">350M</span></p>
+                <h3>personas al año</h3>
+                <p class="dato__detalle">Afectadas, en promedio, por desastres relacionados con el cambio climático en el mundo.</p>
+                <p class="fuente">Naciones Unidas, 2019</p>
+              </div>
+            </article>
+            <article class="dato" data-mapa="latinoamerica">
+              <div class="dato__tarjeta"><img src="assets/iconos/latinoamerica.svg" width="715" height="800" alt="" loading="lazy"></div>
+              <div class="dato__txt">
+                <p class="dato__cifra"><span class="oculto">17M</span><span aria-hidden="true" data-pre="" data-cuenta="17" data-suf="M">17M</span></p>
+                <h3>migrantes climáticos</h3>
+                <p class="dato__detalle">Proyección para América Latina hacia 2050, en los escenarios más pesimistas.</p>
+                <p class="fuente">CAF, 2023</p>
+              </div>
+            </article>
+            <article class="dato" data-mapa="argentina">
+              <div class="dato__tarjeta"><img src="assets/iconos/argentina.svg" width="384" height="800" alt="" loading="lazy"></div>
+              <div class="dato__txt">
+                <p class="dato__cifra"><span class="oculto">+5M</span><span aria-hidden="true" data-pre="+" data-cuenta="5" data-suf="M">+5M</span></p>
+                <h3>personas en barrios populares</h3>
+                <p class="dato__detalle">Las desigualdades en el acceso a servicios e infraestructura pueden agravar los impactos de los eventos extremos.</p>
+                <p class="fuente">RENABAP, 2023</p>
+              </div>
+            </article>
           </div>
-          <p class="action-plan__text">Gestión de crisis derivadas de dinámicas antrópicas que afectan directamente las condiciones de vida y exposición de las personas.</p>
+          <div class="existimos__avance" hidden>
+            <button type="button" class="existimos__pausa" aria-label="Pausar"></button>
+            <span aria-hidden="true"><i></i></span><span aria-hidden="true"><i></i></span><span aria-hidden="true"><i></i></span>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <!-- ======== IMPACTO ======== -->
-  <section class="impact section--compact section--dark" id="impacto">
-    <div class="container">
-      <div class="text-center reveal" style="margin-bottom:var(--space-md)">
-        <span class="section-label">Resultados</span>
-        <h2 class="section-title mx-auto">Impacto en nuestro <span class="accent">primer año</span></h2>
-      </div>
-      <div class="impact-grid stagger-children">
-        <div class="impact-item">
-          <div class="impact-item__number"><span class="count-up" data-target="28">0</span></div>
-          <p class="impact-item__label">instituciones articuladas</p>
+      <section class="fondo-amarillo">
+        <div class="wrap seccion">
+          <h2 class="etiqueta">Propósito</h2>
+          <p class="proposito">Transformar el paradigma de respuesta hacia uno <span class="marca marca--negra">proactivo, articulado y territorial</span>, que impulse la resiliencia climática y evite que las emergencias se conviertan en catástrofes.</p>
         </div>
-        <div class="impact-item">
-          <div class="impact-item__number"><span class="count-up" data-target="135">0</span></div>
-          <p class="impact-item__label">personas alcanzadas</p>
-        </div>
-        <div class="impact-item">
-          <div class="impact-item__number"><span class="count-up" data-target="15">0</span></div>
-          <p class="impact-item__label">personas en el equipo</p>
-        </div>
-        <div class="impact-item">
-          <div class="impact-item__number">+AR$<span class="count-up" data-target="9">0</span>M</div>
-          <p class="impact-item__label">gestionados</p>
-        </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <!-- ======== DIFERENCIAL ======== -->
-  <section class="differential section--compact" id="diferencial">
-    <div class="container reveal">
-      <h2 class="section-title text-center mx-auto">Nuestro <span style="opacity:.9">diferencial</span></h2>
-      <p class="differential__text">Integramos innovación, tecnología y trabajo territorial en un modelo de acción sistemático y replicable, desarrollando soluciones situadas que se adaptan y <br>activan según cada crisis.</p>
-    </div>
-  </section>
+      <section class="fondo-piedra">
+        <div class="wrap seccion">
+          <p class="etiqueta">Enfoque</p>
+          <h2 class="t2">Tres etapas <b>clave</b></h2>
+          <ol class="etapas">
+            <li class="etapa activa">
+              <svg class="etapa__figura" viewBox="0 0 200 200" aria-hidden="true"><circle class="onda" cx="100" cy="100" r="94"/><circle class="onda" cx="100" cy="100" r="94"/><circle class="onda" cx="100" cy="100" r="94"/><circle class="lleno" cx="100" cy="100" r="5"/></svg>
+              <span class="etapa__num" aria-hidden="true">01</span>
+              <h3>Prevención</h3>
+              <p>Anticipación y preparación</p>
+            </li>
+            <li class="etapa">
+              <svg class="etapa__figura" viewBox="0 0 200 200" aria-hidden="true"><path class="rayo" pathLength="100" d="M120.3 108.4L186.8 136.0"/><path class="rayo" pathLength="100" d="M108.4 120.3L136.0 186.8"/><path class="rayo" pathLength="100" d="M91.6 120.3L64.0 186.8"/><path class="rayo" pathLength="100" d="M79.7 108.4L13.2 136.0"/><path class="rayo" pathLength="100" d="M79.7 91.6L13.2 64.0"/><path class="rayo" pathLength="100" d="M91.6 79.7L64.0 13.2"/><path class="rayo" pathLength="100" d="M108.4 79.7L136.0 13.2"/><path class="rayo" pathLength="100" d="M120.3 91.6L186.8 64.0"/><circle cx="100" cy="100" r="10"/></svg>
+              <span class="etapa__num" aria-hidden="true">02</span>
+              <h3>Respuesta</h3>
+              <p>Acción inmediata</p>
+            </li>
+            <li class="etapa">
+              <svg class="etapa__figura" viewBox="0 0 200 200" aria-hidden="true"><rect class="bloque" x="30" y="152" width="140" height="38" rx="6"/><rect class="bloque" x="44" y="110" width="120" height="38" rx="6"/><rect class="bloque" x="34" y="68" width="112" height="38" rx="6"/><rect class="bloque" x="62" y="26" width="90" height="38" rx="6"/></svg>
+              <span class="etapa__num" aria-hidden="true">03</span>
+              <h3>Recuperación</h3>
+              <p>Reconstrucción resiliente</p>
+            </li>
+          </ol>
+        </div>
+      </section>
 
-  <!-- ======== SUMATE ======== -->
-  <section class="section--compact" id="sumate">
-    <div class="container container--wide">
-      <!-- Sumate Section -->
-      <div class="text-center reveal" style="margin-bottom:var(--space-md)">
-        <span class="section-label">Unite a nosotros</span>
-        <h2 class="section-title mx-auto"><span class="accent">Sumate</span></h2>
-      </div>
-      <div class="text-center mx-auto" style="max-width:1100px; margin-bottom:var(--space-xl);">
-        <p class="section-subtitle mx-auto" style="max-width:1000px; margin-bottom:var(--space-md);">Articulamos con diversas instituciones porque entendemos que el trabajo en red es clave para abordar desafíos complejos. Promovemos la colaboración entre el sector público, privado, universidades, organismos supranacionales, equipos técnicos y el tercer sector, con el objetivo de generar soluciones integrales en el territorio</p>
-        <p style="font-family:var(--font-heading); font-size:1.4rem; color:var(--color-title);">Podés:</p>
-        <ul style="display:flex; justify-content:center; flex-wrap:wrap; gap:var(--space-md); margin-top:var(--space-xs); font-family:var(--font-body); font-weight:500; font-size:1.05rem; color:var(--color-orange);">
-          <li>✓ Impulsar un proyecto</li>
-          <li>✓ Financiar iniciativas</li>
-          <li>✓ Articular acciones</li>
-          <li>✓ Colaborar con el equipo</li>
+      <section class="wrap seccion">
+        <p class="etiqueta">Recorré la web</p>
+        <h2 class="t2">Cuatro espacios para <b>conocernos</b></h2>
+        <div class="grilla grilla--4">
+          <a class="card card--espacio" href="#proyectos"><span class="num">01</span><span class="card__titulo">Proyectos</span><span>Una red de proyectos que se retroalimentan.</span><span class="card__cta">Entrar →</span></a>
+          <a class="card card--espacio" href="#antecedentes"><span class="num">02</span><span class="card__titulo">Antecedentes</span><span>Línea del tiempo, informes de proceso y logros.</span><span class="card__cta">Entrar →</span></a>
+          <a class="card card--espacio" href="#quienes-somos"><span class="num">03</span><span class="card__titulo">Quiénes somos</span><span>Las personas que hacen CGIC.</span><span class="card__cta">Entrar →</span></a>
+          <a class="card card--espacio" href="#sumate"><span class="num">04</span><span class="card__titulo">Sumate</span><span>Articulemos juntos y conocé a nuestros aliados.</span><span class="card__cta">Entrar →</span></a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======== PROYECTOS: RED ======== -->
+    <div data-vista="proyectos" hidden>
+      <section class="wrap intro">
+        <p class="etiqueta">Proyectos</p>
+        <h1 tabindex="-1">Un <span class="marca marca--roja">ecosistema</span> de proyectos que se retroalimentan</h1>
+        <p>En CGIC los proyectos no funcionan por separado. Cada uno comparte datos, personas y metodologías con los otros, como en un micelio. <span class="con-cursor">Pasá el cursor por un proyecto para ver con cuáles se conecta y hacé clic para abrir su ficha.</span><span class="sin-cursor">Tocá un proyecto para abrir su ficha y ver con cuáles se conecta.</span></p>
+        <ul class="leyenda">
+          <li><span class="punto" style="--c:#FFFF66"></span>Prevenir</li>
+          <li><span class="punto" style="--c:#FFC4A6"></span>Gestionar</li>
+          <li><span class="punto" style="--c:#CECEAA"></span>Recuperar</li>
+          <li><span class="punto" style="--c:#FF4A4A"></span>Articulación transversal (Micelio)</li>
         </ul>
-      </div>
-
-      <!-- Imágenes que Hablan -->
-      <div class="text-center reveal" style="margin-bottom:var(--space-md)">
-        <span class="section-label">Realidad</span>
-        <h2 class="section-title mx-auto">Imágenes que <span class="accent">hablan</span></h2>
-      </div>
-      <div class="images-grid stagger-children" style="margin-bottom:var(--space-xl);">
-        <a href="https://elpais.com/argentina/2026-01-10/incendios-forestales-devastan-la-patagonia-argentina-en-imagenes.html" target="_blank" rel="noopener" class="image-card">
-          <img loading="lazy" decoding="async" src="images/imgHablan3.avif" alt="Incendios forestales en Patagonia">
-          <div class="image-card__overlay">
-            <p class="image-card__caption">Incendios forestales en la Patagonia</p>
-            <p class="image-card__source">Fuente: El País</p>
-          </div>
-        </a>
-        <a href="https://www.bbc.com/mundo/articles/clyrd8zmge9o" target="_blank" rel="noopener" class="image-card">
-          <img loading="lazy" decoding="async" src="images/imgQeHablan2.webp" alt="Emergencias climáticas">
-          <div class="image-card__overlay">
-            <p class="image-card__caption">Emergencias climáticas</p>
-            <p class="image-card__source">Fuente: BBC Mundo</p>
-          </div>
-        </a>
-        <a href="https://www.a24.com/actualidad/ola-polar-ya-son-tres-las-personas-situacion-calle-que-murieron-frio-n1117878" target="_blank" rel="noopener" class="image-card">
-          <img loading="lazy" decoding="async" src="images/frio-polarjpg.webp" alt="Emergencias humanitarias urbanas">
-          <div class="image-card__overlay">
-            <p class="image-card__caption">Emergencias humanitarias urbanas</p>
-            <p class="image-card__source">Fuente: A24</p>
-          </div>
-        </a>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ALLIES -->
-  <section class="section--compact section--alt" style="overflow-x: hidden;">
-    <div class="container">
-      <div class="text-center reveal" style="margin-bottom:var(--space-md)">
-        <span class="section-label">Red</span>
-        <h2 class="section-title mx-auto">Aliados y <span class="accent">articulaciones</span></h2>
-        <p class="section-subtitle mx-auto">Organizaciones, universidades y redes globales que nos acompañaron en 2025:</p>
-      </div>
-    </div>
-    <div class="allies-slider-container">
-        <div class="allies-slider-track">
-          <!-- ORIGINAL SET -->
-          <div class="ally-card">
-            <img loading="lazy" decoding="async" src="images/org-aurora.png" alt="Aurora Humanitarian Initiative" class="ally-card__logo">
-            <span class="ally-card__name">Aurora Humanitarian Initiative</span>
-          </div>
-          <div class="ally-card">
-            <img loading="lazy" decoding="async" src="images/org-uncuyo.png" alt="Universidad Nacional de Cuyo" class="ally-card__logo">
-            <span class="ally-card__name">UNCUYO</span>
-          </div>
-          <div class="ally-card">
-            <img loading="lazy" decoding="async" src="images/org-blok.png" alt="BLOK Design" class="ally-card__logo">
-            <span class="ally-card__name">BLOK Design</span>
-          </div>
-          <div class="ally-card">
-            <img loading="lazy" decoding="async" src="images/org-bloomberg.png" alt="Bloomberg Center for Public Innovation" class="ally-card__logo">
-            <span class="ally-card__name">Bloomberg Center</span>
-          </div>
-          <div class="ally-card">
-            <img loading="lazy" decoding="async" src="images/org-uclg.png" alt="UCLG" class="ally-card__logo">
-            <span class="ally-card__name">UCLG</span>
-          </div>
-          <div class="ally-card">
-            <img loading="lazy" decoding="async" src="images/org-oikos.png" alt="Oikos Red Ambiental" class="ally-card__logo">
-            <span class="ally-card__name">Oikos Red Ambiental</span>
-          </div>
-          <div class="ally-card">
-            <img loading="lazy" decoding="async" src="images/org-lupa.png" alt="Fundación Lupa" class="ally-card__logo">
-            <span class="ally-card__name">Fundación Lupa</span>
-          </div>
-          <div class="ally-card">
-            <img loading="lazy" decoding="async" src="images/org-extrabrut.png" alt="Grupo ExtraBrut" class="ally-card__logo">
-            <span class="ally-card__name">Grupo ExtraBrut</span>
-          </div>
-          <div class="ally-card">
-            <img loading="lazy" decoding="async" src="images/org-steel.png" alt="Escuela de Steel Framing" class="ally-card__logo">
-            <span class="ally-card__name">Escuela de Steel Framing</span>
-          </div>
-          <div class="ally-card">
-            <img loading="lazy" decoding="async" src="images/org-lujan.png" alt="Luján Sustentable" class="ally-card__logo">
-            <span class="ally-card__name">Luján Sustentable</span>
-          </div>
-          <div class="ally-card">
-            <img loading="lazy" decoding="async" src="images/org-asuntos-del-sur.png" alt="Asuntos del Sur" class="ally-card__logo">
-            <span class="ally-card__name">Asuntos del Sur</span>
-          </div>
-          <div class="ally-card">
-            <img loading="lazy" decoding="async" src="images/org-uncongreso.png" alt="Universidad de Congreso" class="ally-card__logo">
-            <span class="ally-card__name">Universidad de Congreso</span>
-          </div>
-          <!-- DUPLICATED SET FOR SEAMLESS SCROLL -->
-          <div class="ally-card">
-            <img loading="lazy" decoding="async" src="images/org-aurora.png" alt="Aurora Humanitarian Initiative" class="ally-card__logo">
-            <span class="ally-card__name">Aurora Humanitarian Initiative</span>
-          </div>
-          <div class="ally-card">
-            <img loading="lazy" decoding="async" src="images/org-uncuyo.png" alt="Universidad Nacional de Cuyo" class="ally-card__logo">
-            <span class="ally-card__name">UNCUYO</span>
-          </div>
-          <div class="ally-card">
-            <img loading="lazy" decoding="async" src="images/org-blok.png" alt="BLOK Design" class="ally-card__logo">
-            <span class="ally-card__name">BLOK Design</span>
-          </div>
-          <div class="ally-card">
-            <img loading="lazy" decoding="async" src="images/org-bloomberg.png" alt="Bloomberg Center for Public Innovation" class="ally-card__logo">
-            <span class="ally-card__name">Bloomberg Center</span>
-          </div>
-          <div class="ally-card">
-            <img loading="lazy" decoding="async" src="images/org-uclg.png" alt="UCLG" class="ally-card__logo">
-            <span class="ally-card__name">UCLG</span>
-          </div>
-          <div class="ally-card">
-            <img loading="lazy" decoding="async" src="images/org-oikos.png" alt="Oikos Red Ambiental" class="ally-card__logo">
-            <span class="ally-card__name">Oikos Red Ambiental</span>
-          </div>
-          <div class="ally-card">
-            <img loading="lazy" decoding="async" src="images/org-lupa.png" alt="Fundación Lupa" class="ally-card__logo">
-            <span class="ally-card__name">Fundación Lupa</span>
-          </div>
-          <div class="ally-card">
-            <img loading="lazy" decoding="async" src="images/org-extrabrut.png" alt="Grupo ExtraBrut" class="ally-card__logo">
-            <span class="ally-card__name">Grupo ExtraBrut</span>
-          </div>
-          <div class="ally-card">
-            <img loading="lazy" decoding="async" src="images/org-steel.png" alt="Escuela de Steel Framing" class="ally-card__logo">
-            <span class="ally-card__name">Escuela de Steel Framing</span>
-          </div>
-          <div class="ally-card">
-            <img loading="lazy" decoding="async" src="images/org-lujan.png" alt="Luján Sustentable" class="ally-card__logo">
-            <span class="ally-card__name">Luján Sustentable</span>
-          </div>
-          <div class="ally-card">
-            <img loading="lazy" decoding="async" src="images/org-asuntos-del-sur.png" alt="Asuntos del Sur" class="ally-card__logo">
-            <span class="ally-card__name">Asuntos del Sur</span>
-          </div>
-          <div class="ally-card">
-            <img loading="lazy" decoding="async" src="images/org-uncongreso.png" alt="Universidad de Congreso" class="ally-card__logo">
-            <span class="ally-card__name">Universidad de Congreso</span>
+      </section>
+      <section class="wrap" aria-label="Red interactiva de proyectos">
+        <p class="red-ayuda">Deslizá hacia los lados para ver toda la red.</p>
+        <div class="red-scroll" id="red-scroll">
+          <div class="red" id="red">
+            <svg id="red-lineas" width="1080" height="700" viewBox="0 0 1080 700" aria-hidden="true"></svg>
+            <a class="hub" href="#cgic"><span><img src="assets/logos/cgic-circular.svg" alt=""></span><b>Conocé CGIC</b></a>
+            <div id="red-nodos"></div>
+            <div id="red-etiquetas" aria-hidden="true"></div>
           </div>
         </div>
-      </div>
-  </section>
-
-  <!-- ======== CONTACTO ======== -->
-  <section class="section--compact" id="contacto">
-    <div class="container">
-      <div class="text-center reveal" style="margin-bottom:var(--space-md)">
-        <span class="section-label">Hablemos</span>
-        <h2 class="section-title mx-auto">Contacto</h2>
-      </div>
-      <div class="contact-grid stagger-children">
-        <a href="mailto:cgic.argentina@gmail.com" class="contact-card">
-          <div class="contact-card__icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </section>
+      <section class="wrap">
+        <div class="micelio">
+          <img src="assets/logos/micelio.png" alt="Micelio, expansión territorial e inteligencia colectiva" width="258" height="96">
+          <div>
+            <h2 class="rotulo">Línea transversal</h2>
+            <p>Micelio fortalece y acompaña a otros gestores y a organizaciones territoriales para facilitarles su gestión. Con los Bomberos Voluntarios de la Ciudad de Mendoza, por ejemplo, se hace un proceso de acompañamiento, identificación de necesidades y fortalecimiento institucional.</p>
+            <p>No trabajamos con los bomberos para hacer cosas, sino para facilitar su trabajo diario.</p>
           </div>
-          <div><div class="contact-card__label">Email</div><div class="contact-card__value">cgic.argentina@gmail.com</div></div>
-        </a>
-        <a href="https://wa.me/5492616327027" target="_blank" rel="noopener" class="contact-card">
-          <div class="contact-card__icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-          </div>
-          <div><div class="contact-card__label">WhatsApp</div><div class="contact-card__value">+54 9 261 6327027</div></div>
-        </a>
-        <a href="https://www.instagram.com/cgic.argentina/" target="_blank" rel="noopener" class="contact-card">
-          <div class="contact-card__icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-          </div>
-          <div><div class="contact-card__label">Instagram</div><div class="contact-card__value">@cgic.argentina</div></div>
-        </a>
-        <a href="https://linkedin.com/company/centro-de-gestion-integral-de-crisis-cgic" target="_blank" rel="noopener" class="contact-card">
-          <div class="contact-card__icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-          </div>
-          <div><div class="contact-card__label">LinkedIn</div><div class="contact-card__value">CGIC</div></div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======== FOOTER ======== -->
-  <footer class="footer" id="footer">
-    <div class="container">
-      <div class="footer__inner">
-        <div class="footer__brand">
-          <div class="footer__logo"><img loading="lazy" decoding="async" src="images/logo-cgic.png" alt="CGIC" class="footer__logo-img"></div>
-          <p class="footer__tagline">Soluciones situadas, replicables y con impacto territorial.</p>
         </div>
+      </section>
+      <section class="wrap seccion">
+        <p class="etiqueta">Articulemos</p>
+        <h2 class="t2">Oportunidades para <b>trabajar en conjunto</b></h2>
+        <p class="bajada">Estos son los proyectos que necesitamos articular con otros para hacerlos realidad. <span class="con-cursor opps-ayuda">Pasá el cursor por cada ficha para conocerlos.</span><span class="sin-cursor opps-ayuda">Tocá cada ficha para conocerlos.</span></p>
+        <div class="opps">
+          <article class="opp" tabindex="0" style="--bg:#CECEAA"><div class="opp__top"><span>01</span><span>Hábitat y clima</span></div><div><h3>Refugio bioclimático comunitario</h3><div class="opp__mas"><div><p>Refugio comunitario con criterios bioclimáticos, co-diseñado por el Hub de Innovación Climática y Hábitat de CGIC.</p><p>Buscamos organizaciones, instituciones y empresas con quienes articular para hacerlo posible.</p><a class="btn btn--amarillo" href="#sumate">Quiero articular →</a></div></div></div></article>
+          <article class="opp" tabindex="0" style="--bg:#FFC4A6"><div class="opp__top"><span>02</span><span>Gestionar</span></div><div><h3>AR.terrIA</h3><div class="opp__mas"><div><p>Herramienta digital de inteligencia territorial que releva necesidades en el territorio y digitaliza procesos y aportes.</p><p>Buscamos organizaciones, instituciones y empresas con quienes articular para hacerlo posible.</p><a class="btn btn--amarillo" href="#sumate">Quiero articular →</a></div></div></div></article>
+          <article class="opp" tabindex="0" style="--bg:#FFFF66"><div class="opp__top"><span>03</span><span>Prevenir</span></div><div><h3>Campamento intercuidado</h3><div class="opp__mas"><div><p>Espacio de inter-cuidado para fortalecer las capacidades individuales y colectivas de quienes trabajan en la primera línea de la gestión de emergencias.</p><p>Buscamos organizaciones, instituciones y empresas con quienes articular para hacerlo posible.</p><a class="btn btn--amarillo" href="#sumate">Quiero articular →</a></div></div></div></article>
+          <article class="opp" tabindex="0" style="--bg:#937A55;--fg:#fff"><div class="opp__top"><span>04</span><span>Recuperar</span></div><div><h3>Mobiliario Armar Hogar</h3><div class="opp__mas"><div><p>Mobiliario modular y equipamiento a partir de plástico reciclado, para responder a necesidades habitacionales y comunitarias.</p><p>Buscamos organizaciones, instituciones y empresas con quienes articular para hacerlo posible.</p><a class="btn btn--amarillo" href="#sumate">Quiero articular →</a></div></div></div></article>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======== FICHA DE PROYECTO (se completa desde data.js) ======== -->
+    <div data-vista="ficha" id="ficha" hidden></div>
+
+    <!-- ======== PÁGINA CGIC ======== -->
+    <div data-vista="cgic" hidden>
+      <div class="wrap volver"><a class="link" href="#proyectos">← Volver a la red de proyectos</a></div>
+      <section class="wrap ficha__cab">
+        <div class="ficha__logos"><img class="ficha__cgic" src="assets/logos/cgic-negro.svg" alt="CGIC"><span class="regla"></span><span class="rotulo">Centro de Gestión Integral de Crisis</span></div>
+        <h1 tabindex="-1">Diseñamos procesos <b>inspirados en la crisis</b></h1>
+        <ul class="leyenda leyenda--grande">
+          <li><span class="punto" style="--c:#FFFF66"></span>Prevención</li>
+          <li><span class="punto" style="--c:#FFC4A6"></span>Respuesta</li>
+          <li><span class="punto" style="--c:#CECEAA"></span>Recuperación</li>
+        </ul>
+      </section>
+      <section class="fondo-piedra">
+        <div class="wrap seccion">
+          <p class="etiqueta">Qué hacemos</p>
+          <h2 class="t2">Líneas de <b>acción</b></h2>
+          <div class="lineas">
+            <div><span class="circulo" style="--c:#FFFF66;--x:-12px;--y:-4px"></span><h3>Emergencias climáticas</h3><p>Tiene como objetivo fortalecer las capacidades locales para responder a los impactos y contingencias que surgen tras fenómenos climáticos extremos que afectan a territorios con alta vulnerabilidad.</p></div>
+            <div><span class="circulo" style="--c:#FF4A4A;--x:68px;--y:62px"></span><h3>Emergencias humanitarias</h3><p>Tiene como objetivo fortalecer las capacidades locales para la gestión de crisis originadas por presiones, decisiones o dinámicas antrópicas que afectan directamente la situación y exposición de las personas.</p></div>
+          </div>
+        </div>
+      </section>
+      <section class="wrap seccion">
+        <p class="etiqueta">Liderazgo</p>
+        <h2 class="t2">Equipo de <b>liderazgo</b></h2>
+        <ul class="personas-fila personas-fila--grande" id="liderazgo"></ul>
+        <div class="botones"><a class="btn" href="#proyectos">Ver los proyectos</a><a class="btn btn--borde" href="#quienes-somos">Conocer al equipo</a></div>
+      </section>
+    </div>
+
+    <!-- ======== ANTECEDENTES ======== -->
+    <div data-vista="antecedentes" hidden>
+      <section class="wrap intro">
+        <p class="etiqueta">Antecedentes</p>
+        <h1 tabindex="-1">Trayectoria, <b>informes y logros</b></h1>
+        <p>El recorrido de CGIC y el lugar donde reunimos los informes de proceso, los logros y los recursos que producimos.</p>
+      </section>
+      <section class="wrap seccion seccion--corta">
+        <h2 class="t3">Línea del tiempo</h2>
+        <ol class="hitos" id="hitos"></ol>
+      </section>
+      <section class="fondo-piedra">
+        <div class="wrap seccion">
+          <p class="etiqueta">Documentos</p>
+          <h2 class="t2">Informes, logros y <b>recursos</b></h2>
+          <div class="filtros" id="docs-filtros" role="group" aria-label="Tipo de documento">
+            <button type="button" data-v="informes">Informes de proceso</button><button type="button" data-v="logros">Logros</button><button type="button" data-v="recursos">Recursos</button>
+          </div>
+          <ul class="docs" id="docs" aria-live="polite"></ul>
+        </div>
+      </section>
+      <section class="wrap seccion">
+        <p class="etiqueta">Resultados</p>
+        <h2 class="t2">Impacto en nuestro <b>primer año</b></h2>
+        <div class="resultados">
+          <div><strong>[00]</strong>instituciones articuladas</div>
+          <div><strong>[00]</strong>personas alcanzadas</div>
+          <div><strong>21</strong>personas en el equipo</div>
+          <div><strong>[+AR$0M]</strong>gestionados</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======== QUIÉNES SOMOS ======== -->
+    <div data-vista="quienes-somos" hidden>
+      <section class="wrap intro intro--equipo">
         <div>
-          <h4 class="footer__section-title">Secciones</h4>
-          <div class="footer__links">
-            <a href="index.html" class="footer__link">Inicio</a>
-            <a href="proyectos.html" class="footer__link">Proyectos</a>
-            <a href="equipo.html" class="footer__link">Equipo y aliados</a>
-            <a href="trayectoria.html" class="footer__link">Historia</a>
-          </div>
+          <p class="etiqueta">Quiénes somos</p>
+          <h1 tabindex="-1">Las personas que <b>hacen CGIC</b></h1>
+          <p>Somos un equipo técnico de 21 personas, con perfiles en gestión ambiental, geografía, sociología, ciencia política y cartografía, organizado en torno a los proyectos.</p>
         </div>
-        <div>
-          <h4 class="footer__section-title">Contacto</h4>
-          <div class="footer__links">
-            <a href="mailto:cgic.argentina@gmail.com" class="footer__link">cgic.argentina@gmail.com</a>
-            <a href="https://wa.me/5492616327027" class="footer__link">+54 9 261 6327027</a>
-          </div>
+        <p class="insignia"><strong>21</strong> personas · múltiples disciplinas</p>
+      </section>
+      <div class="wrap equipo" id="equipo-tarjetas"></div>
+    </div>
+
+    <!-- ======== NOTICIAS ======== -->
+    <div data-vista="noticias" hidden>
+      <section class="wrap intro">
+        <p class="etiqueta">Noticias</p>
+        <h1 tabindex="-1">Lo último de <span class="marca marca--roja">CGIC</span></h1>
+        <p>Novedades de nuestros proyectos, articulaciones y actividades en el territorio.</p>
+      </section>
+      <section class="wrap seccion seccion--corta">
+        <div class="filtros" id="noticias-filtros" role="group" aria-label="Filtrar noticias">
+          <button type="button" data-v="todas">Todas</button><button type="button" data-v="prevenir">Prevenir</button><button type="button" data-v="gestionar">Gestionar</button><button type="button" data-v="recuperar">Recuperar</button><button type="button" data-v="institucional">Institucional</button>
         </div>
+        <div class="noticias" id="noticias-lista" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <!-- ======== SUMATE ======== -->
+    <div data-vista="sumate" hidden>
+      <section class="wrap seccion sumate">
+        <div class="pila">
+          <p class="etiqueta">Unite a nosotros</p>
+          <h1 tabindex="-1">Sumate</h1>
+          <p class="grande">Articulamos con diversas instituciones porque entendemos que el trabajo en red es clave para abordar desafíos complejos.</p>
+          <p>Promovemos la colaboración entre el sector público, privado, universidades, organismos supranacionales, equipos técnicos y el tercer sector, con el objetivo de generar soluciones integrales en el territorio.</p>
+        </div>
+        <div class="pila">
+          <h2 class="rotulo">Podés</h2>
+          <ul class="podes"><li>Impulsar un proyecto</li><li>Financiar iniciativas</li><li>Articular acciones</li><li>Colaborar con el equipo</li></ul>
+          <a class="btn" href="#contacto" data-ancla>Hablemos</a>
+        </div>
+      </section>
+      <section class="fondo-piedra">
+        <div class="wrap seccion">
+          <p class="etiqueta">Red</p>
+          <h2 class="t2">Aliados y <b>articulaciones</b></h2>
+          <p class="bajada">Organizaciones, universidades y redes globales que nos acompañaron en 2025:</p>
+          <ul class="aliados">
+            <li><img src="assets/aliados/aurora.png" width="720" height="186" alt="Aurora Humanitarian Initiative" loading="lazy"></li>
+            <li><img src="assets/aliados/uncuyo.png" width="231" height="81" alt="UNCUYO" loading="lazy"></li>
+            <li><img src="assets/aliados/blok.png" width="500" height="194" alt="BLOK Design" loading="lazy"></li>
+            <li><img src="assets/aliados/bloomberg.png" width="489" height="143" alt="Bloomberg Center" loading="lazy"></li>
+            <li><img src="assets/aliados/uclg.png" width="446" height="199" alt="UCLG" loading="lazy"></li>
+            <li><img src="assets/aliados/oikos.png" width="294" height="227" alt="Oikos Red Ambiental" loading="lazy"></li>
+            <li><img src="assets/aliados/lupa.png" width="273" height="140" alt="Fundación Lupa" loading="lazy"></li>
+            <li><img src="assets/aliados/extrabrut.png" width="479" height="130" alt="Grupo ExtraBrut" loading="lazy"></li>
+            <li><img src="assets/aliados/steel-framing.png" width="361" height="96" alt="Escuela de Steel Framing" loading="lazy"></li>
+            <li><img src="assets/aliados/lujan-sustentable.png" width="273" height="189" alt="Luján Sustentable" loading="lazy"></li>
+            <li><img src="assets/aliados/asuntos-del-sur.png" width="308" height="126" alt="Asuntos del Sur" loading="lazy"></li>
+            <li><img src="assets/aliados/universidad-congreso.png" width="720" height="195" alt="Universidad de Congreso" loading="lazy"></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pie" id="contacto">
+    <div class="wrap">
+      <div class="pie__cols">
+        <div><img src="assets/logos/cgic-blanco.svg" alt="CGIC" width="140" height="42"><p>Soluciones situadas, replicables y con impacto territorial.</p></div>
+        <nav aria-label="Secciones"><h2 class="rotulo">Secciones</h2><a href="#inicio">Inicio</a><a href="#proyectos">Proyectos</a><a href="#antecedentes">Antecedentes</a><a href="#quienes-somos">Quiénes somos</a><a href="#noticias">Noticias</a><a href="#sumate">Sumate</a></nav>
+        <address><h2 class="rotulo">Contacto</h2><a href="mailto:cgic.argentina@gmail.com">cgic.argentina@gmail.com</a><a href="tel:+5492616327027">+54 9 261 6327027</a><a href="https://www.instagram.com/cgic.argentina/" target="_blank" rel="noopener">@cgic.argentina</a><a href="https://linkedin.com/company/centro-de-gestion-integral-de-crisis-cgic" target="_blank" rel="noopener">LinkedIn</a></address>
       </div>
-      <div class="footer__bottom">
-        <p>© 2025 CGIC — Centro de Gestión Integral de Crisis</p>
-        <div class="footer__socials">
-          <a href="https://www.instagram.com/cgic.argentina/" target="_blank" rel="noopener" class="footer__social" aria-label="Instagram">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-          </a>
-          <a href="https://linkedin.com/company/centro-de-gestion-integral-de-crisis-cgic" target="_blank" rel="noopener" class="footer__social" aria-label="LinkedIn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-          </a>
-          <a href="https://wa.me/5492616327027" target="_blank" rel="noopener" class="footer__social" aria-label="WhatsApp">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-          </a>
-        </div>
-      </div>
+      <div class="pie__legal"><span>© 2026 CGIC — Centro de Gestión Integral de Crisis</span><span>Argentina · Emergencias climáticas y humanitarias</span></div>
     </div>
   </footer>
 
-  <button class="back-to-top" id="back-to-top" aria-label="Volver arriba">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-  </button>
-
+  <script src="data.js"></script>
   <script src="scripts.js"></script>
+  <script src="escena-3d.js"></script>
+  <script src="escena.js"></script>
+  <script src="existimos.js"></script>
+  <script src="etapas.js"></script>
+  <script src="efectos.js"></script>
 </body>
 </html>
