@@ -1,0 +1,54 @@
+/* Quiénes somos: una fila por proyecto (ver filas.js).
+   Mismo recurso que el banner de aliados: el nombre fijo a la izquierda y las personas pasando, desvanecidas en los bordes. */
+.equipo{padding-bottom:104px}
+.filas{--foto:clamp(104px,11.4vw,180px);--texto:clamp(148px,14.5vw,224px);display:flex;flex-direction:column;gap:12px}
+.fila{position:relative;display:grid;grid-template-columns:minmax(0,27fr) minmax(0,73fr);align-items:stretch;background:var(--suave);border-radius:var(--radio);overflow:hidden;overflow:clip}
+.fila__cab{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;padding:20px 0 20px clamp(24px,2.9vw,48px)}
+.fila h2{font-size:clamp(28px,2.75vw,44px);font-weight:400;line-height:1.24;letter-spacing:-.018em;text-wrap:balance}
+/* El color de cada proyecto va solo en su título, resaltado como en el resto del sitio */
+.fila h2 span{background:var(--c);color:var(--tinta,#000);border-radius:8px;padding:.02em .24em .06em;margin-left:-.06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.fila .link{padding-block:6px;font-size:16px}
+.fila__cinta{position:relative;height:calc(var(--foto)*1.3);overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(90deg,#0000,#000 12%,#000 93%,#0000);mask-image:linear-gradient(90deg,#0000,#000 12%,#000 93%,#0000)}
+.fila__cinta.arrastrando{cursor:grabbing}
+.fila__cinta li{position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;gap:clamp(14px,1.3vw,20px);will-change:transform}
+
+/* Retrato. Las iniciales están debajo de la foto: sin foto, o si no carga, se ven ellas. */
+.retrato{position:relative;flex:none;width:var(--foto);height:var(--foto);border-radius:50%;overflow:hidden;background:#fff;transition:scale .45s cubic-bezier(.2,.7,.2,1),box-shadow .35s,filter .35s,opacity .35s}
+.retrato>*{position:absolute;inset:0;width:100%;height:100%}
+.retrato img{object-fit:cover;object-position:center 30%;scale:1.12;pointer-events:none} /* las fotos actuales traen un borde blanco: el aumento lo deja afuera */
+.retrato__ini{display:grid;place-items:center;font-size:calc(var(--foto)*.34);font-weight:300;letter-spacing:-.02em}
+.fila__quien{width:var(--texto);display:flex;flex-direction:column;gap:4px;font-size:clamp(15px,1.15vw,17px);font-weight:400;line-height:1.28;text-wrap:pretty;transition:opacity .35s,translate .45s cubic-bezier(.2,.7,.2,1)}
+.fila__quien strong{font-size:clamp(18px,1.5vw,23px);font-weight:500;line-height:1.14}
+
+/* Al llegar a la fila, su gente aparece de a una */
+.filas--viva .fila:not(.vista) .retrato{scale:.3;opacity:0}
+.filas--viva .fila:not(.vista) .fila__quien{opacity:0}
+.filas--viva .fila.vista:not(.lista) :is(.retrato,.fila__quien){transition-delay:calc(var(--n)*90ms)}
+/* Con el mouse sobre alguien: crece, lo rodea el color del proyecto y el resto de su fila baja a gris */
+.fila__cinta.encima li:hover .retrato{scale:1.09;box-shadow:0 0 0 6px var(--c)}
+.fila__cinta.encima li:hover .fila__quien{translate:10px 0}
+.fila__cinta.encima:has(li:hover) li:not(:hover) .retrato{filter:grayscale(1);opacity:.55}
+.fila__cinta.encima:has(li:hover) li:not(:hover) .fila__quien{opacity:.45}
+
+.filas__pausa{align-self:flex-end;display:flex;align-items:center;gap:10px;margin-bottom:4px;background:#fff;border:1.5px solid #000;border-radius:999px;padding:8px 20px;font-size:15px;font-weight:400;line-height:1.4}
+.filas__pausa:hover{background:#000;color:#fff}
+.filas__pausa::before{content:"";width:10px;height:12px;border:solid currentColor;border-width:0 3px}
+.filas__pausa.en-pausa::before{width:0;height:0;border-width:6px 0 6px 10px;border-color:transparent currentColor}
+
+/* Filas que no se deslizan: Dirección y, con movimiento reducido, todas */
+.fila--quieta .fila__cinta{height:auto;cursor:auto;overflow:visible;touch-action:auto;-webkit-mask:none;mask:none;user-select:auto;-webkit-user-select:auto}
+.fila--quieta ul{display:flex;flex-wrap:wrap;gap:20px clamp(16px,2.4vw,64px);padding:calc(var(--foto)*.15) 24px calc(var(--foto)*.15) 8.8%}
+.fila--quieta li{position:static;height:auto}
+
+@media (max-width:860px){
+  .equipo{padding-bottom:72px}
+  .filas{--foto:clamp(100px,29vw,150px);--texto:clamp(142px,40vw,210px)}
+  .fila{grid-template-columns:minmax(0,1fr)}
+  .fila__cab{flex-direction:row;align-items:baseline;justify-content:space-between;gap:16px;padding:22px 20px 0}
+  .fila h2{font-size:clamp(20px,6.2vw,34px)}
+  .fila .link{white-space:nowrap}
+  .fila__cinta{height:calc(var(--foto)*1.34);-webkit-mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}
+  .fila--quieta ul{padding:18px 20px 22px}
+  .fila--quieta li{flex:1 1 calc(50% - 16px);min-width:min(100%,270px)}
+  .fila--quieta .fila__quien{flex:0 1 var(--texto);width:auto}
+}

@@ -14,7 +14,7 @@
   /* ---------- Aparecer ---------- */
   const APARECEN = [
     ".seccion>:is(.etiqueta,.t2,.t3,.grande,.bajada,.link,.botones)", ".que-es>*>*", ".que-es>img", ".sumate>*>*", ".existimos__cab>*",
-    ".etapa", ".grilla>*", ".lineas>div", ".hito", ".docs>li", ".noticia", ".opp", ".equipo-card", ".aliados__cab>*", ".resultados>*", ".micelio",
+    ".etapa", ".grilla>*", ".lineas>div", ".hito", ".docs>li", ".noticia", ".opp", ".aliados__cab>*", ".resultados>*", ".micelio",
   ].join(",");
   const vistos = new WeakSet();
   const revelar = (el, orden = 0) => {

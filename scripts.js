@@ -2,7 +2,6 @@
   "use strict";
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const porId = Object.fromEntries(PROYECTOS.map((p) => [p.id, p]));
   const punto = (color) => `<span class="punto" style="--c:${color}"></span>`;
 
   /* ---------- Personas ---------- */
@@ -12,15 +11,6 @@
     : `<span class="persona__ini" aria-hidden="true">${iniciales(p.nombre)}</span>`}
     <span class="persona__txt"><strong>${p.nombre}</strong><span>${p.rol}</span></span></li>`;
 
-  $("#equipo-tarjetas").innerHTML = TARJETAS_EQUIPO.map((t) => `
-    <section class="equipo-card">
-      <header>${punto(porId[t.id].color)}<h2>${t.titulo}</h2><a class="link" href="#proyectos/${porId[t.id].slug}" aria-label="Ver proyecto ${t.titulo}">Ver proyecto →</a></header>
-      <ul>${EQUIPO[t.id].map(persona).join("")}</ul>
-    </section>`).join("") + `
-    <section class="equipo-card equipo-card--direccion">
-      <header>${punto("#FFFF66")}<h2>Dirección</h2></header>
-      <ul>${EQUIPO.micelio.map(persona).join("")}</ul>
-    </section>`;
   $("#liderazgo").innerHTML = EQUIPO.micelio.map(persona).join("");
 
   /* ---------- Línea del tiempo ---------- */

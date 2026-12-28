@@ -2,11 +2,14 @@
    Los textos entre [corchetes] son datos pendientes: ver sección 13 del documento descriptivo. */
 const COLOR = { prevenir: "#FFFF66", gestionar: "#FFC4A6", recuperar: "#CECEAA", micelio: "#FF4A4A" };
 
-/* Personas por proyecto. foto: nombre de archivo en assets/equipo/ (sin foto se muestran las iniciales). */
+/* Personas por proyecto. Sin foto se muestran las iniciales.
+   Para sumar una foto: guardarla en assets/equipo/ como nombre-apellido.jpg (cuadrada, de 480 px o más, con la cara al centro)
+   y agregar foto: "nombre-apellido" a la persona.
+   zoom (opcional, 1.12 si no se indica): acerca la foto en Quiénes somos, si la cara queda chica o se ve un borde. */
 const EQUIPO = {
   bajar: [
     { nombre: "Sofía Gómez", rol: "Coordinadora de innovación psicosocial y resiliencia", foto: "sofia-gomez" },
-    { nombre: "Abril Morcos", rol: "Especialista en investigación aplicada", foto: "abril-morcos" },
+    { nombre: "Abril Morcos", rol: "Especialista en investigación aplicada", foto: "abril-morcos", zoom: 1.25 },
     { nombre: "Pilar Sarmiento", rol: "Técnica en psicología" },
     { nombre: "Victoria", rol: "Técnica en psicología" },
     { nombre: "Belén Pereira", rol: "Técnica en sociología" }

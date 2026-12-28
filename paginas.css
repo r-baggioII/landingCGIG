@@ -14,22 +14,12 @@ main{--radio:24px;--suave:color-mix(in srgb,var(--gris) 50%,#fff)}
 .micelio::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--rojo)}
 .micelio img{mix-blend-mode:multiply}
 
-/* Equipo */
-.equipo{gap:16px}
-.equipo-card{border:0;border-radius:var(--radio);background:var(--suave);padding:28px 24px}
-.equipo-card .persona__ini{background:#fff}
-.equipo-card--direccion .persona{font-size:22px}
-.equipo-card--direccion .persona__txt>span{font-size:18px}
-
 /* Fotos y noticias */
 .hito__fotos>*{border-radius:14px}
 .noticia{border-top:0;padding-top:0}
 .noticia__img{border-radius:var(--radio);padding:20px}
 [data-vista="inicio"] .fondo-piedra+.seccion{padding-top:16px}
 
-@media (min-width:1144px){
-  .equipo-card:nth-child(4) .persona,.equipo-card:nth-child(5) .persona{width:116px}
-}
 @media (max-width:860px){
   /* Las fichas quedan abiertas sobre su color: el botón va en negro para que se distinga */
   .opp .btn--amarillo{background:#000;border-color:#000;color:#fff}

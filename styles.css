@@ -95,7 +95,7 @@ h1{font-size:clamp(40px,5.6vw,72px);line-height:1.05;font-weight:400;letter-spac
 /* Encabezado de cada espacio */
 .intro{padding-block:64px 40px;display:flex;flex-direction:column;gap:24px;align-items:flex-start}
 .intro h1{max-width:900px;font-size:clamp(38px,5vw,64px)}
-.intro p:not(.etiqueta,.insignia){font-size:var(--texto-1);line-height:1.4;max-width:36em}
+.intro p:not(.etiqueta){font-size:var(--texto-1);line-height:1.4;max-width:36em}
 .leyenda{display:flex;flex-wrap:wrap;gap:12px 28px;font-size:15px;font-weight:400}
 .leyenda li{display:flex;align-items:center;gap:10px}
 .leyenda .punto{width:16px;height:16px}
@@ -142,23 +142,6 @@ h1{font-size:clamp(40px,5.6vw,72px);line-height:1.05;font-weight:400;letter-spac
 .personas-fila--grande .persona img{width:112px;height:130px;border-radius:16px}
 .personas-fila--grande strong{font-size:22px;font-weight:500}
 .personas-fila--grande .persona__txt>span{font-size:16px}
-.intro--equipo{flex-direction:row;flex-wrap:wrap;align-items:flex-end;justify-content:space-between}
-.intro--equipo>div{display:flex;flex-direction:column;gap:24px;flex:1 1 560px}
-.insignia{background:var(--amarillo);border-radius:999px;padding:10px 22px;font-size:15px;font-weight:500;display:flex;align-items:center;gap:10px}
-.insignia strong{font-size:27px;font-weight:500;line-height:1.2}
-.equipo{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;padding-bottom:104px}
-.equipo-card{grid-column:span 2;border:1px solid #000;border-radius:22px;padding:22px}
-.equipo-card:nth-child(4),.equipo-card:nth-child(5){grid-column:span 3}
-.equipo-card header{display:flex;align-items:center;gap:10px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid currentColor}
-.equipo-card h2{font-size:16px;font-weight:600;line-height:1.25}
-.equipo-card .link{margin-left:auto;font-size:13px;white-space:nowrap}
-.equipo-card ul{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 12px}
-.equipo-card .persona{width:136px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-size:15px}
-.equipo-card .persona__txt>span{font-size:13px}
-.equipo-card.equipo-card--direccion{grid-column:1/-1;background:var(--rojo);border-color:var(--rojo);color:#fff}
-.equipo-card--direccion ul{gap:18px 56px}
-.equipo-card--direccion .persona{width:auto;flex-direction:row;gap:18px;text-align:left;font-size:19px}
-.equipo-card--direccion .persona__txt>span{font-size:16px;font-weight:400}
 
 /* Antecedentes */
 .hitos{width:100%;margin-top:16px}
@@ -199,13 +182,17 @@ h1{font-size:clamp(40px,5.6vw,72px);line-height:1.05;font-weight:400;letter-spac
 .podes li::before{content:"—";color:var(--rojo);font-weight:600}
 
 /* Pie */
-.pie{background:#000;color:#fff;padding-block:80px 40px;font-size:16px}
-.pie__cols{display:grid;grid-template-columns:1fr 180px 260px;gap:56px}
-.pie p{font-size:19px;max-width:320px;margin-top:24px}
+.pie{background:#000;color:#fff;padding-block:80px 40px;font-size:20px}
+.pie__cols{display:grid;grid-template-columns:1fr auto auto;gap:clamp(40px,7vw,120px)}
+.pie p{font-size:clamp(22px,1.8vw,26px);line-height:1.4;max-width:15em;margin-top:24px}
 .pie nav,.pie address{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.pie .rotulo{margin-bottom:6px}
+.pie .rotulo{font-size:14px;margin-bottom:6px}
 .pie a:hover{text-decoration:underline;text-underline-offset:4px}
-.pie__legal{border-top:1px solid #fff;margin-top:64px;padding-top:24px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;font-size:13px}
+.pie__legal{border-top:1px solid #fff;margin-top:64px;padding-top:24px;display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between;font-size:17px}
+.pie__redes{display:flex;gap:12px}
+.pie__redes a{display:grid;place-items:center;width:52px;height:52px;border:1.5px solid #fff;border-radius:50%}
+.pie__redes a:hover{background:#fff;color:#000}
+.pie__redes svg{width:24px;height:24px}
 
 /* Oportunidades: la ficha se abre con cursor o foco en pantallas anchas */
 @media (min-width:861px){
@@ -214,8 +201,6 @@ h1{font-size:clamp(40px,5.6vw,72px);line-height:1.05;font-weight:400;letter-spac
 }
 @media (max-width:1020px){
   .grilla--4{grid-template-columns:1fr 1fr}
-  .equipo-card,.equipo-card:nth-child(4),.equipo-card:nth-child(5){grid-column:span 3}
-  .equipo-card:nth-child(5){grid-column:1/-1}
 }
 @media (min-width:861px) and (max-width:1143px){.opp{padding:24px 18px}.opp h3{font-size:21px}.opp__top{letter-spacing:.08em}}
 @media (max-width:860px){
@@ -239,9 +224,6 @@ h1{font-size:clamp(40px,5.6vw,72px);line-height:1.05;font-weight:400;letter-spac
 @media (max-width:560px){
   .grilla--4{grid-template-columns:1fr}
   .card--espacio{min-height:0}
-  .equipo{display:flex;flex-direction:column}
-  .equipo-card{padding:18px}
-  .equipo-card--direccion ul{flex-direction:column;align-items:flex-start}
   .hito{grid-template-columns:1fr;gap:4px}
   .hito__fecha{padding-left:40px;border-left:2px solid #000;margin-bottom:-4px}
   .hito__fotos{grid-template-columns:1fr 1fr}

@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="apertura.css">
   <link rel="stylesheet" href="red.css">
   <link rel="stylesheet" href="oportunidades.css">
+  <link rel="stylesheet" href="filas.css">
   <link rel="stylesheet" href="efectos.css">
 </head>
 <body>
@@ -129,19 +130,19 @@
           <h2 class="t2">Tres etapas <b>clave</b></h2>
           <ol class="etapas">
             <li class="etapa activa">
-              <svg class="etapa__figura" viewBox="0 0 200 200" aria-hidden="true"><circle class="onda" cx="100" cy="100" r="94"/><circle class="onda" cx="100" cy="100" r="94"/><circle class="onda" cx="100" cy="100" r="94"/><circle class="lleno" cx="100" cy="100" r="5"/></svg>
+              <svg class="etapa__figura" viewBox="-128 -128 256 256" aria-hidden="true"><circle r="94" pathLength="360" stroke-dasharray="282 78" stroke-dashoffset="-39" transform="rotate(180)"/><circle r="59.2" pathLength="360" stroke-dasharray="276 84" stroke-dashoffset="-42" transform="rotate(-52)"/><circle r="24" pathLength="360"/></svg>
               <span class="etapa__num" aria-hidden="true">01</span>
               <h3>Prevención</h3>
               <p>Anticipación y preparación</p>
             </li>
             <li class="etapa">
-              <svg class="etapa__figura" viewBox="0 0 200 200" aria-hidden="true"><path class="rayo" pathLength="100" d="M120.3 108.4L186.8 136.0"/><path class="rayo" pathLength="100" d="M108.4 120.3L136.0 186.8"/><path class="rayo" pathLength="100" d="M91.6 120.3L64.0 186.8"/><path class="rayo" pathLength="100" d="M79.7 108.4L13.2 136.0"/><path class="rayo" pathLength="100" d="M79.7 91.6L13.2 64.0"/><path class="rayo" pathLength="100" d="M91.6 79.7L64.0 13.2"/><path class="rayo" pathLength="100" d="M108.4 79.7L136.0 13.2"/><path class="rayo" pathLength="100" d="M120.3 91.6L186.8 64.0"/><circle cx="100" cy="100" r="10"/></svg>
+              <svg class="etapa__figura" viewBox="-128 -128 256 256" aria-hidden="true"><circle class="alerta" r="46" transform="scale(.62)"/><circle r="80" pathLength="360" stroke-dasharray="64 296" stroke-dashoffset="-148" transform="rotate(225)"/><circle r="80" pathLength="360" stroke-dasharray="64 296" stroke-dashoffset="-148" transform="rotate(315)"/><circle r="80" pathLength="360" stroke-dasharray="64 296" stroke-dashoffset="-148" transform="rotate(405)"/><circle r="80" pathLength="360" stroke-dasharray="64 296" stroke-dashoffset="-148" transform="rotate(495)"/></svg>
               <span class="etapa__num" aria-hidden="true">02</span>
               <h3>Respuesta</h3>
               <p>Acción inmediata</p>
             </li>
             <li class="etapa">
-              <svg class="etapa__figura" viewBox="0 0 200 200" aria-hidden="true"><rect class="bloque" x="30" y="152" width="140" height="38" rx="6"/><rect class="bloque" x="44" y="110" width="120" height="38" rx="6"/><rect class="bloque" x="34" y="68" width="112" height="38" rx="6"/><rect class="bloque" x="62" y="26" width="90" height="38" rx="6"/></svg>
+              <svg class="etapa__figura" viewBox="-128 -128 256 256" aria-hidden="true"><circle class="lleno lleno--blanco" r="52" transform="translate(59.2 59.2)"/><circle class="lleno lleno--salmon" r="52" transform="translate(59.2 -59.2)"/><circle class="lleno lleno--amarillo" r="52" transform="translate(-59.2 -59.2)"/><circle r="59.2" transform="translate(-59.2 -59.2)"/><circle r="59.2" transform="translate(59.2 -59.2)"/><circle r="24" transform="translate(-59.2 59.2)"/><circle r="59.2" transform="translate(59.2 59.2)"/></svg>
               <span class="etapa__num" aria-hidden="true">03</span>
               <h3>Recuperación</h3>
               <p>Reconstrucción resiliente</p>
@@ -299,25 +300,26 @@
         <p class="etiqueta">Resultados</p>
         <h2 class="t2">Impacto en nuestro <b>primer año</b></h2>
         <div class="resultados">
-          <div><strong>[00]</strong>instituciones articuladas</div>
-          <div><strong>[00]</strong>personas alcanzadas</div>
+          <div><strong>28</strong>instituciones articuladas</div>
+          <div><strong>135</strong>personas alcanzadas</div>
           <div><strong>21</strong>personas en el equipo</div>
-          <div><strong>[+AR$0M]</strong>gestionados</div>
+          <div><strong>+AR$9M</strong>gestionados</div>
         </div>
       </section>
     </div>
 
     <!-- ======== QUIÉNES SOMOS ======== -->
     <div data-vista="quienes-somos" hidden>
-      <section class="wrap intro intro--equipo">
-        <div>
-          <p class="etiqueta">Quiénes somos</p>
-          <h1 tabindex="-1">Las personas que <b>hacen CGIC</b></h1>
-          <p>Somos un equipo técnico de 21 personas, con perfiles en gestión ambiental, geografía, sociología, ciencia política y cartografía, organizado en torno a los proyectos.</p>
-        </div>
-        <p class="insignia"><strong>21</strong> personas · múltiples disciplinas</p>
+      <section class="wrap intro">
+        <p class="etiqueta">Quiénes somos</p>
+        <h1 tabindex="-1">Las personas que <b>hacen CGIC</b></h1>
+        <p>Somos un equipo técnico de 21 personas, con perfiles en gestión ambiental, geografía, sociología, ciencia política y cartografía, organizado en torno a los proyectos.</p>
       </section>
-      <div class="wrap equipo" id="equipo-tarjetas"></div>
+      <section class="wrap equipo" aria-label="Personas por proyecto">
+        <div class="filas" id="filas">
+          <button type="button" class="filas__pausa">Pausar</button>
+        </div>
+      </section>
     </div>
 
     <!-- ======== NOTICIAS ======== -->
@@ -360,7 +362,12 @@
         <nav aria-label="Secciones"><h2 class="rotulo">Secciones</h2><a href="#inicio">Inicio</a><a href="#proyectos">Proyectos</a><a href="#antecedentes">Antecedentes</a><a href="#quienes-somos">Quiénes somos</a><a href="#noticias">Noticias</a><a href="#sumate">Sumate</a></nav>
         <address><h2 class="rotulo">Contacto</h2><a href="mailto:cgic.argentina@gmail.com">cgic.argentina@gmail.com</a><a href="tel:+5492616327027">+54 9 261 6327027</a><a href="https://www.instagram.com/cgic.argentina/" target="_blank" rel="noopener">@cgic.argentina</a><a href="https://linkedin.com/company/centro-de-gestion-integral-de-crisis-cgic" target="_blank" rel="noopener">LinkedIn</a></address>
       </div>
-      <div class="pie__legal"><span>© 2026 CGIC — Centro de Gestión Integral de Crisis</span><span>Argentina · Emergencias climáticas y humanitarias</span></div>
+      <div class="pie__legal"><span>© 2026 CGIC — Centro de Gestión Integral de Crisis</span>
+        <div class="pie__redes">
+          <a href="https://www.instagram.com/cgic.argentina/" target="_blank" rel="noopener" aria-label="Instagram de CGIC"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://linkedin.com/company/centro-de-gestion-integral-de-crisis-cgic" target="_blank" rel="noopener" aria-label="LinkedIn de CGIC"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="3.6" cy="3.6" r="2.5"/><path d="M1.5 8.2h4.2V22H1.5zM8.6 8.2h4v1.9c.7-1.2 2.1-2.2 4.2-2.2 4.3 0 5.4 2.7 5.4 6.6V22H18v-6.8c0-1.9-.3-3.5-2.4-3.5s-2.8 1.5-2.8 3.4V22H8.6z"/></svg></a>
+        </div>
+      </div>
     </div>
   </footer>
 
@@ -374,6 +381,7 @@
   <script src="aliados.js"></script>
   <script src="existimos.js"></script>
   <script src="etapas.js"></script>
+  <script src="filas.js"></script>
   <script src="efectos.js"></script>
 </body>
 </html>
