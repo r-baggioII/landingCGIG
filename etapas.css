@@ -1,6 +1,6 @@
-/* "Tres etapas clave" (ver etapas.js). La tarjeta activa se ensancha y su figura crece;
-   en las otras dos la figura queda chica. En celular van una debajo de otra. */
-.etapas{--pad:clamp(20px,2.3vw,36px);--alto:clamp(330px,29vw,500px);display:flex;gap:16px;width:100%;height:var(--alto);margin-top:16px}
+/* "Tres etapas clave" (ver etapas.js). La tarjeta activa se ensancha y su título crece.
+   En celular van una debajo de otra. */
+.etapas{--pad:clamp(20px,2.3vw,36px);--alto:clamp(280px,23vw,400px);display:flex;gap:16px;width:100%;height:var(--alto);margin-top:16px}
 .etapa{position:relative;flex:1 1 0;min-width:0;overflow:hidden;border-radius:clamp(28px,3vw,48px);padding:var(--pad);display:flex;flex-direction:column;background:var(--amarillo);transition:flex-grow .6s cubic-bezier(.3,.1,.2,1)}
 .etapa:nth-child(2){background:var(--salmon)}
 .etapa:nth-child(3){background:var(--piedra)}
@@ -11,24 +11,10 @@
 .etapa.activa h3{transform:scale(1.45)}
 .etapa p{margin-top:.5em;font-size:clamp(17px,1.6vw,28px);line-height:1.25;width:7.8em;max-width:100%;min-height:2.5em}
 
-/* Figuras: piezas macizas del isotipo, sin animación.
-   La figura activa queda centrada en el alto de la tarjeta */
-.etapa__figura{position:absolute;z-index:0;top:var(--pad);right:var(--pad);width:clamp(70px,8.6vw,150px);aspect-ratio:1;overflow:visible;fill:none;stroke:#000;stroke-width:20;pointer-events:none;transition:.6s cubic-bezier(.3,.1,.2,1);transition-property:width,top,right}
-.etapa>:not(svg){position:relative;z-index:1}
-.activa .etapa__figura{--fig:clamp(210px,22vw,380px);width:var(--fig);top:calc((var(--alto) - var(--fig)) / 2)}
-.activa:nth-child(3) .etapa__figura{--fig:clamp(180px,18.5vw,320px);top:var(--pad)}
-.alerta{fill:var(--rojo);stroke:none}
-.lleno{stroke:none}
-.lleno--amarillo{fill:var(--amarillo)}
-.lleno--salmon{fill:var(--salmon)}
-.lleno--blanco{fill:#fff}
-
 @media (max-width:860px){
   .etapas{--pad:24px;flex-direction:column;height:auto;gap:12px}
-  .etapa,.etapa.activa{flex:none;min-height:272px;border-radius:28px}
+  .etapa,.etapa.activa{flex:none;min-height:216px;border-radius:28px}
   .etapa__num{font-size:60px}
   .etapa h3,.etapa.activa h3{font-size:34px;transform:none}
   .etapa p{font-size:20px;width:auto;min-height:0}
-  .etapa .etapa__figura,.etapa.activa .etapa__figura{width:min(43vw,180px);top:var(--pad);right:var(--pad)}
-  .etapas .etapa:nth-child(3) .etapa__figura{width:146px}
 }

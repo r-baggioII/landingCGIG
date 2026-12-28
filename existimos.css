@@ -35,8 +35,15 @@
 .existimos--slides .pasado .dato__tarjeta img{transform:scale(1.5)}
 .existimos--slides .activo .dato__tarjeta img{opacity:1;transform:none;transition:opacity .6s .2s,transform 1.1s cubic-bezier(.3,.1,.2,1)}
 .existimos__avance{grid-area:3/1;display:flex;align-items:center;gap:8px}
-.existimos__avance span{width:56px;height:3px;border-radius:3px;background:#5a5a5a;overflow:hidden}
-.existimos__avance i{display:block;height:100%;background:var(--amarillo);transform:scaleX(0);transform-origin:left}
+/* La barra se ve fina, pero el área para tocarla es de 40 px de alto */
+.existimos__barra{position:relative;width:56px;height:40px;padding:0;border:0;background:none}
+.existimos__barra::before,.existimos__barra i{content:"";position:absolute;left:0;right:0;top:18px;height:4px;border-radius:4px;background:#5a5a5a}
+.existimos__barra i{background:var(--amarillo);transform:scaleX(0);transform-origin:left}
+.existimos__barra:hover::before{background:#a0a0a0}
+.existimos__flecha{width:40px;height:40px;padding:0;border:1.5px solid #fff;border-radius:50%;background:none;font-size:18px;line-height:1}
+.existimos__barra+.existimos__flecha{margin-left:12px}
+.existimos__flecha:hover{background:#fff;color:#000}
+.existimos--slides .dato__tarjeta{cursor:pointer}
 .existimos__pausa{width:40px;height:40px;margin-right:8px;border:1.5px solid #fff;border-radius:50%;background:none;display:grid;place-items:center;padding:0}
 .existimos__pausa:hover{background:#fff;color:#000}
 .existimos__pausa::before{content:"";width:10px;height:12px;border:solid currentColor;border-width:0 3px}

@@ -153,6 +153,8 @@ const DOCUMENTOS = {
   ]
 };
 
+/* La sección Noticias está oculta. Para volver a mostrarla (menú, pie y página), cambiar false por true. */
+const MOSTRAR_NOTICIAS = false;
 const COLOR_NOTICIA = { Prevenir: COLOR.prevenir, Gestionar: COLOR.gestionar, Recuperar: COLOR.recuperar, Institucional: COLOR.micelio };
 /* Tarjetas de ejemplo. Para una noticia real: { categoria, fecha, titulo, resumen, imagen, url } */
 const NOTICIAS = ["Prevenir", "Gestionar", "Recuperar", "Institucional", "Prevenir", "Gestionar"].map((categoria) => ({

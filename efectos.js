@@ -12,7 +12,7 @@
 
   /* ---------- Aparecer ---------- */
   const APARECEN = [
-    ".seccion>:is(.etiqueta,.t2,.t3,.grande,.bajada,.link,.botones)", ".que-es>*>*", ".que-es>img", ".sumate>*>*", ".existimos__cab>*",
+    ".seccion>:is(.etiqueta,.t2,.t3,.grande,.bajada,.link,.botones)", ".que-es>*>*", ".que-es>img", ".modos__cab>*", ".modos>*", ".existimos__cab>*",
     ".etapa", ".grilla>*", ".lineas>div", ".docs>li", ".noticia", ".opp", ".aliados__cab>*", ".micelio",
   ].join(",");
   const vistos = new WeakSet();

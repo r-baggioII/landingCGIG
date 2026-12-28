@@ -50,6 +50,9 @@
 
   /* ---------- Navegación entre espacios (por hash) ---------- */
   const TITULOS = { inicio: "", proyectos: "Proyectos", cgic: "Conocé CGIC", antecedentes: "Antecedentes", "quienes-somos": "Quiénes somos", noticias: "Noticias", sumate: "Sumate" };
+  // Oculta, #noticias lleva a Inicio
+  if (MOSTRAR_NOTICIAS) $$('a[href="#noticias"]').forEach((a) => { a.hidden = false; });
+  else delete TITULOS.noticias;
   const menu = $("#menu"), botonMenu = $("#menu-boton");
   const abrirMenu = (si) => {
     menu.classList.toggle("abierto", si);

@@ -1,5 +1,5 @@
 /* "¿Por qué existimos?": las tres cifras pasan solas mientras la sección está a la vista.
-   El número cuenta cada vez que aparece. Hay un botón de pausa.
+   El número cuenta cada vez que aparece. Hay un botón de pausa, y se puede pasar con un click en las flechas, las barras o la figura.
    En celular son tres tarjetas que cuentan al entrar en pantalla; con movimiento reducido queda todo quieto. */
 (() => {
   "use strict";
@@ -30,6 +30,9 @@
     datos.forEach((d, j) => { d.classList.toggle("activo", j === i); d.classList.toggle("pasado", j < i); });
     contar(datos[i]);
   };
+  const pintarBarras = () => barras.forEach((b, j) => { b.style.transform = `scaleX(${j < actual ? 1 : j > actual ? 0 : transcurrido / DURACION})`; });
+  // Pasar a mano: la cifra elegida empieza sus 6 segundos de cero. En pausa, queda quieta
+  const ir = (i) => { mostrar((i + datos.length) % datos.length); pintarBarras(); };
   const corre = () => modo === "slides" && aLaVista && !pausado && !document.hidden;
   const andar = (ahora) => {
     cuadro = 0;
@@ -37,7 +40,7 @@
     transcurrido += Math.min(100, ahora - antes); antes = ahora;
     if (actual < 0) mostrar(0);
     else if (transcurrido >= DURACION) mostrar((actual + 1) % datos.length);
-    barras.forEach((b, j) => { b.style.transform = `scaleX(${j < actual ? 1 : j > actual ? 0 : transcurrido / DURACION})`; });
+    pintarBarras();
     cuadro = requestAnimationFrame(andar);
   };
   const seguir = () => { if (!cuadro && corre()) { antes = performance.now(); cuadro = requestAnimationFrame(andar); } };
@@ -48,6 +51,13 @@
     seguir();
   };
   pausa.addEventListener("click", () => pausar(!pausado));
+  panel.addEventListener("click", (ev) => {
+    if (modo !== "slides") return;
+    const barra = ev.target.closest(".existimos__barra"), flecha = ev.target.closest(".existimos__flecha");
+    if (barra) ir($$(".existimos__barra").indexOf(barra));
+    else if (flecha) ir(actual + +flecha.dataset.paso);
+    else if (ev.target.closest(".dato__tarjeta")) ir(actual + 1);
+  });
   document.addEventListener("visibilitychange", seguir);
   new IntersectionObserver(([e]) => { aLaVista = e.isIntersecting; seguir(); }, { threshold: .4 }).observe(panel);
 
