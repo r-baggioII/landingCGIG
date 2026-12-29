@@ -7,7 +7,7 @@ window.CGIC_ESCENA_3D = (lienzo, alRecuperar) => {
   const gl = lienzo.getContext("webgl", { antialias: true, alpha: false });
   if (!gl) return null;
 
-  const TAU = Math.PI * 2, rad = (g) => g * Math.PI / 180, ESPESOR = 17, MONEDA = 8;
+  const TAU = Math.PI * 2, rad = (g) => g * Math.PI / 180, ESPESOR = 17;
   const mezcla = (a, b, k) => a + (b - a) * k;
   const tramo = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
   const paso = (t, a, b) => { const k = tramo(t, a, b); return k * k * (3 - 2 * k); };
@@ -63,22 +63,22 @@ window.CGIC_ESCENA_3D = (lienzo, alRecuperar) => {
       m.franja(fuera, fuera.map(([x, y]) => { const d = Math.hypot(x, y); return [x / d * hueco, y / d * hueco, -x / d, -y / d]; }), e);
     } else {                                         // C y G → círculos grandes
       const r = mezcla(53.67, 59.2, cierre), g = mezcla(20.33, 20.07, cierre) / 2;
-      const a = k === 1 ? 0 : rad(27.5) * abierto, b = TAU - rad(k === 1 ? 43.2 : 25.6) * abierto;
+      const R = r + g, y = -6.78, y2 = 14.21;         // y, y2: bordes del travesaño de la G
+      const a = (k === 1 ? Math.asin(y / R) : rad(27.5)) * abierto, b = TAU - rad(k === 1 ? 43.2 : 25.6) * abierto;
       const fuera = arco(r + g, a, b, 1), dentro = arco(r - g, a, b, -1), fin = fuera.length - 1;
       m.franja(fuera, dentro, e);
       if (abierto > .001) {
         m.tapa(fuera[0], dentro[0], [Math.sin(a), -Math.cos(a), 0], e);
         m.tapa(fuera[fin], dentro[fin], [-Math.sin(b), Math.cos(b), 0], e);
       }
-      if (k === 1 && abierto > .01) {                // travesaño de la G
-        const x = mezcla(50, -4.3, abierto), x2 = 63.4, y = -6.78, y2 = 14.21;
-        m.franja([[x, y, 0, -1], [x2, y, 0, -1]], [[x, y2, 0, 1], [x2, y2, 0, 1]], e);
-        m.tapa([x, y], [x, y2], [-1, 0, 0], e); m.tapa([x2, y], [x2, y2], [1, 0, 0], e);
+      if (k === 1 && abierto > .01) {                // travesaño de la G: a la derecha llega justo hasta la curva del círculo
+        const x = mezcla(50, -4.25, abierto), x2 = Math.sqrt(R * R - y * y), x3 = Math.sqrt(R * R - y2 * y2);
+        m.franja([[x, y, 0, -1], [x2, y, 0, -1]], [[x, y2, 0, 1], [x3, y2, 0, 1]], e);
+        m.tapa([x, y], [x, y2], [-1, 0, 0], e);
       }
     }
     return new Float32Array(m.v);
   };
-  const moneda = () => { const m = malla(); m.franja(arco(49.4, 0, TAU, 1), arco(0, 0, TAU, 1), MONEDA); return new Float32Array(m.v); };
 
   /* ---------- Programas ---------- */
   const PLANO_V = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
@@ -95,28 +95,27 @@ window.CGIC_ESCENA_3D = (lienzo, alRecuperar) => {
     }`;
   const PIEZA_V = `attribute vec3 p,n;attribute float l;
     uniform mat3 giro;uniform vec3 lugar;uniform float u,camara;uniform vec2 pantalla;
-    varying vec3 vn;varying float vl;varying vec2 vp;
+    varying vec3 vn;varying float vl;
     void main(){
       vec3 w=giro*(p*u)+lugar;float d=camara-w.z,f=camara*3.,c=camara*.05;
-      vn=giro*n;vl=l;vp=p.xy;
+      vn=giro*n;vl=l;
       gl_Position.w=d;
       gl_Position.x=(w.x-pantalla.x*.5)*2./pantalla.x*camara;
       gl_Position.y=-(w.y-pantalla.y*.5)*2./pantalla.y*camara;
       gl_Position.z=((f+c)*d-2.*f*c)/(f-c);
     }`;
   const PIEZA_F = `precision highp float;
-    varying vec3 vn;varying float vl;varying vec2 vp;
-    uniform float dpr,alto,conRotulo;uniform vec3 blanco;uniform vec3 fuera[3],dentro[3];uniform sampler2D rotulo;
+    varying vec3 vn;varying float vl;
+    uniform float dpr,alto;uniform vec3 blanco;uniform vec3 fuera[3],dentro[3];
     void main(){
       vec2 q=vec2(gl_FragCoord.x,alto-gl_FragCoord.y)/dpr;
       float k=1.-smoothstep(-.5/dpr,.5/dpr,distance(q,blanco.xy)-blanco.z);
       vec3 cara=mix(fuera[0],dentro[0],k);
-      if(conRotulo>.5)cara*=1.-texture2D(rotulo,vp/98.8+.5).a;
       float luz=step(-.05,dot(normalize(vn),vec3(-.5,-.75,.43)));
       vec3 lado=mix(mix(fuera[2],dentro[2],k),mix(fuera[1],dentro[1],k),luz);
       gl_FragColor=vec4(mix(cara,lado,step(.5,vl)),1.);
     }`;
-  let plano, pz, cuadroB, quietas, movil, monedaB, texturas;
+  let plano, pz, cuadroB, quietas, movil;
   const programa = (v, f) => {
     const p = gl.createProgram();
     [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]].forEach(([tipo, src]) => { const s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(p, s); });
@@ -134,26 +133,11 @@ window.CGIC_ESCENA_3D = (lienzo, alRecuperar) => {
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     quietas = [0, 1].map((cierre) => [0, 1, 2, 3].map((k) => guardar(vertices(k, cierre))));
     movil = [0, 1, 2, 3].map(() => gl.createBuffer());
-    monedaB = guardar(moneda());
-    texturas = {};
     return true;
   };
   if (!iniciar()) return null;
   lienzo.addEventListener("webglcontextlost", (e) => e.preventDefault());
   lienzo.addEventListener("webglcontextrestored", () => { if (iniciar()) alRecuperar(); });
-
-  const rotular = (texto) => {
-    const c = document.createElement("canvas"), x = c.getContext("2d");
-    c.width = c.height = 512;
-    x.font = "500 84px Outfit, Arial, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle";
-    x.fillText(texto, 256, 260);
-    const t = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, t);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
-    gl.generateMipmap(gl.TEXTURE_2D);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-    return t;
-  };
 
   /* ---------- Giros (matrices por filas) ---------- */
   const por = (a, b) => a.map((f) => [0, 1, 2].map((j) => f[0] * b[0][j] + f[1] * b[1][j] + f[2] * b[2][j]));
@@ -163,7 +147,7 @@ window.CGIC_ESCENA_3D = (lienzo, alRecuperar) => {
   };
 
   return {
-    medir: () => { Object.values(texturas).forEach((t) => gl.deleteTexture(t)); texturas = {}; },   // se rehacen con la fuente ya cargada
+    medir: () => {},
     pintar: (c) => {
       if (gl.isContextLost()) return;
       const { t, W, H, blanco, cuadrado: q } = c, dpr = lienzo.width / W, camara = Math.max(H * 1.25, W * .7);
@@ -189,24 +173,21 @@ window.CGIC_ESCENA_3D = (lienzo, alRecuperar) => {
       gl.uniform1f(pz.uni.dpr, dpr); gl.uniform1f(pz.uni.alto, lienzo.height);
       gl.uniform3f(pz.uni.blanco, blanco.x, blanco.y, blanco.r || -9);
       gl.uniform2f(pz.uni.pantalla, W, H); gl.uniform1f(pz.uni.camara, camara);
-      gl.uniform1i(pz.uni.rotulo, 0);
       gl.uniform3fv(pz.uni.dentro, tonos("#000"));
-      const dibujar = ({ b, n }, m, lugar, u, tono, rotulo) => {
+      const dibujar = ({ b, n }, m, lugar, u, tono) => {
         gl.bindBuffer(gl.ARRAY_BUFFER, b);
         [["p", 3, 0], ["n", 3, 12], ["l", 1, 24]].forEach(([nombre, tam, desde]) => { const a = pz.a(nombre); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, tam, gl.FLOAT, false, 28, desde); });
         gl.uniformMatrix3fv(pz.uni.giro, false, [0, 1, 2].flatMap((j) => m.map((f) => f[j])));
         gl.uniform3fv(pz.uni.lugar, lugar); gl.uniform1f(pz.uni.u, u);
         gl.uniform3fv(pz.uni.fuera, tonos(tono));
-        gl.uniform1f(pz.uni.conRotulo, rotulo ? 1 : 0);
-        if (rotulo) gl.bindTexture(gl.TEXTURE_2D, texturas[rotulo] ||= rotular(rotulo));
         gl.drawArrays(gl.TRIANGLES, 0, n);
       };
 
       // El conjunto gira como un solo cuerpo: siempre de frente, sin llegar nunca al canto ni al espejo, para que se lea en cualquier punto
       const eje = [0, 1].map((i) => { const e = c.piezas, v = i ? "y" : "x"; return c.romper < 1 ? [c.apertura.x, c.apertura.y][i] : c.reunir < 1 ? [blanco.x, blanco.y][i] : (Math.min(...e.map((o) => o[v])) + Math.max(...e.map((o) => o[v]))) / 2; });
       const G = giro(
-        claves(t, [[.30, 0], [.40, -.22], [.48, -.1], [.555, .42], [.64, .14], [.82, -.12], [.93, .14]]) - .2 * (1 - c.romper),
-        claves(t, [[.30, 0], [.40, -.62], [.485, .45], [.57, -.62], [.64, -.42], [.82, .4], [.93, -.38]]) - .5 * (1 - c.romper), 0);
+        claves(t, [[.30, 0], [.40, -.22], [.52, -.1], [.68, .42], [.94, .14]]) - .2 * (1 - c.romper),
+        claves(t, [[.30, 0], [.40, -.62], [.53, .45], [.70, -.62], [.94, -.38]]) - .5 * (1 - c.romper), 0);
       const ubicar = (x, y, z) => { const d = [x - eje[0], y - eje[1], z]; return G.map((f, i) => f[0] * d[0] + f[1] * d[1] + f[2] * d[2] + (eje[i] || 0)); };
 
       const suelto = (1 - c.ordenar) * c.romper;
@@ -228,15 +209,7 @@ window.CGIC_ESCENA_3D = (lienzo, alRecuperar) => {
         }
         dibujar(m, por(G, propio), ubicar(x, y, z), e.u, e.color);
       });
-
-      // Actores, tecnología y territorio entran como fichas en los círculos y se retiran al aparecer el cuadrado
       gl.disable(gl.POLYGON_OFFSET_FILL);
-      gl.uniform3f(pz.uni.blanco, 0, 0, -9);
-      c.pilares.forEach((o) => {
-        const e = c.piezas[o.pieza], k = o.k * (1 - paso(t, .82, .86));
-        if (k <= .01) return;
-        dibujar(monedaB, por(G, giro((1 - k) * 2.4, (1 - k) * -1.2, 0)), ubicar(e.x, e.y, (1 - k) * 60 * e.u), e.u * mezcla(.3, 1, k), o.color, o.rotulo);
-      });
     },
   };
 };

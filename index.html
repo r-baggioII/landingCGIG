@@ -9,6 +9,8 @@
   <meta property="og:title" content="CGIC — Centro de Gestión Integral de Crisis">
   <meta property="og:description" content="De la crisis a la resiliencia. Soluciones situadas, replicables y con impacto territorial.">
   <meta property="og:type" content="website">
+  <!-- Oculta WhatsApp desde el primer instante; escena.js lo muestra al terminar la animación -->
+  <script>document.documentElement.classList.add("en-apertura")</script>
   <link rel="icon" type="image/svg+xml" href="assets/logos/cgic-circular.svg">
   <link rel="preload" href="assets/fonts/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="styles.css">
@@ -16,7 +18,7 @@
   <link rel="stylesheet" href="paginas.css">
   <link rel="stylesheet" href="escena.css">
   <link rel="stylesheet" href="aliados.css">
-  <link rel="stylesheet" href="existimos.css?v=3">
+  <link rel="stylesheet" href="existimos.css?v=4">
   <link rel="stylesheet" href="etapas.css">
   <link rel="stylesheet" href="apertura.css">
   <link rel="stylesheet" href="red.css">
@@ -54,7 +56,7 @@
             <p class="escena__frase"><span>De la crisis</span><span class="escena__l2">a la <span class="marca marca--roja">resiliencia</span></span></p>
           </div>
           <p class="escena__nombre" aria-hidden="true">Centro de Gestión Integral de Crisis</p>
-          <p class="escena__pista" aria-hidden="true">Deslizá para avanzar ↓</p>
+          <p class="escena__pista" aria-hidden="true">Deslizá para avanzar <span>↓</span></p>
           <div class="wrap portada__in">
             <div class="portada__txt">
               <h1 tabindex="-1">De la crisis a&nbsp;la&nbsp;<span class="marca marca--roja">resiliencia</span></h1>
@@ -74,7 +76,7 @@
           <p>Integramos innovación, tecnología y trabajo territorial en un modelo de acción sistemático y replicable, desarrollando soluciones situadas que se adaptan y activan según cada crisis.</p>
           <a class="link" href="#proyectos">Ver proyectos →</a>
         </div>
-        <img src="assets/fotos/taller-territorial.jpg" alt="Equipo CGIC en taller territorial" width="1000" height="1333" loading="lazy">
+        <img src="assets/fotos/taller-territorial.webp" alt="Equipo CGIC en taller territorial" width="800" height="1066" loading="lazy">
       </section>
 
       <section class="existimos" id="por-que-existimos">
@@ -193,7 +195,7 @@
 
     <!-- ======== PROYECTOS: RED ======== -->
     <div data-vista="proyectos" hidden>
-      <!-- Apertura que avanza con el scroll (ver apertura.js) -->
+      <!-- Apertura que se anima sola al entrar (ver apertura.js) -->
       <section class="apertura">
         <div class="apertura__fija">
           <div class="apertura__orbita" aria-hidden="true"></div>
@@ -214,6 +216,7 @@
               <button type="button" class="redondo" data-mover="-1" aria-label="Proyecto anterior">←</button>
               <span class="slider__cuenta"></span>
               <button type="button" class="redondo" data-mover="1" aria-label="Proyecto siguiente">→</button>
+              <button type="button" class="redondo slider__pausa" aria-label="Pausar"></button>
             </div>
             <button type="button" class="red__boton red__volver">← Todos los proyectos</button>
             <div class="red__botones">
@@ -225,7 +228,7 @@
       </section>
       <section class="wrap">
         <div class="micelio">
-          <img src="assets/logos/micelio.png" alt="Micelio, expansión territorial e inteligencia colectiva" width="258" height="96">
+          <img src="assets/logos/micelio.webp" alt="Micelio, expansión territorial e inteligencia colectiva" width="258" height="96">
           <div>
             <h2 class="rotulo">Línea transversal</h2>
             <p>Micelio fortalece y acompaña a otros gestores y a organizaciones territoriales para facilitarles su gestión. Con los Bomberos Voluntarios de la Ciudad de Mendoza, por ejemplo, se hace un proceso de acompañamiento, identificación de necesidades y fortalecimiento institucional.</p>
@@ -278,20 +281,26 @@
 
     <!-- ======== ANTECEDENTES ======== -->
     <div data-vista="antecedentes" hidden>
-      <!-- La trayectoria es una sola línea que avanza con el scroll y rodea cada antecedente (ver trayecto.js) -->
-      <section class="trayecto">
-        <div class="trayecto__fija">
-          <div class="trayecto__pista">
-            <svg class="trayecto__linea" aria-hidden="true"></svg>
-            <div class="trayecto__intro">
-              <p class="etiqueta">Antecedentes</p>
-              <h1 tabindex="-1">Trayectoria, <b>informes y logros</b></h1>
-              <p class="trayecto__bajada">El recorrido de CGIC y el lugar donde reunimos los informes de proceso, los logros y los recursos que producimos.</p>
-              <a class="btn btn--borde" href="#documentos" data-ancla>Ir a los documentos ↓</a>
-            </div>
-            <h2 class="oculto">Línea del tiempo</h2>
-            <ol class="hitos" id="hitos"></ol>
+      <!-- Línea del tiempo: se elige una fecha o se avanza con los botones, y si no avanza sola; en celular es una lista (ver trayecto.js) -->
+      <section class="wrap trayecto">
+        <div class="trayecto__intro">
+          <div>
+            <p class="etiqueta">Antecedentes</p>
+            <h1 tabindex="-1">Trayectoria, <b>informes y logros</b></h1>
           </div>
+          <div>
+            <p class="trayecto__bajada">El recorrido de CGIC y el lugar donde reunimos los informes de proceso, los logros y los recursos que producimos.</p>
+            <a class="btn btn--borde" href="#documentos" data-ancla>Ir a los documentos ↓</a>
+          </div>
+        </div>
+        <h2 class="oculto">Línea del tiempo</h2>
+        <ol class="fechas" id="fechas"></ol>
+        <ol class="hitos" id="hitos"></ol>
+        <div class="trayecto__pasos">
+          <button type="button" class="btn btn--borde" data-avanza="-1">← Anterior</button>
+          <button type="button" class="btn" data-avanza="1">Siguiente →</button>
+          <button type="button" class="redondo trayecto__pausa" aria-label="Pausar"></button>
+          <span class="trayecto__cuenta" aria-live="polite"></span>
         </div>
       </section>
       <section class="fondo-piedra" id="documentos" tabindex="-1">
@@ -380,13 +389,17 @@
           <h2 class="t2">Podés</h2>
           <p class="bajada">Promovemos la colaboración entre el sector público, privado, universidades, organismos supranacionales, equipos técnicos y el tercer sector, con el objetivo de generar soluciones integrales en el territorio.</p>
         </div>
-        <!-- Cada fila abre WhatsApp con un mensaje ya escrito -->
+        <!-- Las cuatro formas solo informan: el botón de abajo es uno para todas y abre WhatsApp con un mensaje ya escrito -->
         <ul class="modos">
-          <li style="--c:#FFFF66"><a href="https://wa.me/5492616327027?text=Hola%2C%20me%20gustar%C3%ADa%20impulsar%20un%20proyecto%20con%20CGIC." target="_blank" rel="noopener"><svg class="modo__pieza" viewBox="0 0 256 256" aria-hidden="true"><circle cx="68.8" cy="68.8" r="59.2" class="llena"/><circle cx="187.2" cy="68.8" r="59.2" /><circle cx="187.2" cy="187.2" r="59.2" /><circle cx="68.8" cy="187.2" r="26" /></svg><span class="modo__txt">Impulsar un proyecto</span><span class="modo__cta">Escribinos ↗</span></a></li>
-          <li style="--c:#FFC4A6"><a href="https://wa.me/5492616327027?text=Hola%2C%20me%20gustar%C3%ADa%20financiar%20iniciativas%20con%20CGIC." target="_blank" rel="noopener"><svg class="modo__pieza" viewBox="0 0 256 256" aria-hidden="true"><circle cx="68.8" cy="68.8" r="59.2" /><circle cx="187.2" cy="68.8" r="59.2" class="llena"/><circle cx="187.2" cy="187.2" r="59.2" /><circle cx="68.8" cy="187.2" r="26" /></svg><span class="modo__txt">Financiar iniciativas</span><span class="modo__cta">Escribinos ↗</span></a></li>
-          <li style="--c:#CECEAA"><a href="https://wa.me/5492616327027?text=Hola%2C%20me%20gustar%C3%ADa%20articular%20acciones%20con%20CGIC." target="_blank" rel="noopener"><svg class="modo__pieza" viewBox="0 0 256 256" aria-hidden="true"><circle cx="68.8" cy="68.8" r="59.2" /><circle cx="187.2" cy="68.8" r="59.2" /><circle cx="187.2" cy="187.2" r="59.2" class="llena"/><circle cx="68.8" cy="187.2" r="26" /></svg><span class="modo__txt">Articular acciones</span><span class="modo__cta">Escribinos ↗</span></a></li>
-          <li style="--c:#FF4A4A"><a href="https://wa.me/5492616327027?text=Hola%2C%20me%20gustar%C3%ADa%20colaborar%20con%20el%20equipo%20de%20CGIC." target="_blank" rel="noopener"><svg class="modo__pieza" viewBox="0 0 256 256" aria-hidden="true"><circle cx="68.8" cy="68.8" r="59.2" /><circle cx="187.2" cy="68.8" r="59.2" /><circle cx="187.2" cy="187.2" r="59.2" /><circle cx="68.8" cy="187.2" r="26" class="llena"/></svg><span class="modo__txt">Colaborar con el equipo</span><span class="modo__cta">Escribinos ↗</span></a></li>
+          <li style="--c:#FFFF66"><svg class="modo__pieza" viewBox="0 0 256 256" aria-hidden="true"><circle cx="68.8" cy="68.8" r="59.2" class="llena"/><circle cx="187.2" cy="68.8" r="59.2" /><circle cx="187.2" cy="187.2" r="59.2" /><circle cx="68.8" cy="187.2" r="26" /></svg><span class="modo__txt">Impulsar un proyecto</span></li>
+          <li style="--c:#FFC4A6"><svg class="modo__pieza" viewBox="0 0 256 256" aria-hidden="true"><circle cx="68.8" cy="68.8" r="59.2" /><circle cx="187.2" cy="68.8" r="59.2" class="llena"/><circle cx="187.2" cy="187.2" r="59.2" /><circle cx="68.8" cy="187.2" r="26" /></svg><span class="modo__txt">Financiar iniciativas</span></li>
+          <li style="--c:#CECEAA"><svg class="modo__pieza" viewBox="0 0 256 256" aria-hidden="true"><circle cx="68.8" cy="68.8" r="59.2" /><circle cx="187.2" cy="68.8" r="59.2" /><circle cx="187.2" cy="187.2" r="59.2" class="llena"/><circle cx="68.8" cy="187.2" r="26" /></svg><span class="modo__txt">Articular acciones</span></li>
+          <li style="--c:#FF4A4A"><svg class="modo__pieza" viewBox="0 0 256 256" aria-hidden="true"><circle cx="68.8" cy="68.8" r="59.2" /><circle cx="187.2" cy="68.8" r="59.2" /><circle cx="187.2" cy="187.2" r="59.2" /><circle cx="68.8" cy="187.2" r="26" class="llena"/></svg><span class="modo__txt">Colaborar con el equipo</span></li>
         </ul>
+        <div class="modos__pie">
+          <p>¿Te interesa alguna? Contanos cuál y lo pensamos juntos.</p>
+          <a class="btn" href="https://wa.me/5492616327027?text=Hola%2C%20me%20gustar%C3%ADa%20sumarme%20a%20CGIC." target="_blank" rel="noopener">Escribinos por WhatsApp ↗</a>
+        </div>
       </section>
     </div>
   </main>

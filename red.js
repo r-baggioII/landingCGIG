@@ -1,5 +1,6 @@
 /* Proyectos en tres pasos, siempre en el mismo escenario:
-   1. Slider: los proyectos como tarjetas, una al lado de la otra. Se desliza, se usan las flechas o se elige una.
+   1. Slider: los proyectos como tarjetas, una al lado de la otra. Pasan solos, sin fin, con una pausa en cada uno.
+      También se puede deslizar, usar las flechas, frenarlo con el botón de pausa o elegir una.
    2. Conexiones: la tarjeta elegida se cierra en un círculo y va al centro; los proyectos conectados vuelan a su alrededor
       y las líneas crecen desde el centro. Las principales (marcadas en data.js) van en rojo. Tocar otro lo pone en el centro.
    3. Ficha: otro clic en el del centro y la cámara entra; su color inunda el escenario y aparece la información.
@@ -25,7 +26,7 @@
   $("#red-nodos").innerHTML = PROYECTOS.map((p) => `
     <div class="nodo" data-id="${p.id}" style="--c:${p.color}">
       <button type="button" class="nodo__boton">
-        <span class="nodo__emblema"><img src="assets/emblemas/${p.id}.png" alt="" width="96" height="96" draggable="false"></span>
+        <span class="nodo__emblema"><img src="assets/emblemas/${p.id}.webp" alt="" width="96" height="96" draggable="false"></span>
         <span class="nodo__texto"><span class="nodo__etapa">${p.etapa}</span><strong>${p.nombre}</strong><span class="nodo__que">${p.que}</span><span class="nodo__cta">Ver conexiones →</span></span>
       </button>
       <span class="nodo__pie" aria-hidden="true"><span class="nodo__nombre">${p.nombre}</span><span class="nodo__lazo"></span></span>
@@ -47,6 +48,10 @@
   let W = 0, H = 0, D = 0, CW = 0, CH = 0, paso = 0, angosto = false, visible = false, reloj = 0, empezo = false;
   let vista = "slider", centro = null, orbita = [], senalado = null, arrastre = null, desliza = null, recienMovido = false;
   let pos = 0, meta = 0; // lugar del slider: el que se ve y el que se busca
+  // Avance solo: PAUSA en cada proyecto y CAMBIO para pasar al siguiente. espera: milisegundos que lleva quieto
+  const PAUSA = 2600, CAMBIO = 1300;
+  let espera = -1200, cambio = null, pausado = quieto;
+  const aguardar = (ms) => { espera = Math.min(espera, -ms); };   // después de tocar algo tarda un poco más en seguir
   const esporas = Array.from({ length: 80 }, () => ({ x: Math.random(), y: Math.random(), z: .25 + Math.random() * 1.1, f: Math.random() * 7 }));
   const raton = { x: 0, y: 0, sx: 0, sy: 0 };
   const medir = () => {
@@ -110,8 +115,20 @@
   const enPantalla = (x, y) => ({ x: x * cam.z + cam.x, y: y * cam.z + cam.y });
 
   /* ---------- Movimiento ---------- */
-  const mover = (seg) => {
-    if (!desliza?.movio) pos = quieto ? meta : pos + (meta - pos) * (1 - .87 ** seg);
+  const avanzarSolo = (ms) => {
+    if (pausado || vista !== "slider" || desliza || cambio) return;
+    espera += ms;
+    if (espera < PAUSA) return;
+    espera = 0;
+    if ($("#red-nodos :focus-visible")) return;       // con teclado, la tarjeta elegida no se va
+    meta = Math.round(meta) + 1; cambio = { de: pos, t: 0 }; actualizar();
+  };
+  const mover = (seg, ms) => {
+    if (cambio) {
+      cambio.t = Math.min(1, cambio.t + ms / CAMBIO);
+      pos = mezcla(cambio.de, meta, suave(cambio.t));
+      if (cambio.t === 1) cambio = null;
+    } else if (!desliza?.movio) pos = quieto ? meta : pos + (meta - pos) * (1 - .87 ** seg);
     nodos.forEach((n) => {
       if (arrastre?.n === n && arrastre.movio) { n.x += (arrastre.x - n.x) * .4; n.y += (arrastre.y - n.y) * .4; return; }
       const o = objetivo(n), k = tramo(reloj, n.t0, n.t0 + n.dura), e = n.curva(k);
@@ -206,7 +223,7 @@
     const ms = Math.min(50, ahora - antes || 16); antes = ahora; reloj += ms;
     if (!empezo) { empezo = true; nodos.forEach((n) => { Object.assign(n, objetivo(n)); n.x += W * .8; n.y += 60; n.g += 14; n.a = 0; partir(n, 120 + Math.max(0, vuelta(n.i) + 2) * 90, 1100, (k) => 1 - (1 - k) ** 4); }); }
     if (cam.t < 1) { cam.t = quieto ? 1 : Math.min(1, cam.t + ms / cam.dura); if (cam.t === 1) llegar(); }
-    mover(ms / 16.7); mirar(); dibujar();
+    avanzarSolo(ms); mover(ms / 16.7, ms); mirar(); dibujar();
     pedir();
   };
   new ResizeObserver(medir).observe(red);
@@ -214,14 +231,14 @@
 
   /* ---------- En qué paso estamos ---------- */
   const PISTAS = {
-    slider: () => "Deslizá para recorrer los proyectos y elegí uno para ver con cuáles se conecta.",
+    slider: () => quieto ? "Deslizá para recorrer los proyectos y elegí uno para ver con cuáles se conecta." : "Elegí un proyecto para ver con cuáles se conecta.",
     grafo: () => `${centro.nombre} se conecta con ${orbita.length} proyectos; en rojo, los principales. Tocalo otra vez para ver su ficha.`,
-    ficha: () => `Con las flechas pasás a la ficha de otro proyecto.`
+    ficha: () => "Elegí qué querés conocer del proyecto: alcance, conexiones, organizaciones o equipo."
   };
   const actualizar = () => {
     red.dataset.estado = vista;
     red.classList.toggle("dentro", vista === "ficha");
-    pista.textContent = PISTAS[vista]();
+    if (pista.textContent !== PISTAS[vista]()) pista.textContent = PISTAS[vista]();   // solo se anuncia si cambia
     volver.textContent = vista === "ficha" ? "← Ver conexiones" : angosto ? "← Volver" : "← Todos los proyectos";
     volver.inert = vista === "slider";
     $(".slider").inert = vista !== "slider";
@@ -237,7 +254,7 @@
   const senalar = (n) => { senalado = n; };
 
   /* ---------- Paso 1: slider ---------- */
-  const irA = (v) => { meta = v; actualizar(); };
+  const irA = (v) => { meta = v; cambio = null; aguardar(2000); actualizar(); };
   const irAProyecto = (n) => irA(Math.round(meta) + vuelta(n.i - Math.round(meta)));
   const verSlider = () => {
     if (vista === "slider") return;
@@ -247,10 +264,19 @@
     aristas.forEach((e) => { e.activa = false; });
     nodos.forEach((n) => { n.casa = null; });
     nodos.forEach((n) => partir(n, n === centro ? 0 : 80 + Math.abs(vuelta(n.i - pos)) * 60, 950));
-    centro = null; orbita = [];
+    centro = null; orbita = []; aguardar(1500);
     actualizar();
   };
-  $(".slider").addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (b) irA(Math.round(meta) + Number(b.dataset.mover)); });
+  const pausa = $(".slider__pausa");
+  pausa.hidden = quieto;
+  $(".slider").addEventListener("click", (ev) => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    if (b !== pausa) { irA(Math.round(meta) + Number(b.dataset.mover)); return; }
+    pausado = !pausado; espera = PAUSA;                // al reanudar sigue enseguida
+    pausa.classList.toggle("en-pausa", pausado);
+    pausa.setAttribute("aria-label", pausado ? "Reanudar" : "Pausar");
+  });
   red.addEventListener("pointerdown", (ev) => {
     if (vista !== "slider" || ev.button || ev.target.closest(".slider,.red__boton")) return;
     desliza = { id: ev.pointerId, ix: ev.clientX, x: ev.clientX, pos, v: 0, movio: false };
@@ -259,7 +285,7 @@
     if (!desliza || ev.pointerId !== desliza.id) return;
     if (!desliza.movio) {
       if (Math.abs(ev.clientX - desliza.ix) < 7) return;
-      desliza.movio = true; desliza.pos = pos; desliza.ix = ev.clientX; senalar(null);
+      desliza.movio = true; cambio = null; desliza.pos = pos; desliza.ix = ev.clientX; senalar(null);
       red.setPointerCapture(ev.pointerId); red.classList.add("arrastrando");
     }
     desliza.v = mezcla(desliza.v, ev.clientX - desliza.x, .4); desliza.x = ev.clientX;
@@ -296,7 +322,7 @@
       o.lazo.textContent = e.corta;
     });
     n.lazo.textContent = "Ver ficha →";
-    pos = meta = n.i; // al volver, el slider queda en este proyecto
+    pos = meta = n.i; cambio = null; // al volver, el slider queda en este proyecto
   };
   const verGrafo = (n) => {
     if (cam.t < 1) return;
@@ -370,7 +396,7 @@
   red.addEventListener("pointermove", (ev) => {
     if (ev.pointerType !== "mouse") return;
     const id = ev.target.closest?.(".nodo")?.dataset.id;
-    if (id && !arrastre && !desliza?.movio && vista !== "ficha") senalar(porId[id]);
+    if (id && !arrastre && !desliza?.movio && vista !== "ficha") { senalar(porId[id]); aguardar(1000); }   // da tiempo a leer y elegir
     const r = red.getBoundingClientRect();
     raton.x = (ev.clientX - r.left) / r.width * 2 - 1; raton.y = (ev.clientY - r.top) / r.height * 2 - 1;
   });
@@ -383,7 +409,7 @@
     Alcance: (n) => `<p>${n.alcance}</p>`,
     Conexiones: (n) => `<ul class="viaje__lazos">${deNodo(n).map((e) => {
       const o = otro(e, n);
-      return `<li><button type="button" data-ir="${o.id}"><img src="assets/emblemas/${o.id}.png" alt="" width="52" height="52"><span><strong>${o.nombre}</strong><span>${e.corta}</span></span></button></li>`;
+      return `<li><button type="button" data-ir="${o.id}"><img src="assets/emblemas/${o.id}.webp" alt="" width="52" height="52"><span><strong>${o.nombre}</strong><span>${e.corta}</span></span></button></li>`;
     }).join("")}</ul>`,
     Organizaciones: (n) => `<ul class="guiones">${n.orgs.map((o) => `<li>${o}</li>`).join("")}</ul>`,
     Equipo: (n) => EQUIPO[n.id] ? `<ul class="viaje__equipo">${EQUIPO[n.id].map((q) => `
@@ -395,11 +421,7 @@
       <h2 tabindex="-1">${n.nombre}</h2>
       <p class="viaje__que">${n.que}</p>
       <div class="viaje__solapas" role="tablist" aria-label="Información de ${n.nombre}">${Object.keys(PARTES).map((t, i) => `<button type="button" role="tab" id="solapa-${i}" data-parte="${t}" aria-controls="viaje-parte" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${t}</button>`).join("")}</div>
-      <div class="viaje__parte" id="viaje-parte" role="tabpanel" aria-labelledby="solapa-0" tabindex="0">${PARTES.Alcance(n)}</div>
-      <div class="viaje__pie">
-        <button type="button" class="redondo" data-paso="-1" aria-label="Proyecto anterior">←</button>
-        <button type="button" class="redondo" data-paso="1" aria-label="Proyecto siguiente">→</button>
-      </div>`;
+      <div class="viaje__parte" id="viaje-parte" role="tabpanel" aria-labelledby="solapa-0" tabindex="0">${PARTES.Alcance(n)}</div>`;
   };
   const elegirParte = (b) => {
     $$("[role=tab]", panel).forEach((o) => { o.setAttribute("aria-selected", o === b); o.tabIndex = o === b ? 0 : -1; });
@@ -451,7 +473,6 @@
     if (!b) return;
     if (b.dataset.parte) elegirParte(b);
     else if (b.dataset.ir) entrar(porId[b.dataset.ir]);
-    else entrar(nodos[(centro.i + Number(b.dataset.paso) + TOTAL) % TOTAL]);
   });
   panel.addEventListener("keydown", (ev) => {
     const lado = { ArrowLeft: -1, ArrowRight: 1 }[ev.key];
