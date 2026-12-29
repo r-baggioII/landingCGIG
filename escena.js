@@ -230,7 +230,9 @@
   };
   // Freno: durante el cierre la página termina en la portada (ver escena.css), así el impulso del scroll no la pasa de largo.
   // Se suelta cuando la portada ya se vio un momento y el gesto terminó; si el gesto no para, a los TOPE milisegundos
-  const PAUSA = 700, CALMA = 160, TOPE = 2200;
+  // Con el dedo el impulso es más corto que con un trackpad, así que se suelta antes
+  const tactil = matchMedia("(pointer: coarse)").matches;
+  const PAUSA = tactil ? 350 : 700, CALMA = 160, TOPE = tactil ? 1200 : 2200;
   let frenada = false, lista = 0, gesto = 0;           // sin ningún gesto todavía (un enlace directo a #que-es) no se frena
   const frenar = () => {
     frenada = true; lista = 0;
@@ -246,10 +248,14 @@
     lista ||= ahora;
     if (ahora - lista >= TOPE || (ahora - lista >= PAUSA && ahora - gesto >= CALMA)) soltar();
   };
+  // tope: lo más abajo que se llegó con la portada puesta. Subir se mide desde ahí y no desde el final de la escena:
+  // en celular la barra de direcciones cambia el alto de la pantalla y ese final puede no alcanzarse
+  let tope = 0;
   const decidir = (m) => {
+    tope = anclada ? Math.max(tope, m) : 0;
     if (m < PASE) completa = anclada = false;
     else if (m > previo) { if (!completa && gesto) frenar(); completa = true; }
-    else if (anclada && (1 - m) * recorrido() > 24) completa = anclada = false;   // al subir desde la portada, el cierre se deshace solo
+    else if (anclada && (tope - m) * recorrido() > 24) completa = anclada = false;   // al subir desde la portada, el cierre se deshace solo
     if (completa && m >= 1) anclada = true;
     previo = m;
   };
@@ -287,14 +293,19 @@
   };
 
   const quieto = matchMedia("(prefers-reduced-motion: reduce)");
+  let ancho = 0, alcanza = false;                      // alcanza: la pantalla es bastante alta para la escena
   const preparar = () => {
     const visible = escena.offsetWidth > 0;
-    viva = !quieto.matches && window.innerHeight >= (window.innerWidth >= 700 ? 420 : 520);
+    // Con el dedo se decide una vez por ancho: la barra de direcciones cambia el alto en pleno scroll
+    if (!tactil || window.innerWidth !== ancho) alcanza = window.innerHeight >= (window.innerWidth >= 700 ? 420 : 520);
+    ancho = window.innerWidth;
+    viva = !quieto.matches && alcanza && "roundRect" in CanvasRenderingContext2D.prototype;   // iPhone con iOS 15 o anterior: portada fija
     raiz.style.setProperty("--cab", `${cabecera.offsetHeight}px`);
     escena.classList.toggle("escena--viva", viva);
     if (!viva) soltar();
     if (!viva) [titulo, nombre, pista, h1, bajada, botones].forEach((el) => el.removeAttribute("style"));
     else if (visible) { medir(); dibujo.medir(); ubicar(); pintar(); }
+    else W = 0;                                        // al volver a Inicio se mide de nuevo
     estadoCabecera();
   };
   window.addEventListener("scroll", alMover, { passive: true });
@@ -307,8 +318,10 @@
     if (frenada && !escena.contains(ev.target)) { anclada = true; soltar(); ev.target.scrollIntoView({ block: "nearest" }); }
   });
   quieto.addEventListener("change", preparar);
-  new ResizeObserver(preparar).observe(fija);          // también avisa al entrar o salir de Inicio
-  window.addEventListener("resize", preparar);
+  // Si la escena mide lo mismo no hay nada que rehacer (en celular, la barra de direcciones avisa a cada rato)
+  const alCambiar = () => { if (!viva || fija.clientWidth !== W || fija.clientHeight !== H) preparar(); };
+  new ResizeObserver(alCambiar).observe(fija);         // también avisa al entrar o salir de Inicio
+  window.addEventListener("resize", alCambiar);
   document.fonts?.ready.then(preparar);
   // Con teclado, al llegar a los botones la escena va a su final
   botones.addEventListener("focusin", () => {
