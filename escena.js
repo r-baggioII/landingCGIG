@@ -1,11 +1,12 @@
-/* Escena de inicio: el scroll mueve la animación hacia adelante y hacia atrás.
+/* Escena de inicio: el scroll mueve la animación hacia adelante y hacia atrás hasta que se forma CGIC.
+   Desde ahí el cierre se completa solo y la página se frena al final de la escena, con la portada entera.
    Guion:
      0. Apertura: el logo CGIC entero sobre negro, sin texto
      1. "De la crisis": el logo se rompe y sus letras se dispersan
      2. "a la resiliencia": las letras se ordenan
      3. Se reúnen y forman CGIC, Centro de Gestión Integral de Crisis
-     4. CGIC se cierra en el isotipo; sus tres círculos son actores, tecnología y territorio
-     5. Queda la portada completa, con el isotipo enmarcado en un cuadrado amarillo
+     4. Cierre, sin scroll: CGIC se convierte en el isotipo, enmarcado en un cuadrado amarillo,
+        y aparece la portada completa, con todos sus textos a la vez
    Hay dos versiones con el mismo guion: esta dibuja en 2D; con index.html?escena=3d dibuja escena-3d.js. */
 (() => {
   "use strict";
@@ -14,14 +15,13 @@
   const $ = (s) => escena.querySelector(s);
   const fija = $(".escena__fija"), lienzo = $(".escena__lienzo");
   const titulo = $(".escena__titulo"), linea2 = $(".escena__l2"), nombre = $(".escena__nombre"), pista = $(".escena__pista");
-  const texto = $(".portada__txt"), h1 = $("h1"), bajada = $(".portada__bajada"), botones = $(".botones"), marco = $(".portada__logo");
+  const h1 = $("h1"), bajada = $(".portada__bajada"), botones = $(".botones"), marco = $(".portada__logo");
   const cabecera = document.querySelector(".cabecera"), raiz = document.documentElement;
 
   /* ---------- Marca: medidas tomadas de cgic-negro.svg y cgic-circular.svg ---------- */
-  const NEGRO = "#000", BLANCO = "#fff", AMARILLO = "#FFFF66", ROJO = "#FF4A4A", SALMON = "#FFC4A6", PIEDRA = "#CECEAA", MARRON = "#937A55";
+  const NEGRO = "#000", BLANCO = "#fff", AMARILLO = "#FFFF66", ROJO = "#FF4A4A", SALMON = "#FFC4A6", PIEDRA = "#CECEAA";
   const PALABRA = { ancho: 431.43, alto: 127.96, x: [63.84, 199.44, 286.64, 373.83] };   // centros de C, G, I, C
   const ISOTIPO = { lado: 256.88, x: [69.24, 187.65, 69.24, 187.65], y: [69.24, 69.24, 187.65, 187.65] };
-  const PILARES = [[0, "Actores", SALMON], [1, "Tecnología", PIEDRA], [3, "Territorio", MARRON]];
 
   // Letras dispersas: x, y (fracción de la pantalla), tamaño y giro. Dejan libre la franja del título.
   const APAISADO = [
@@ -41,19 +41,12 @@
   const suave = (k) => k * k * (3 - 2 * k);
   const paso = (t, a, b) => suave(tramo(t, a, b));
   const mezcla = (a, b, k) => a + (b - a) * k;
-  // La apertura ocupa el primer tramo del scroll; después t va de 0 a 1 en el resto del guion
-  const APERTURA = .12, tiempo = (avance) => tramo(avance, APERTURA, 1);
+  // PASE: parte del recorrido que mueve el scroll. El resto es un margen para absorber el impulso mientras corre el cierre
+  const PASE = 5 / 7, DURACION = 1900, REGRESO = 900;
+  // La apertura ocupa el primer tramo del scroll (avance); después t va de 0 a CORTE con el scroll y de CORTE a 1 con el cierre
+  const APERTURA = .2, CORTE = .44;
+  const tiempo = (avance, cierre) => cierre > 0 ? mezcla(CORTE, 1, cierre) : tramo(avance, APERTURA, 1) * CORTE;
   const TAU = Math.PI * 2, rad = (g) => g * Math.PI / 180;
-
-  // Las palabras de la bajada se encienden una a una
-  bajada.innerHTML = bajada.textContent.trim().split(/\s+/).map((p) => `<span>${p}</span>`).join(" ");
-  const palabras = [...bajada.children];
-  const INICIO_LECTURA = .61, FIN_LECTURA = .80;
-  const momento = (i) => mezcla(INICIO_LECTURA, FIN_LECTURA, i / palabras.length);
-  const pilares = PILARES.map(([pieza, rotulo, color]) => {
-    const i = palabras.findIndex((p) => p.textContent.toLowerCase().startsWith(rotulo.toLowerCase()));
-    return { pieza, rotulo, color, desde: momento(i) };
-  });
 
   /* ---------- Medidas (se recalculan al cambiar el tamaño) ---------- */
   let W, H, M = null, viva = false;
@@ -66,11 +59,12 @@
     // Orden: CGIC repetido en filas, arriba y abajo del título
     const cols = vertical ? 4 : 8, filas = vertical ? 2 : 1, aire = vertical ? 0 : .7, celda = W / (cols + aire);
     const arriba = titulo.offsetTop - titulo.offsetHeight / 2, abajo = arriba + titulo.offsetHeight;
-    const alto = Math.min(arriba - cab, H - abajo) / filas;
+    const piso = pista.offsetTop - 4;                // las letras de abajo no pisan el indicador
+    const alto = Math.min(arriba - cab, piso - abajo) / filas;
     const uOrden = Math.min(celda * .62, alto * .66) / PALABRA.alto;
     const orden = (i) => {
       const f = Math.floor(i / cols), inferior = f >= filas;
-      const y0 = inferior ? abajo : cab, y1 = inferior ? H : arriba;
+      const y0 = inferior ? abajo : cab, y1 = inferior ? piso : arriba;
       return [W / 2 + (i % cols - (cols - 1) / 2 + (i % cols < cols / 2 ? -aire : aire) / 2) * celda, y0 + (y1 - y0) * ((f % filas) + .5) / filas];
     };
 
@@ -81,9 +75,6 @@
     // Apertura: la misma palabra, más grande y centrada en la pantalla
     const anchoA = Math.min(W * (vertical ? .86 : .68), (H - cab) * 1.9), uA = anchoA / PALABRA.ancho, yA = (H + cab) / 2 - 8;
 
-    // La bajada se lee centrada en su columna y después baja a su lugar
-    const subida = texto.offsetHeight / 2 - (bajada.offsetTop - texto.offsetTop + bajada.offsetHeight / 2);
-
     // Cuadrado amarillo del final, en el lugar que le reserva la portada, y el isotipo dentro
     const rf = fija.getBoundingClientRect(), r = marco.getBoundingClientRect(), lado = Math.min(r.width, r.height);
     const cuadrado = { x: r.left - rf.left + (r.width - lado) / 2, y: r.top - rf.top + (r.height - lado) / 2, lado, radio: Math.min(24, lado * .08) };
@@ -92,11 +83,6 @@
       return { x: cx + (ISOTIPO.x[k] - ISOTIPO.lado / 2) * u, y: cy + (ISOTIPO.y[k] - ISOTIPO.lado / 2) * u, u, giro: 0 };
     };
     const final = isotipo(cuadrado.x + lado / 2, cuadrado.y + lado / 2, lado * .7);
-    // Mientras se lee la bajada el isotipo va más grande: todavía no hay cuadrado ni título
-    const techo = texto.offsetTop + bajada.offsetTop - texto.offsetTop + subida;
-    const libre = Math.min(techo - cab - 40, W * .74, 460);
-    const lectura = vertical || W <= 860 ? isotipo(W / 2, (cab + techo) / 2, libre) : isotipo(cuadrado.x + lado / 2, cuadrado.y + lado / 2, lado * .92);
-
     M = {
       piezas: (vertical ? VERTICAL : APAISADO).map(([x, y, s, giro], i) => {
         const k = i % 4, [ox, oy] = orden(i);
@@ -106,10 +92,10 @@
           disperso: { x: x * W, y: y * H, u: s * base, giro: rad(giro) },
           orden: { x: ox, y: oy, u: uOrden, giro: 0 },
           palabra: { x: (W - anchoP) / 2 + PALABRA.x[k] * uP, y: yP, u: uP, giro: 0 },
-          lectura: lectura(k), final: final(k),
+          final: final(k),
         };
       }),
-      centro: { x: W / 2, y: yP }, apertura: { x: W / 2, y: yA }, cuadrado, subida,
+      centro: { x: W / 2, y: yP }, apertura: { x: W / 2, y: yA }, cuadrado,
     };
   };
 
@@ -117,10 +103,10 @@
   const alcance = (c) => Math.hypot(Math.max(c.x, W - c.x), Math.max(c.y, H - c.y)) + 2;
   const entre = (a, b, k) => ({ x: mezcla(a.x, b.x, k), y: mezcla(a.y, b.y, k), u: mezcla(a.u, b.u, k), giro: mezcla(a.giro, b.giro, k) });
 
-  const cuadroDe = (avance) => {
-    const t = tiempo(avance), romper = paso(avance, .006, APERTURA);
-    const ordenar = paso(t, .015, .19), reunir = paso(t, .26, .40), aIsotipo = paso(t, .52, .61), encuadre = paso(t, .82, .90);
-    const c = { t, W, H, romper, apertura: M.apertura, ordenar, reunir, aIsotipo, encuadre, cierre: paso(t, .55, .64), cuadrado: M.cuadrado, pilares: [], amarillo: null };
+  const cuadroDe = (avance, t) => {
+    const romper = paso(avance, .01, APERTURA);
+    const ordenar = paso(t, .015, .19), reunir = paso(t, .26, .40), aIsotipo = paso(t, .61, .76);
+    const c = { t, W, H, romper, apertura: M.apertura, ordenar, reunir, cierre: paso(t, .65, .79), cuadrado: M.cuadrado, amarillo: null };
     if (reunir < 1) {
       c.piezas = M.piezas.map((p) => ({ k: p.k, color: p.color, ...entre(entre(entre(p.entero, p.disperso, romper), p.orden, ordenar), p.palabra, reunir) }));
       if (!romper) c.piezas.length = 4;              // todavía hay un solo logo
@@ -128,18 +114,17 @@
       return c;
     }
     c.blanco = { ...M.centro, r: 1e5 };
-    const [base] = M.piezas, estados = M.piezas.slice(0, 4).map((p) => entre(p.palabra, p.lectura, aIsotipo));
+    const [base] = M.piezas, estados = M.piezas.slice(0, 4).map((p) => entre(p.palabra, p.final, aIsotipo));
     // La fila de abajo primero baja y recién después se acomoda, para no cruzarse con la de arriba
     [2, 3].forEach((k) => {
-      const { palabra: a, lectura: b } = M.piezas[k];
-      const bajar = 136 * estados[k].u * paso(t, .485, .54);
-      estados[k].y = estados[0].y + mezcla(bajar, b.y - base.lectura.y, paso(t, .56, .62));
-      estados[k].x = mezcla(a.x, b.x, paso(t, .525, .61));
+      const { palabra: a, final: b } = M.piezas[k];
+      const bajar = 136 * estados[k].u * paso(t, .55, .64);
+      estados[k].y = estados[0].y + mezcla(bajar, b.y - base.final.y, paso(t, .68, .77));
+      estados[k].x = mezcla(a.x, b.x, paso(t, .62, .76));
     });
-    c.piezas = estados.map((e, k) => ({ k, color: NEGRO, ...entre(e, M.piezas[k].final, encuadre) }));
-    c.pilares = pilares.map((p) => ({ ...p, k: paso(t, p.desde - .005, p.desde + .025) })).filter((p) => p.k > 0);
+    c.piezas = estados.map((e, k) => ({ k, color: NEGRO, ...e }));
     // El amarillo sale del círculo chico y se detiene en el borde del cuadrado
-    const a = tramo(t, .862, .925) ** 1.5, { x, y, lado } = M.cuadrado, o = c.piezas[2];
+    const a = tramo(t, .77, .92) ** 1.5, { x, y, lado } = M.cuadrado, o = c.piezas[2];
     if (a > 0) c.amarillo = { x: o.x, y: o.y, r: mezcla(14 * o.u, Math.hypot(Math.max(o.x - x, x + lado - o.x), Math.max(o.y - y, y + lado - o.y)) + 2, a) };
     return c;
   };
@@ -192,15 +177,6 @@
           }
           return;
         }
-        c.pilares.forEach((p) => {
-          const e = c.piezas[p.pieza], o = p.k * (1 - c.encuadre);
-          disco(e.x, e.y, 59.2 * e.u * o, p.color);
-          ctx.globalAlpha = tramo(o, .6, 1);
-          ctx.fillStyle = NEGRO; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-          ctx.font = `500 ${49.17 * e.u * .33}px Outfit, Arial, sans-serif`;
-          ctx.fillText(p.rotulo, e.x, e.y + 1);
-          ctx.globalAlpha = 1;
-        });
         if (c.amarillo) {
           const q = c.cuadrado;
           ctx.save();
@@ -215,48 +191,97 @@
 
   // Si se pide la versión 3D y el navegador no puede con ella, queda la 2D
   const quiere3D = new URLSearchParams(location.search).get("escena") === "3d";
-  const dibujo = (quiere3D && window.CGIC_ESCENA_3D?.(lienzo, () => { if (viva && M) { dibujo.medir(); pintar(actual); } })) || dibujo2D();
+  const dibujo = (quiere3D && window.CGIC_ESCENA_3D?.(lienzo, () => { if (viva && M) { dibujo.medir(); pintar(); } })) || dibujo2D();
 
-  const pintar = (avance) => {
-    const t = tiempo(avance), llegaTitulo = paso(avance, .062, .105);
-    dibujo.pintar(cuadroDe(avance));
+  let avance = 0, cierre = 0;                          // lo que mueve el scroll y lo que se completa solo
+  const pintar = () => {
+    const t = tiempo(avance, cierre), llegaTitulo = paso(avance, .10, .18);
+    dibujo.pintar(cuadroDe(avance, t));
 
     /* Textos */
     const ver = (el, o, y = 0) => { el.style.opacity = o; el.style.transform = y ? `translateY(${y}px)` : ""; el.style.visibility = o > 0 ? "" : "hidden"; };
-    const sale = paso(t, .255, .305);
+    const sale = paso(t, .255, .305), despide = 1 - tramo(t, .53, .58);
     ver(titulo, llegaTitulo * (1 - sale), 28 * (1 - llegaTitulo) - sale * H * .08);
     linea2.style.clipPath = `inset(-10% ${100 - 100 * paso(t, .09, .18)}% -10% 0)`;
-    ver(pista, 1 - tramo(avance, .006, .035));
-    ver(nombre, Math.min(tramo(t, .395, .425), 1 - tramo(t, .46, .485)), mezcla(18, 0, paso(t, .395, .425)));
+    ver(nombre, Math.min(tramo(t, .385, .415), despide), mezcla(18, 0, paso(t, .385, .415)));
+    ver(pista, despide);                               // acompaña todo el scroll
 
-    // El contenido real no se oculta a los lectores de pantalla: solo cambia su opacidad
-    const llega = paso(t, .875, .945), poner = (el, o, y) => { el.style.opacity = o; el.style.transform = y ? `translateY(${y}px)` : ""; };
-    poner(h1, llega, 24 * (1 - llega));
-    poner(botones, llega, 24 * (1 - llega));
+    // La portada llega entera. El contenido real no se oculta a los lectores de pantalla: solo cambia su opacidad
+    const llega = paso(t, .76, .92);
+    [h1, bajada, botones].forEach((el) => { el.style.opacity = llega; el.style.transform = llega < 1 ? `translateY(${24 * (1 - llega)}px)` : ""; });
     botones.style.pointerEvents = llega > .5 ? "" : "none";
-    poner(bajada, paso(t, .575, .61), M.subida * (1 - paso(t, .82, .90)));
-    palabras.forEach((p, i) => { p.style.opacity = mezcla(.22, 1, tramo(t, momento(i) - .008, momento(i) + .008)); });
   };
 
   /* ---------- Scroll ---------- */
-  let actual = 0, cuadro = 0, antes = 0;
-  const meta = () => { const r = escena.getBoundingClientRect(); return tramo(-r.top, 0, r.height - H); };
+  let cuadro = 0, antes = 0, previo = 0;
+  let completa = false, anclada = false;               // completa: el cierre va hacia la portada; anclada: ya se llegó al final
+  const recorrido = () => escena.offsetHeight - H;
+  const meta = () => tramo(-escena.getBoundingClientRect().top, 0, recorrido());
+  // La escena está fija en la pantalla: mover el scroll dentro de ella no se nota
+  const llevarA = (m) => window.scrollTo({ top: escena.getBoundingClientRect().top + window.scrollY + recorrido() * m, behavior: "instant" });
   const estadoCabecera = () => {
     const visible = viva && escena.offsetHeight > 0 && escena.getBoundingClientRect().bottom >= H - 1;
     raiz.classList.toggle("sobre-escena", visible);
-    raiz.classList.toggle("en-negativo", visible && tiempo(actual) < .405);
+    raiz.classList.toggle("en-negativo", visible && tiempo(avance, cierre) < .405);
+    // Mientras dura la animación no se ve el botón de WhatsApp. La clase ya viene puesta desde el <head>
+    raiz.classList.toggle("en-apertura", viva && escena.offsetHeight > 0 && cierre < 1);
+  };
+  // Freno: durante el cierre la página termina en la portada (ver escena.css), así el impulso del scroll no la pasa de largo.
+  // Se suelta cuando la portada ya se vio un momento y el gesto terminó; si el gesto no para, a los TOPE milisegundos
+  const PAUSA = 700, CALMA = 160, TOPE = 2200;
+  let frenada = false, lista = 0, gesto = 0;           // sin ningún gesto todavía (un enlace directo a #que-es) no se frena
+  const frenar = () => {
+    frenada = true; lista = 0;
+    raiz.style.setProperty("--freno", `${escena.offsetHeight + escena.getBoundingClientRect().top - escena.closest("main").getBoundingClientRect().top}px`);
+    raiz.classList.add("escena-frenada");
+    if (escena.getBoundingClientRect().bottom < H) llevarA(1);
+  };
+  const soltar = () => { frenada = false; raiz.classList.remove("escena-frenada"); };
+  const revisarFreno = (ahora) => {
+    if (!frenada) return;
+    if (!completa) return soltar();
+    if (cierre < 1) return;
+    lista ||= ahora;
+    if (ahora - lista >= TOPE || (ahora - lista >= PAUSA && ahora - gesto >= CALMA)) soltar();
+  };
+  const decidir = (m) => {
+    if (m < PASE) completa = anclada = false;
+    else if (m > previo) { if (!completa && gesto) frenar(); completa = true; }
+    else if (anclada && (1 - m) * recorrido() > 24) completa = anclada = false;   // al subir desde la portada, el cierre se deshace solo
+    if (completa && m >= 1) anclada = true;
+    previo = m;
   };
   const avanzar = (ahora) => {
-    const m = meta(), dt = Math.min(64, ahora - antes || 16);
+    cuadro = 0;
+    if (!viva || !fija.clientHeight) return soltar();
+    const m = meta(), pasaron = ahora - antes || 16, dt = Math.min(64, pasaron);
     antes = ahora;
-    actual += (m - actual) * (1 - Math.exp(-dt / 95));      // sigue al scroll con un poco de inercia
-    if (Math.abs(m - actual) < .0002) actual = m;
-    pintar(actual); estadoCabecera();
-    cuadro = actual === m ? 0 : requestAnimationFrame(avanzar);
+    decidir(m);
+    const destino = cierre > 0 ? 1 : Math.min(1, m / PASE);
+    avance += (destino - avance) * (1 - Math.exp(-dt / 95));      // sigue al scroll con un poco de inercia
+    if (Math.abs(destino - avance) < (completa ? .004 : .0003)) avance = destino;
+    if (completa && avance === 1) cierre = Math.min(1, cierre + Math.min(250, pasaron) / DURACION);   // con pocos cuadros por segundo dura lo mismo
+    else if (!completa) cierre = Math.max(0, cierre - dt / REGRESO);
+    if (!frenada && escena.getBoundingClientRect().bottom <= 0) avance = cierre = 1;          // ya pasó de largo
+    pintar(); estadoCabecera();
+
+    if (completa && cierre === 1 && !anclada) { anclada = true; llevarA(1); }
+    else if (!completa && cierre === 0 && m >= PASE) llevarA(PASE * .985);
+    revisarFreno(ahora);
+    const quieta = completa ? cierre === 1 : cierre === 0 && avance === Math.min(1, meta() / PASE);
+    if (!quieta || frenada) cuadro = requestAnimationFrame(avanzar);
   };
   const alMover = () => {
     if (!viva || !fija.clientHeight) return;
     if (!cuadro) { antes = performance.now(); cuadro = requestAnimationFrame(avanzar); }
+  };
+  // Al cargar, volver a Inicio o cambiar el tamaño: directo al estado que corresponde, salvo que haya un movimiento en curso
+  const ubicar = () => {
+    if (cuadro) return;
+    const m = previo = meta();
+    completa = anclada = m >= PASE;
+    avance = Math.min(1, m / PASE); cierre = completa ? 1 : 0;
+    if (completa && m < 1 && gesto) llevarA(1);
   };
 
   const quieto = matchMedia("(prefers-reduced-motion: reduce)");
@@ -265,18 +290,27 @@
     viva = !quieto.matches && window.innerHeight >= (window.innerWidth >= 700 ? 420 : 520);
     raiz.style.setProperty("--cab", `${cabecera.offsetHeight}px`);
     escena.classList.toggle("escena--viva", viva);
-    if (!viva) [titulo, nombre, pista, h1, bajada, botones, ...palabras].forEach((el) => el.removeAttribute("style"));
-    else if (visible) { medir(); dibujo.medir(); actual = meta(); pintar(actual); }
+    if (!viva) soltar();
+    if (!viva) [titulo, nombre, pista, h1, bajada, botones].forEach((el) => el.removeAttribute("style"));
+    else if (visible) { medir(); dibujo.medir(); ubicar(); pintar(); }
     estadoCabecera();
   };
   window.addEventListener("scroll", alMover, { passive: true });
+  ["wheel", "touchmove", "keydown", "pointerdown"].forEach((tipo) => window.addEventListener(tipo, () => { gesto = performance.now(); }, { passive: true }));
+  // Los enlaces, el historial y el teclado no esperan al freno
+  document.addEventListener("click", (ev) => { if (frenada && ev.target.closest("a")) { anclada = true; soltar(); } }, true);
+  window.addEventListener("popstate", soltar);
+  window.addEventListener("hashchange", () => { cancelAnimationFrame(cuadro); cuadro = 0; preparar(); });
+  escena.closest("main").addEventListener("focusin", (ev) => {
+    if (frenada && !escena.contains(ev.target)) { anclada = true; soltar(); ev.target.scrollIntoView({ block: "nearest" }); }
+  });
   quieto.addEventListener("change", preparar);
   new ResizeObserver(preparar).observe(fija);          // también avisa al entrar o salir de Inicio
   window.addEventListener("resize", preparar);
   document.fonts?.ready.then(preparar);
   // Con teclado, al llegar a los botones la escena va a su final
   botones.addEventListener("focusin", () => {
-    if (viva && meta() < .95) window.scrollTo(0, escena.offsetTop + escena.offsetHeight - H);
+    if (viva && meta() < 1) llevarA(1);
   });
   preparar();
 })();

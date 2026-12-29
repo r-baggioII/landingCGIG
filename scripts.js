@@ -29,7 +29,7 @@
     return elegir;
   };
   // Cada documento va en la lista y su portada, en la pila de al lado (ver antecedentes.js)
-  const portada = (d) => `<img src="assets/portadas/${d.portada}.jpg" alt="" loading="lazy">`;
+  const portada = (d) => `<img src="assets/portadas/${d.portada}.webp" alt="" loading="lazy">`;
   const elegirDocs = filtros("antecedentes", $("#docs-filtros"), (v) => {
     $("#docs").innerHTML = DOCUMENTOS[v].map((d) => {
       const fila = `${portada(d)}<span>${d.titulo}</span><span class="doc__meta">${d.meta}</span>`;

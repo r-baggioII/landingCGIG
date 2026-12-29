@@ -116,8 +116,8 @@ const CONEXIONES = [
 ];
 
 /* Línea del tiempo (ver trayecto.js).
-   fotos: [archivo en assets/fotos/ (sin extensión), texto alternativo, encuadre dentro del círculo (opcional, "50% 50%" si no se indica)].
-   La primera foto va en el círculo grande y las demás, hasta dos, en los chicos.
+   fotos: [archivo .webp en assets/fotos/ (sin extensión, 800 px de ancho), texto alternativo, encuadre dentro del círculo (opcional, "50% 50%" si no se indica)].
+   La primera foto va en el círculo grande y las demás, hasta dos, en los chicos: de esas va también una copia de 280 px en assets/fotos/chicas/.
    Un hito sin fotos muestra su fecha dentro de un círculo amarillo. figura: "planes" dibuja el isotipo; va en el último. */
 const HITOS = [
   { fecha: "2020–2025", titulo: "Primeras subvenciones y trabajo territorial", texto: "Dos subvenciones para el desarrollo de proyectos. Para sostener la estructura, talleres y cine-debates.",
@@ -132,7 +132,7 @@ const HITOS = [
 ];
 
 /* Documentos y logros tomados de la versión anterior de la web (proyectos.html y trayectoria.html).
-   portada: imagen en assets/portadas/ (sin extensión). */
+   portada: imagen .webp en assets/portadas/ (sin extensión, 640 px de ancho). */
 const DRIVE = "https://drive.google.com/open?id=";
 const DOCUMENTOS = {
   informes: [

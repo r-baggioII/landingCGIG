@@ -1,104 +1,97 @@
 /* Antecedentes, línea del tiempo (ver trayecto.js).
-   Una sola línea recorre la página, rodea cada antecedente como los anillos del isotipo y termina dibujándolo.
-   En pantallas anchas avanza de costado con el scroll. En celular baja, de un lado al otro.
-   Con movimiento reducido queda en vertical y ya dibujada. */
-.trayecto{--trazo:clamp(8px,.85vw,13px);--aire:120px;position:relative}
-.trayecto__fija{position:relative;overflow:hidden;overflow:clip}
-.trayecto__pista{position:relative;max-width:calc(var(--tope) + 2 * var(--margen));margin-inline:auto;padding:64px var(--margen) 24px}
-.trayecto__linea{position:absolute;z-index:2;left:0;top:0;overflow:visible;fill:none;stroke:var(--rojo);stroke-width:var(--trazo);stroke-linecap:round;pointer-events:none}
-.trayecto__intro{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
-.trayecto__bajada{font-size:var(--texto-1);line-height:1.4;max-width:27em}
+   En pantallas anchas: las fechas en una línea, un antecedente por vez y los botones para avanzar.
+   En celular: una lista vertical con todo a la vista. */
+.trayecto{padding-block:clamp(36px,5.5vh,64px) clamp(56px,7vw,96px)}
+.trayecto__intro{display:grid;grid-template-columns:1.25fr 1fr;gap:24px clamp(40px,6vw,100px);align-items:end}
+.trayecto__intro>div{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(14px,2.4vh,24px)}
+[data-vista="antecedentes"] .trayecto h1{font-size:clamp(40px,min(4.9vw,9.5vh),84px)}
+.trayecto__bajada{font-size:clamp(18px,1.5vw,24px);line-height:1.4;max-width:27em}
 
-/* Antecedente: el círculo y su texto */
-.hitos{display:flex;flex-direction:column;margin-top:56px}
-.hito{display:flex;gap:calc(min(40vw,440px)*.34);align-items:center;padding-bottom:var(--aire)}
-.hito:last-child{padding-bottom:48px}
-.hito--der{flex-direction:row-reverse}
-.anillo{--d:min(40vw,440px);position:relative;flex:none;width:var(--d);height:var(--d)}
-.anillo--fecha{--d:min(34vw,300px)}
-.anillo__foto{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:50%;overflow:hidden;background:var(--amarillo)}
+/* Fechas: la línea gris va de la primera a la última; la roja, hasta la elegida */
+.fechas{position:relative;display:grid;grid-template-columns:repeat(var(--total),1fr);margin-top:clamp(32px,5.5vh,64px)}
+.fechas::before,.fechas::after{content:"";position:absolute;left:12px;top:10px;width:calc(100% * (1 - 1 / var(--total)));height:4px;border-radius:4px;background:var(--gris)}
+.fechas::after{background:var(--rojo);transform:scaleX(var(--avance,0));transform-origin:left;transition:transform .6s cubic-bezier(.3,.1,.2,1)}
+.fechas button{position:relative;z-index:1;width:100%;min-height:64px;padding:38px 8px 6px 0;border:0;background:none;text-align:left;font-size:clamp(16px,1.35vw,21px);font-weight:400;line-height:1.2}
+.fechas button::before{content:"";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;border:4px solid #8a8a8a;background:#fff;transition:background .3s .2s,border-color .3s .2s,scale .3s}
+.fechas button:hover::before{scale:1.2}
+.fechas button:hover{text-decoration:underline;text-underline-offset:5px}
+.fechas .pasada::before{border-color:var(--rojo);background:var(--rojo)}
+.fechas [aria-current]{font-weight:600}
+.fechas [aria-current]::before{border-color:var(--rojo);scale:1.3}
+
+/* Antecedente: el círculo y su texto. Todos ocupan el mismo lugar, así los botones no se mueven al cambiar */
+.hitos{display:grid;margin-top:clamp(28px,4.5vh,52px)}
+.hito{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(40px,6vw,100px);align-items:center;visibility:hidden}
+.hito.activo{visibility:visible}
+.anillo{--d:min(30vw,46vh,440px);position:relative;justify-self:center;width:var(--d);height:var(--d)}
+.anillo__foto{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:50%;overflow:hidden;background:var(--gris)}
+.anillo--fecha .anillo__foto{display:grid;place-items:center;background:var(--amarillo);font-size:calc(var(--d)*.17);font-weight:300;line-height:1.04;letter-spacing:-.025em;text-align:center;white-space:pre-line}
 .anillo img{width:100%;height:100%;object-fit:cover;object-position:var(--encuadre,50% 50%)}
-.anillo__foto img{scale:1.12;transition:scale .7s cubic-bezier(.2,.7,.2,1)}
-.anillo--fecha .anillo__foto{display:grid;place-items:center}
-.hito__fecha{font-size:clamp(44px,4.4vw,70px);font-weight:300;line-height:1;letter-spacing:-.025em;white-space:nowrap}
-.anillo--fecha .hito__fecha{font-size:calc(var(--d)*.2);line-height:1.02;text-align:center;white-space:pre-line}
-.hito__txt{width:clamp(310px,26vw,450px);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
-.hito h3{font-size:clamp(24px,1.95vw,32px);font-weight:500;line-height:1.18;letter-spacing:-.008em;text-wrap:balance}
-.hito__txt .hito__fecha{margin-bottom:8px}
+.anillo__foto img{scale:1.04;transition:scale .7s cubic-bezier(.2,.7,.2,1)}
+.anillo__trazo{position:absolute;inset:0;width:100%;height:100%;overflow:visible;rotate:-90deg;pointer-events:none}
+.anillo__trazo circle{fill:none;stroke:var(--rojo);stroke-width:2.2}
+/* Las otras fotos: círculos chicos sueltos, como el del isotipo */
+.satelite{position:absolute;z-index:3;left:90%;top:66%;width:calc(var(--d)*.31);height:calc(var(--d)*.31);padding:0;border:0;border-radius:50%;overflow:hidden;background:var(--gris)}
+.satelite+.satelite{left:102%;top:38%;width:calc(var(--d)*.22);height:calc(var(--d)*.22)}
+.satelite img{transition:scale .5s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){
+  .anillo__foto:hover img{scale:1.12}
+  .satelite:hover img{scale:1.14}
+}
+/* El último: los tres planes y Micelio, como el isotipo */
+.anillo--planes svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.anillo--planes g{transform-box:fill-box;transform-origin:center}
+.anillo--planes text{font-size:.24px;font-weight:500;text-anchor:middle;dominant-baseline:central}
+.anillo--planes .chico{font-size:.2px}
+
+.hito__txt{display:flex;flex-direction:column;align-items:flex-start;gap:12px;max-width:36em}
+.hito__fecha{font-size:clamp(40px,min(4.2vw,8vh),68px);font-weight:300;line-height:1;letter-spacing:-.025em}
+.hito h3{font-size:clamp(24px,2.1vw,34px);font-weight:500;line-height:1.18;letter-spacing:-.008em;text-wrap:balance}
 .hito__txt>p:not(.hito__fecha){font-size:clamp(18px,1.4vw,23px);line-height:1.45}
 .hito__ver{background:none;border:0;padding:6px 0;font-size:16px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
 .hito__ver:hover{text-decoration-thickness:2px}
 
-/* Las otras fotos: círculos chicos sueltos, como el del isotipo */
-.satelite{position:absolute;z-index:3;padding:0;border:0;border-radius:50%;overflow:hidden;background:var(--gris);width:calc(var(--d)*.3);height:calc(var(--d)*.3)}
-.satelite+.satelite{width:calc(var(--d)*.2);height:calc(var(--d)*.2)}
-.satelite img{transition:scale .5s cubic-bezier(.2,.7,.2,1)}
-.hito--der .satelite{left:-24%;top:0}
-.hito--der .satelite+.satelite{left:-27%;top:35%}
-.hito--izq .satelite{left:94%;top:70%}
-.hito--izq .satelite+.satelite{left:107%;top:45%}
-@media (hover:hover){
-  .anillo:has(.anillo__foto:hover) .anillo__foto img{scale:1.2}
-  .satelite:hover img{scale:1.14}
+.trayecto__pasos{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:clamp(28px,4.5vh,48px)}
+.trayecto__pasos button:disabled{opacity:.35;pointer-events:none}
+.trayecto__pasos [data-avanza="1"]{min-width:15em}
+.trayecto__cuenta{min-width:4em;font-size:16px;font-variant-numeric:tabular-nums}
+
+/* Al cambiar: el anillo se dibuja, las fotos chicas saltan y el texto entra */
+@media (prefers-reduced-motion:no-preference){
+  .hito__txt>*{opacity:0;translate:0 22px}
+  .hito__txt>:nth-child(2){--n:1}.hito__txt>:nth-child(3){--n:2}.hito__txt>:nth-child(4){--n:3}
+  .activo .hito__txt>*{opacity:1;translate:0 0;transition:opacity .5s,translate .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(.1s + var(--n,0)*70ms)}
+  .anillo__foto{opacity:0;scale:.86}
+  .activo .anillo__foto{opacity:1;scale:1;transition:opacity .4s,scale .7s cubic-bezier(.2,.7,.2,1)}
+  .anillo__trazo circle{stroke-dasharray:1.03 1.03;stroke-dashoffset:1.03}
+  .activo .anillo__trazo circle{stroke-dashoffset:0;transition:stroke-dashoffset .9s cubic-bezier(.4,0,.2,1)}
+  .satelite,.anillo--planes g{scale:0}
+  .activo :is(.satelite,.anillo--planes g){scale:1;transition:scale .6s cubic-bezier(.3,1.35,.5,1) .45s}
+  .activo .satelite+.satelite{transition-delay:.55s}
+  .activo .anillo--planes g:nth-child(1){transition-delay:.05s}
+  .activo .anillo--planes g:nth-child(2){transition-delay:.2s}
+  .activo .anillo--planes g:nth-child(3){transition-delay:.35s}
 }
+@media (prefers-reduced-motion:reduce){.fechas *,.fechas::after{transition:none}}
+/* En pantallas anchas, sin foto, la fecha va solo dentro del círculo */
+@media (min-width:861px){.hito--sin-foto .hito__fecha{display:none}}
 
-/* Último tramo: tres anillos, uno por plan, y el círculo chico de Micelio */
-.anillo--planes{--d:min(46vw,440px)}
-.anillo--planes svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.anillo--planes circle{transform-box:fill-box;transform-origin:center;scale:var(--k,1)}
-.anillo--planes text{font-size:.24px;font-weight:500;text-anchor:middle;dominant-baseline:central;opacity:var(--k,1)}
-.anillo--planes .micelio-punto text{font-size:.2px}
-
-/* Con movimiento: el texto entra cuando la línea llega */
-.trayecto--viva .hito__txt>*{transition:opacity .6s,translate .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--n,0)*70ms)}
-.hito__txt>:nth-child(2){--n:1}.hito__txt>:nth-child(3){--n:2}.hito__txt>:nth-child(4){--n:3}
-.trayecto--viva .hito:not(.visto) .hito__txt>*{opacity:0;translate:0 26px}
-.trayecto--viva .anillo__foto img{translate:0 calc(var(--p,0)*4%)}
-.trayecto--viva .satelite{transition:transform .7s cubic-bezier(.3,1.35,.5,1)}
-.trayecto--viva .satelite+.satelite{transition-delay:.09s}
-.trayecto--viva .hito:not(.cerrado) .satelite{transform:scale(0)}
-.trayecto--viva .micelio-punto{transform-box:fill-box;transform-origin:center;transition:scale .6s cubic-bezier(.3,1.35,.5,1)}
-.trayecto--viva .hito:not(.cerrado) .micelio-punto{scale:0}
-
-/* De costado. --alto: la pantalla sin la cabecera. La línea va por abajo en un antecedente y por arriba en el siguiente. */
-.trayecto--fija{--alto:calc(100vh - var(--cab,93px));--alto:calc(100svh - var(--cab,93px));--borde:max(var(--margen),(100vw - var(--tope)) / 2);--sube:calc(var(--alto)*.12);--baja:calc(var(--alto)*.09)}
-.trayecto--fija .trayecto__fija{position:sticky;top:var(--cab,93px);height:var(--alto)}
-.trayecto--fija .trayecto__pista{display:flex;width:max-content;max-width:none;height:100%;margin:0;padding:0 var(--borde) 0 0;will-change:transform}
-.trayecto--fija .trayecto__intro{width:50vw;padding:0 0 calc(var(--sube) + 20px) var(--borde);justify-content:center;gap:clamp(14px,2.6vh,26px)}
-[data-vista="antecedentes"] .trayecto--fija h1{font-size:clamp(38px,min(5.3vw,11vh),92px)}
-.trayecto--fija .trayecto__bajada{font-size:clamp(18px,min(1.75vw,3vh),29px)}
-.trayecto--fija .hitos{flex-direction:row;margin:0}
-.trayecto--fija .hito{position:relative;flex-direction:row;height:100%;padding:0;gap:clamp(32px,4vw,64px);margin-left:clamp(150px,13.5vw,250px);align-items:flex-end}
-.trayecto--fija .hito:first-child{margin-left:max(2vw,(50vw - min(var(--alto)*.62,36vw)) / 2)}
-.trayecto--fija .hito--alto{align-items:flex-start}
-.trayecto--fija .anillo{--d:min(calc(var(--alto)*.62),36vw)}
-.trayecto--fija .anillo--fecha{--d:min(calc(var(--alto)*.42),25vw)}
-.trayecto--fija .anillo--planes{--d:min(calc(var(--alto)*.72),42vw)}
-.trayecto--fija .hito--bajo .anillo{margin-bottom:var(--sube)}
-.trayecto--fija .hito--alto .anillo{margin-top:var(--baja)}
-.trayecto--fija .hito--bajo .hito__txt{margin-bottom:calc(var(--sube) + clamp(24px,4vh,44px))}
-.trayecto--fija .hito--alto .hito__txt{margin-top:calc(var(--baja) + clamp(24px,4vh,44px))}
-.trayecto--fija .hito--planes .hito__txt{align-self:center;margin:0}
-.trayecto--fija .anillo__foto img{translate:calc(var(--p,0)*4%) 0}
-/* Pegados al círculo grande, para no pisar el texto en ninguna pantalla */
-.trayecto--fija .hito--bajo .satelite{left:79%;top:-18%}
-.trayecto--fija .hito--bajo .satelite+.satelite{left:52%;top:-21%}
-.trayecto--fija .hito--alto .satelite{left:79%;top:88%}
-.trayecto--fija .hito--alto .satelite+.satelite{left:52%;top:101%}
-
-@media (max-width:767px){
-  .trayecto{--aire:104px}
-  .trayecto__pista{padding-top:40px}
-  .hitos{margin-top:40px}
-  .hito,.hito--der{flex-direction:column;align-items:flex-start;gap:26px}
-  .hito--der .anillo{align-self:flex-end}
-  .anillo{--d:min(70vw,420px)}
-  .anillo--fecha{--d:min(56vw,260px)}
-  .anillo--planes{--d:min(82vw,380px)}
-  .hito__txt{width:100%;padding-left:28px}
-  .hito--der .hito__txt{padding:0 28px 0 0}
-  .hito--planes .hito__txt{padding-left:0}
-  .hito__txt .hito__fecha{font-size:clamp(44px,13.5vw,58px)}
+/* Celular: lista vertical. La línea baja por la izquierda y cada fecha tiene su punto */
+@media (max-width:860px){
+  .trayecto__intro{grid-template-columns:1fr}
+  .fechas,.trayecto__pasos,.anillo--fecha{display:none}
+  .hitos{display:block;margin-top:48px}
+  .hito{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:0 0 56px 40px;visibility:visible}
+  .hito:last-child{padding-bottom:0}
+  .hito::before{content:"";position:absolute;left:10px;top:14px;bottom:-14px;width:4px;background:var(--rojo)}
+  .hito:last-child::before{display:none}
+  .hito::after{content:"";position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:50%;border:4px solid var(--rojo);background:#fff}
+  .hito__txt{display:contents}
+  .hito__fecha{order:-1}
+  .hito__fecha{font-size:clamp(36px,10.5vw,52px)}
+  .anillo{--d:min(62vw,360px);order:0;justify-self:auto;margin-block:10px 14px}
+  .hito__txt>:not(.hito__fecha){order:1}
+  .anillo--planes{--d:min(72vw,360px)}
 }
 
 /* Una foto se abre desde su círculo hasta ocupar la pantalla */

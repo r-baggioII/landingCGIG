@@ -1,7 +1,8 @@
-/* Apertura de Proyectos: el scroll la mueve hacia adelante y hacia atrás.
+/* Apertura de Proyectos: se anima sola cada vez que se entra a la página, sin scroll.
    Un solo movimiento: los proyectos arrancan sueltos en los bordes, giran hacia el título y quedan unidos por un círculo. */
 (() => {
   "use strict";
+  const ESPERA = 400, DURACION = 3200;               // milisegundos antes de arrancar y lo que dura
   const seccion = document.querySelector(".apertura");
   if (!seccion) return;
   const fija = seccion.querySelector(".apertura__fija"), orbita = seccion.querySelector(".apertura__orbita");
@@ -21,7 +22,7 @@
   };
 
   orbita.innerHTML = `<svg><ellipse pathLength="1" stroke-dasharray="1 1"/></svg>` +
-    PROYECTOS.map((p) => `<span style="--c:${p.color}"><img src="assets/emblemas/${p.id}.png" alt="" width="96" height="96"></span>`).join("");
+    PROYECTOS.map((p) => `<span style="--c:${p.color}"><img src="assets/emblemas/${p.id}.webp" alt="" width="96" height="96"></span>`).join("");
   const linea = orbita.querySelector("ellipse"), circulos = [...orbita.querySelectorAll("span")];
 
   let W, H, D, rx, ry, piezas = [], viva = false;
@@ -48,28 +49,28 @@
     linea.style.opacity = trazo ? 1 : 0;
   };
 
-  let actual = 0, cuadro = 0, antes = 0;
-  const meta = () => tramo(fija.offsetTop, 0, seccion.offsetHeight - H);
+  let pasaron = 0, cuadro = 0, antes = 0, adentro = false;
+  const momento = () => tramo(pasaron, ESPERA, ESPERA + DURACION);
   const avanzar = (ahora) => {
-    const m = meta(), dt = Math.min(64, ahora - antes || 16);
-    antes = ahora;
-    actual += (m - actual) * (1 - Math.exp(-dt / 95));      // la misma inercia que la escena de Inicio
-    if (Math.abs(m - actual) < .0004) actual = m;
-    pintar(actual);
-    cuadro = actual === m ? 0 : requestAnimationFrame(avanzar);
+    cuadro = 0;
+    if (!viva || !fija.clientHeight) return;
+    pasaron += Math.min(100, ahora - antes); antes = ahora;
+    pintar(momento());
+    if (momento() < 1) cuadro = requestAnimationFrame(avanzar);
   };
-  window.addEventListener("scroll", () => {
-    if (!viva || cuadro || !fija.clientHeight) return;
-    antes = performance.now(); cuadro = requestAnimationFrame(avanzar);
-  }, { passive: true });
-
   const preparar = () => {
     viva = !quieto.matches && window.innerHeight >= (window.innerWidth >= 700 ? 420 : 520);
     seccion.classList.toggle("apertura--viva", viva);
-    if (viva && fija.clientHeight) { medir(); actual = meta(); pintar(actual); }
+    const visible = fija.clientHeight > 0;
+    if (visible && !adentro) pasaron = 0;              // recién se entra a Proyectos: empieza de nuevo
+    adentro = visible;
+    if (!viva || !visible) return;
+    medir(); pintar(momento());
+    if (!cuadro && momento() < 1) { antes = performance.now(); cuadro = requestAnimationFrame(avanzar); }
   };
   quieto.addEventListener("change", preparar);
   window.addEventListener("resize", preparar);
-  new ResizeObserver(preparar).observe(fija);          // también avisa al entrar a Proyectos
+  window.addEventListener("hashchange", preparar);     // scripts.js ya cambió de página cuando corre esto
+  new ResizeObserver(preparar).observe(fija);
   preparar();
 })();

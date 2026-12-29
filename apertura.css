@@ -5,8 +5,7 @@
 .explorar{padding-block:40px clamp(32px,4.5vw,64px)}
 #recorrido{scroll-margin-top:calc(var(--cab,93px) + 12px)}
 
-.apertura--viva{height:calc(200vh - var(--cab,93px));height:calc(200svh - var(--cab,93px))}
-.apertura--viva .apertura__fija{position:sticky;top:var(--cab,93px);height:calc(100vh - var(--cab,93px));height:calc(100svh - var(--cab,93px));overflow:hidden;display:grid;place-items:center}
+.apertura--viva .apertura__fija{position:relative;height:calc(100vh - var(--cab,93px));height:calc(100svh - var(--cab,93px));overflow:hidden;display:grid;place-items:center}
 .apertura--viva .apertura__txt{position:relative;align-items:center;gap:clamp(14px,2.6svh,26px);padding-block:0;text-align:center}
 [data-vista="proyectos"] .apertura--viva h1{max-width:9.2em;font-size:clamp(34px,min(6.2vw,9.6svh),84px)}
 .apertura--viva .apertura__ir{display:inline-block}

@@ -29,6 +29,10 @@
 .slider{position:absolute;left:0;right:0;bottom:20px;z-index:5;display:flex;justify-content:center;align-items:center;gap:16px;pointer-events:none;transition:opacity .3s,visibility .3s}
 .slider button{pointer-events:auto;background:#fff}
 .slider button:hover{background:#000}
+.slider__pausa{display:grid;place-items:center;padding:0}
+.slider__pausa[hidden]{display:none}
+.slider__pausa::before{content:"";width:11px;height:14px;border:solid currentColor;border-width:0 3.5px}
+.slider__pausa.en-pausa::before{width:0;height:0;border-width:8px 0 8px 13px;border-color:transparent currentColor;margin-left:3px}
 .slider__cuenta{min-width:52px;text-align:center;font-size:16px;font-variant-numeric:tabular-nums}
 .red:not([data-estado=slider]) .slider{opacity:0;visibility:hidden}
 
@@ -50,7 +54,6 @@
 .viaje.abierto>:nth-child(3){animation-delay:.12s}
 .viaje.abierto>:nth-child(4){animation-delay:.18s}
 .viaje.abierto>:nth-child(5){animation-delay:.24s}
-.viaje.abierto>:nth-child(6){animation-delay:.3s}
 @keyframes llega{from{opacity:0;translate:36px 0}}
 .viaje__etapa{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500}
 .viaje h2{font-size:clamp(32px,4vw,60px);font-weight:300;line-height:1.05;letter-spacing:-.022em;text-wrap:balance;outline:none}
@@ -67,7 +70,6 @@
 .viaje :is(.viaje__lazos,.viaje__equipo) :is(img,.viaje__ini){width:46px;height:46px;flex:none;border-radius:50%;object-fit:cover;object-position:center 30%}
 .viaje__ini{display:grid;place-items:center;background:#fff;font-weight:500}
 .viaje :is(.viaje__lazos,.viaje__equipo) strong{display:block;font-size:19px;font-weight:500}
-.viaje__pie{display:flex;align-items:center;gap:10px}
 .redondo{width:48px;height:48px;border-radius:50%;border:1.5px solid #000;background:none;font-size:20px;line-height:1}
 .redondo:hover{background:#000;color:#fff}
 
@@ -83,8 +85,8 @@
   .viaje__que{font-size:17px;line-height:1.35}
   .viaje__solapas button{padding:6px 14px;font-size:15px}
   .viaje__parte{flex:1 1 0;height:auto;font-size:18px}
-  .viaje__pie{gap:8px}
   .pista{min-height:4.05em;margin-bottom:14px}
+  .slider{gap:8px}
   /* En el grafo el botón de volver va abajo: arriba taparía un proyecto */
   .red__volver{padding:7px 14px;font-size:14px}
   .red[data-estado=grafo] .red__volver{left:16px;top:auto;bottom:16px}
