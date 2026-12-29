@@ -25,9 +25,10 @@
 .escena__pista span{display:inline-block;margin-left:4px;animation:pista 1.4s ease-in-out infinite}
 @keyframes pista{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
 
-/* Freno: mientras se completa el cierre, la página termina en la portada */
+/* Freno: mientras se completa el cierre, la página termina en la portada.
+   En celular se suma lo que crece la pantalla al esconderse la barra de direcciones; si no, no se llegaría al final */
 .escena-frenada{overscroll-behavior-y:none}
-.escena-frenada main{position:relative;height:var(--freno);overflow:clip}
+.escena-frenada main{position:relative;height:var(--freno);height:calc(var(--freno) + 100lvh - 100svh);overflow:clip}
 .escena-frenada .pie{display:none}
 
 /* WhatsApp aparece recién cuando la animación termina */
