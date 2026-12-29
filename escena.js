@@ -151,9 +151,11 @@
         else ctx.arc(0, 0, r, rad(27.5) * abierto, TAU - rad(25.6) * abierto);
         if (cierre >= .999) ctx.closePath();
         ctx.stroke();
-        if (k === 1 && abierto > .01) {                // travesaño de la G
-          const x = mezcla(50, -4.3, abierto);
-          ctx.fillRect(x, -6.78, 63.4 - x, 20.99);
+        if (k === 1 && abierto > .01) {                // travesaño de la G: a la derecha termina en la curva del círculo
+          const x = mezcla(50, -4.25, abierto), R = r + ctx.lineWidth / 2, y0 = -6.78, y1 = 14.21;
+          ctx.beginPath();
+          ctx.moveTo(x, y0); ctx.arc(0, 0, R, Math.asin(y0 / R), Math.asin(y1 / R)); ctx.lineTo(x, y1);
+          ctx.fill();
         }
       }
       ctx.restore();

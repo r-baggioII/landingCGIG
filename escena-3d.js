@@ -63,17 +63,18 @@ window.CGIC_ESCENA_3D = (lienzo, alRecuperar) => {
       m.franja(fuera, fuera.map(([x, y]) => { const d = Math.hypot(x, y); return [x / d * hueco, y / d * hueco, -x / d, -y / d]; }), e);
     } else {                                         // C y G → círculos grandes
       const r = mezcla(53.67, 59.2, cierre), g = mezcla(20.33, 20.07, cierre) / 2;
-      const a = k === 1 ? 0 : rad(27.5) * abierto, b = TAU - rad(k === 1 ? 43.2 : 25.6) * abierto;
+      const R = r + g, y = -6.78, y2 = 14.21;         // y, y2: bordes del travesaño de la G
+      const a = (k === 1 ? Math.asin(y / R) : rad(27.5)) * abierto, b = TAU - rad(k === 1 ? 43.2 : 25.6) * abierto;
       const fuera = arco(r + g, a, b, 1), dentro = arco(r - g, a, b, -1), fin = fuera.length - 1;
       m.franja(fuera, dentro, e);
       if (abierto > .001) {
         m.tapa(fuera[0], dentro[0], [Math.sin(a), -Math.cos(a), 0], e);
         m.tapa(fuera[fin], dentro[fin], [-Math.sin(b), Math.cos(b), 0], e);
       }
-      if (k === 1 && abierto > .01) {                // travesaño de la G
-        const x = mezcla(50, -4.3, abierto), x2 = 63.4, y = -6.78, y2 = 14.21;
-        m.franja([[x, y, 0, -1], [x2, y, 0, -1]], [[x, y2, 0, 1], [x2, y2, 0, 1]], e);
-        m.tapa([x, y], [x, y2], [-1, 0, 0], e); m.tapa([x2, y], [x2, y2], [1, 0, 0], e);
+      if (k === 1 && abierto > .01) {                // travesaño de la G: a la derecha llega justo hasta la curva del círculo
+        const x = mezcla(50, -4.25, abierto), x2 = Math.sqrt(R * R - y * y), x3 = Math.sqrt(R * R - y2 * y2);
+        m.franja([[x, y, 0, -1], [x2, y, 0, -1]], [[x, y2, 0, 1], [x3, y2, 0, 1]], e);
+        m.tapa([x, y], [x, y2], [-1, 0, 0], e);
       }
     }
     return new Float32Array(m.v);

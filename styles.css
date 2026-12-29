@@ -162,16 +162,17 @@ h1{font-size:clamp(40px,5.6vw,72px);line-height:1.05;font-weight:400;letter-spac
 .noticia h2{font-size:24px;font-weight:500;line-height:1.2}
 
 /* Pie */
-.pie{background:#000;color:#fff;padding-block:80px 40px;font-size:20px}
+.pie{background:#000;color:#fff;padding-block:48px 24px;font-size:17px}
+.pie img{width:116px;height:auto}
 .pie__cols{display:grid;grid-template-columns:1fr auto auto;gap:clamp(40px,7vw,120px)}
-.pie p{font-size:clamp(22px,1.8vw,26px);line-height:1.4;max-width:15em;margin-top:24px}
-.pie nav,.pie address{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.pie .rotulo{font-size:14px;margin-bottom:6px}
+.pie p{font-size:clamp(18px,1.5vw,21px);line-height:1.4;max-width:15em;margin-top:16px}
+.pie nav,.pie address{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.pie .rotulo{font-size:12px;margin-bottom:4px}
 .pie a:hover{text-decoration:underline;text-underline-offset:4px}
-.pie__legal{border-top:1px solid #fff;margin-top:64px;padding-top:24px;display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between;font-size:17px}
+.pie__legal{border-top:1px solid #fff;margin-top:36px;padding-top:18px;display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between;font-size:14px}
 /* Contactos: cada uno con su logo al lado */
-.pie address a{display:flex;align-items:center;gap:14px}
-.pie address svg{flex:none;width:24px;height:24px}
+.pie address a{display:flex;align-items:center;gap:12px}
+.pie address svg{flex:none;width:20px;height:20px}
 
 /* Botón flotante de WhatsApp. Va debajo de la cabecera, para no tapar el menú abierto */
 .whatsapp{position:fixed;z-index:15;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;box-shadow:0 6px 20px -6px rgba(0,0,0,.45);transition:scale .3s cubic-bezier(.2,.7,.2,1)}
@@ -204,9 +205,11 @@ h1{font-size:clamp(40px,5.6vw,72px);line-height:1.05;font-weight:400;letter-spac
   .opps{flex-direction:column;height:auto}
   .opp{flex:none;gap:28px}
   .opp__mas{grid-template-rows:1fr;opacity:1;visibility:visible}
-  .pie__cols{gap:40px}
+  .pie__cols{gap:28px}
+  .pie nav{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:48px}
+  .pie nav .rotulo{grid-column:1/-1}
   .whatsapp{width:56px;height:56px;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom))}
-  .pie{padding-bottom:96px} /* lugar para el botón de WhatsApp */
+  .pie{padding-bottom:88px} /* lugar para el botón de WhatsApp */
 }
 @media (max-width:560px){
   .grilla--4{grid-template-columns:1fr}

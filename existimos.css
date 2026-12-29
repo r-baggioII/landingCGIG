@@ -1,5 +1,5 @@
 /* "¿Por qué existimos?" (ver existimos.js).
-   En pantallas anchas las cifras pasan solas, una por vez. En celular, o con movimiento reducido, son tres tarjetas. */
+   En pantallas anchas las cifras pasan solas, una por vez. En celular son tarjetas del alto de la pantalla que pasan de costado. */
 .existimos{width:var(--bloque);margin-inline:auto}
 .existimos__panel{background:#000;color:#fff;border-radius:24px;padding:clamp(40px,5vw,72px) clamp(24px,5vw,80px)}
 .existimos__cab{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
@@ -45,6 +45,7 @@
 .existimos__flecha:hover{background:#fff;color:#000}
 .existimos--slides .dato__tarjeta{cursor:pointer}
 .existimos__pausa{width:40px;height:40px;margin-right:8px;border:1.5px solid #fff;border-radius:50%;background:none;display:grid;place-items:center;padding:0}
+.existimos__pausa[hidden]{display:none}
 .existimos__pausa:hover{background:#fff;color:#000}
 .existimos__pausa::before{content:"";width:10px;height:12px;border:solid currentColor;border-width:0 3px}
 .existimos__pausa.en-pausa::before{width:0;height:0;border-width:7px 0 7px 11px;border-color:transparent currentColor;margin-left:3px}
@@ -61,3 +62,24 @@
   .dato{flex-direction:row;align-items:center;gap:40px}
   .dato__tarjeta{width:260px;height:260px;flex:none}
 }
+
+/* Celular: un carril con una tarjeta por pantalla. Los controles van arriba, lejos del botón de WhatsApp */
+.existimos--carril .existimos__panel{display:flex;flex-direction:column;padding-bottom:20px}
+.existimos--carril .existimos__avance{order:1;margin-top:24px}
+.existimos--carril .existimos__barra{flex:1;width:auto}
+.existimos--carril .existimos__datos{position:relative;order:2;display:flex;gap:20px;min-height:calc(100vh - var(--cab,76px) - 72px);min-height:calc(100svh - var(--cab,76px) - 72px);margin:12px -20px 0;padding-inline:20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+.existimos--carril .existimos__datos::-webkit-scrollbar{display:none}
+.existimos--carril .dato{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always}
+@media (max-width:599px){
+  .existimos--carril .dato{gap:20px}
+  .existimos--carril .dato__tarjeta{flex:1 1 0;height:auto;min-height:150px}
+  .existimos--carril .dato__cifra{font-size:clamp(72px,min(26vw,15svh),120px)}
+}
+/* Celulares bajos: todo más junto para que la tarjeta entre completa */
+@media (max-width:599px) and (max-height:720px){
+  .existimos--carril .dato{gap:12px;padding:16px 18px 18px}
+  .existimos--carril .dato__tarjeta{min-height:100px}
+  .existimos--carril .dato__txt{gap:7px}
+  .existimos--carril .dato__detalle{font-size:17px;line-height:1.35}
+}
+@media (min-width:600px){.existimos--carril .existimos__datos{min-height:min(100vh - var(--cab,76px) - 72px,600px)}}
