@@ -281,7 +281,7 @@
 
     <!-- ======== ANTECEDENTES ======== -->
     <div data-vista="antecedentes" hidden>
-      <!-- Línea del tiempo: se elige una fecha o se avanza con los botones; en celular es una lista (ver trayecto.js) -->
+      <!-- Línea del tiempo: se elige una fecha o se avanza con los botones, y si no avanza sola; en celular es una lista (ver trayecto.js) -->
       <section class="wrap trayecto">
         <div class="trayecto__intro">
           <div>
@@ -299,6 +299,7 @@
         <div class="trayecto__pasos">
           <button type="button" class="btn btn--borde" data-avanza="-1">← Anterior</button>
           <button type="button" class="btn" data-avanza="1">Siguiente →</button>
+          <button type="button" class="redondo trayecto__pausa" aria-label="Pausar"></button>
           <span class="trayecto__cuenta" aria-live="polite"></span>
         </div>
       </section>

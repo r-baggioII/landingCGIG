@@ -1,5 +1,5 @@
 /* Antecedentes, línea del tiempo (ver trayecto.js).
-   En pantallas anchas: las fechas en una línea, un antecedente por vez y los botones para avanzar.
+   En pantallas anchas: las fechas en una línea, un antecedente por vez, que pasa solo, y los botones para avanzar o pausar.
    En celular: una lista vertical con todo a la vista. */
 .trayecto{padding-block:clamp(36px,5.5vh,64px) clamp(56px,7vw,96px)}
 .trayecto__intro{display:grid;grid-template-columns:1.25fr 1fr;gap:24px clamp(40px,6vw,100px);align-items:end}
@@ -7,7 +7,7 @@
 [data-vista="antecedentes"] .trayecto h1{font-size:clamp(40px,min(4.9vw,9.5vh),84px)}
 .trayecto__bajada{font-size:clamp(18px,1.5vw,24px);line-height:1.4;max-width:27em}
 
-/* Fechas: la línea gris va de la primera a la última; la roja, hasta la elegida */
+/* Fechas: la línea gris va de la primera a la última; la roja, hasta la elegida, y crece hacia la que sigue */
 .fechas{position:relative;display:grid;grid-template-columns:repeat(var(--total),1fr);margin-top:clamp(32px,5.5vh,64px)}
 .fechas::before,.fechas::after{content:"";position:absolute;left:12px;top:10px;width:calc(100% * (1 - 1 / var(--total)));height:4px;border-radius:4px;background:var(--gris)}
 .fechas::after{background:var(--rojo);transform:scaleX(var(--avance,0));transform-origin:left;transition:transform .6s cubic-bezier(.3,.1,.2,1)}
@@ -30,9 +30,9 @@
 .anillo__foto img{scale:1.04;transition:scale .7s cubic-bezier(.2,.7,.2,1)}
 .anillo__trazo{position:absolute;inset:0;width:100%;height:100%;overflow:visible;rotate:-90deg;pointer-events:none}
 .anillo__trazo circle{fill:none;stroke:var(--rojo);stroke-width:2.2}
-/* Las otras fotos: círculos chicos sueltos, como el del isotipo */
-.satelite{position:absolute;z-index:3;left:90%;top:66%;width:calc(var(--d)*.31);height:calc(var(--d)*.31);padding:0;border:0;border-radius:50%;overflow:hidden;background:var(--gris)}
-.satelite+.satelite{left:102%;top:38%;width:calc(var(--d)*.22);height:calc(var(--d)*.22)}
+/* Las otras fotos: círculos chicos sueltos, como el del isotipo. No tocan el grande ni se tocan entre sí */
+.satelite{position:absolute;z-index:3;left:98%;top:64%;width:calc(var(--d)*.31);height:calc(var(--d)*.31);padding:0;border:0;border-radius:50%;overflow:hidden;background:var(--gris)}
+.satelite+.satelite{left:105%;top:33%;width:calc(var(--d)*.22);height:calc(var(--d)*.22)}
 .satelite img{transition:scale .5s cubic-bezier(.2,.7,.2,1)}
 @media (hover:hover){
   .anillo__foto:hover img{scale:1.12}
@@ -54,6 +54,10 @@
 .trayecto__pasos{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:clamp(28px,4.5vh,48px)}
 .trayecto__pasos button:disabled{opacity:.35;pointer-events:none}
 .trayecto__pasos [data-avanza="1"]{min-width:15em}
+.trayecto__pausa{display:grid;place-items:center;padding:0}
+.trayecto__pausa[hidden]{display:none}
+.trayecto__pausa::before{content:"";width:11px;height:14px;border:solid currentColor;border-width:0 3.5px}
+.trayecto__pausa.en-pausa::before{width:0;height:0;border-width:8px 0 8px 13px;border-color:transparent currentColor;margin-left:3px}
 .trayecto__cuenta{min-width:4em;font-size:16px;font-variant-numeric:tabular-nums}
 
 /* Al cambiar: el anillo se dibuja, las fotos chicas saltan y el texto entra */
@@ -89,7 +93,7 @@
   .hito__txt{display:contents}
   .hito__fecha{order:-1}
   .hito__fecha{font-size:clamp(36px,10.5vw,52px)}
-  .anillo{--d:min(62vw,360px);order:0;justify-self:auto;margin-block:10px 14px}
+  .anillo{--d:min(58vw,360px);order:0;justify-self:auto;margin-block:10px 14px}
   .hito__txt>:not(.hito__fecha){order:1}
   .anillo--planes{--d:min(72vw,360px)}
 }

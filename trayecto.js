@@ -1,6 +1,6 @@
 /* Antecedentes, línea del tiempo.
    En pantallas anchas están todas las fechas a la vista y se ve un antecedente por vez: se elige una fecha
-   o se avanza con Anterior y Siguiente (también con las flechas del teclado). La línea roja llega hasta la fecha elegida.
+   o se avanza con Anterior y Siguiente (también con las flechas del teclado). Si no se toca nada avanza sola, y la línea roja va creciendo hacia la fecha que sigue.
    En celular es una lista vertical, con todo a la vista. Los antecedentes salen de data.js. */
 (() => {
   "use strict";
@@ -32,15 +32,20 @@
   const hitos = [...lista.children], botones = [...fechas.querySelectorAll("button")], ULTIMO = hitos.length - 1;
 
   /* ---------- Pantallas anchas: un antecedente por vez ---------- */
-  let actual = 0;
-  const elegir = (i) => {
+  // Avance solo: PAUSA en cada antecedente. espera: milisegundos que lleva a la vista
+  const PAUSA = 6000, pausa = $(".trayecto__pausa");
+  let actual = 0, espera = 0, pausado = quieto.matches, encima = false, visible = false;
+  const estirar = () => fechas.style.setProperty("--avance", Math.min(1, (actual + Math.max(0, espera) / PAUSA) / ULTIMO));
+  const elegir = (i, solo) => {
+    espera = solo ? 0 : -3000;                                    // si se eligió a mano, queda un poco más
+    cuenta.setAttribute("aria-live", solo ? "off" : "polite");
     actual = Math.min(ULTIMO, Math.max(0, i));
     hitos.forEach((h, j) => h.classList.toggle("activo", j === actual));
     botones.forEach((b, j) => {
       b.classList.toggle("pasada", j < actual);
       if (j === actual) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
     });
-    fechas.style.setProperty("--avance", actual / ULTIMO);
+    estirar();
     anterior.disabled = !actual;
     siguiente.textContent = actual === ULTIMO ? "← Volver a la primera" : `Siguiente: ${HITOS[actual + 1].fecha} →`;
     cuenta.textContent = `${actual + 1} de ${hitos.length}`;
@@ -55,13 +60,33 @@
     if (ev.target.closest(".fechas")) botones[actual].focus();
   });
 
+  // Espera si alguien está leyendo o mirando una foto: con el mouse encima, con el teclado o con la foto abierta
+  seccion.addEventListener("pointermove", (ev) => { encima = ev.pointerType === "mouse" && !!ev.target.closest(".anillo,.hito__txt"); });
+  seccion.addEventListener("pointerleave", () => { encima = false; });
+  window.addEventListener("scroll", () => { encima = false; }, { passive: true });   // el mouse quedó encima por el scroll, no por elegirlo
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: .5 }).observe(lista);
+  pausa.hidden = quieto.matches;
+  pausa.addEventListener("click", () => {
+    pausado = !pausado;
+    if (!pausado) espera = Math.max(espera, PAUSA - 800);         // al reanudar sigue enseguida
+    pausa.classList.toggle("en-pausa", pausado);
+    pausa.setAttribute("aria-label", pausado ? "Reanudar" : "Pausar");
+  });
+  let antes = performance.now();
+  setInterval(() => {
+    const ahora = performance.now(), ms = Math.min(300, ahora - antes); antes = ahora;
+    if (pausado || encima || !visible || document.hidden || !ancha.matches || visor.open || $(":is(.fechas,.hitos) :focus-visible")) return;
+    espera += ms;
+    if (espera < PAUSA) estirar(); else elegir(actual === ULTIMO ? 0 : actual + 1, true);
+  }, 100);
+
   /* ---------- Celular: lista; cada antecedente aparece al llegar ---------- */
   const vigia = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting && !ancha.matches) { vigia.unobserve(e.target); e.target.classList.add("activo"); }
   }), { threshold: .15 });
   const preparar = () => {
     vigia.disconnect();
-    if (ancha.matches) { elegir(actual); return; }
+    if (ancha.matches) { elegir(actual, true); return; }
     hitos.forEach((h) => { h.classList.toggle("activo", quieto.matches); vigia.observe(h); });
   };
   ancha.addEventListener("change", preparar);
