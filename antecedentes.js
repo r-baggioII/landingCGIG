@@ -1,6 +1,4 @@
-/* Antecedentes: documentos y resultados.
-   - al pasar por un documento, su portada sale de la pila y queda arriba;
-   - en los resultados, cada barra crece junto con su número. */
+/* Documentos (en Antecedentes): al pasar por uno, su portada sale de la pila y queda arriba. */
 (() => {
   "use strict";
   const quieto = matchMedia("(prefers-reduced-motion: reduce)");
@@ -34,27 +32,4 @@
     mesa.classList.add("mesa--espera");
     alVerse(mesa, .35, () => mesa.classList.remove("mesa--espera"));
   }
-
-  /* ---------- Resultados ---------- */
-  if (quieto.matches) return;
-  const resultados = document.querySelector(".resultados"), DURACION = 1300, ESPERA = 180;
-  const filas = [...resultados.children].map((li) => {
-    const numero = li.querySelector("strong"), texto = numero.textContent;
-    const [, antes, valor, despues] = texto.match(/^(\D*)(\d+)(.*)$/);
-    // Los lectores de pantalla leen siempre el valor final
-    numero.innerHTML = `<span class="oculto">${texto}</span><span aria-hidden="true"></span>`;
-    return (k) => {
-      li.style.setProperty("--avance", k.toFixed(4));
-      numero.lastElementChild.textContent = antes + Math.round(valor * k) + despues;
-    };
-  });
-  filas.forEach((poner) => poner(0));
-  alVerse(resultados, .35, () => {
-    const inicio = performance.now();
-    const paso = (t) => {
-      filas.forEach((poner, i) => poner(1 - (1 - Math.min(1, Math.max(0, (t - inicio - i * ESPERA) / DURACION))) ** 3));
-      if (t - inicio < DURACION + filas.length * ESPERA) requestAnimationFrame(paso);
-    };
-    requestAnimationFrame(paso);
-  });
 })();

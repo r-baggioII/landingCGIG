@@ -7,9 +7,9 @@
   <title>CGIC — Centro de Gestión Integral de Crisis</title>
   <meta name="description" content="Desarrollamos soluciones innovadoras que brinden respuesta a emergencias climáticas y humanitarias, articulando actores, tecnología y territorio.">
   <meta property="og:title" content="CGIC — Centro de Gestión Integral de Crisis">
-  <meta property="og:description" content="De la crisis a la resiliencia. Soluciones situadas, replicables y con impacto territorial.">
+  <meta property="og:description" content="Evitamos que la emergencia se convierta en catástrofe. Trabajamos con municipios, organizaciones y comunidades antes, durante y después de un desastre.">
   <meta property="og:type" content="website">
-  <!-- Oculta WhatsApp desde el primer instante; escena.js lo muestra al terminar la animación -->
+  <!-- Oculta los textos de la portada y WhatsApp desde el primer instante; escena.js los muestra al terminar la animación -->
   <script>document.documentElement.classList.add("en-apertura")</script>
   <link rel="icon" type="image/svg+xml" href="assets/logos/cgic-circular.svg">
   <link rel="preload" href="assets/fonts/Outfit-Variable.ttf" as="font" type="font/ttf" crossorigin>
@@ -19,7 +19,6 @@
   <link rel="stylesheet" href="escena.css">
   <link rel="stylesheet" href="aliados.css">
   <link rel="stylesheet" href="existimos.css?v=4">
-  <link rel="stylesheet" href="etapas.css">
   <link rel="stylesheet" href="apertura.css">
   <link rel="stylesheet" href="red.css">
   <link rel="stylesheet" href="oportunidades.css">
@@ -52,18 +51,21 @@
       <section class="portada escena">
         <div class="escena__fija">
           <canvas class="escena__lienzo" aria-hidden="true"></canvas>
-          <div class="escena__titulo" aria-hidden="true">
-            <p class="escena__frase"><span>De la crisis</span><span class="escena__l2">a la <span class="marca marca--roja">resiliencia</span></span></p>
-          </div>
-          <p class="escena__nombre" aria-hidden="true">Centro de Gestión Integral de Crisis</p>
-          <p class="escena__pista" aria-hidden="true">Deslizá para avanzar <span>↓</span></p>
           <div class="wrap portada__in">
             <div class="portada__txt">
-              <h1 tabindex="-1">De la crisis a&nbsp;la&nbsp;<span class="marca marca--roja">resiliencia</span></h1>
-              <p class="portada__bajada">Desarrollamos soluciones innovadoras que brinden respuesta a emergencias climáticas y humanitarias, articulando actores, tecnología y territorio.</p>
-              <div class="botones"><a class="btn" href="#que-es" data-ancla>Conocer más</a><a class="btn btn--borde" href="#sumate">Sumate</a></div>
+              <h1 tabindex="-1">Evitamos que la emergencia se convierta en&nbsp;<span class="marca marca--roja">catástrofe</span></h1>
+              <p class="portada__bajada">Somos el Centro de Gestión Integral de Crisis. Trabajamos en red junto a municipios, empresas, organizaciones y comunidades antes, durante y después de emergencias climáticas y humanitarias.</p>
+              <div class="botones"><a class="btn" href="https://wa.me/5492616327027" target="_blank" rel="noopener">Hablemos por WhatsApp</a></div>
             </div>
-            <div class="portada__logo"><img src="assets/logos/cgic-circular.svg" alt="Isotipo de CGIC" width="257" height="257"></div>
+            <div class="portada__logo"><img src="assets/logos/cgic-circular-color.svg" alt="Isotipo de CGIC" width="257" height="257"></div>
+          </div>
+          <div class="wrap momentos">
+            <h2 class="oculto">Nuestro enfoque: tres etapas clave</h2>
+            <ol class="opps">
+              <li class="opp" tabindex="0"><div class="opp__top"><span>01</span><span>Antes</span></div><div><h3>Prevenir</h3><div class="opp__mas"><div><p>Leemos el riesgo de cada territorio y preparamos a la comunidad y a los equipos de primera línea.</p></div></div></div></li>
+              <li class="opp" tabindex="0"><div class="opp__top"><span>02</span><span>Durante</span></div><div><h3>Gestionar</h3><div class="opp__mas"><div><p>Relevamos necesidades, definimos prioridades y seguimos cada donación hasta donde hace falta.</p></div></div></div></li>
+              <li class="opp" tabindex="0"><div class="opp__top"><span>03</span><span>Después</span></div><div><h3>Recuperar</h3><div class="opp__mas"><div><p>Equipamos hogares y espacios comunitarios con mobiliario modular de plástico reciclado.</p></div></div></div></li>
+            </ol>
           </div>
         </div>
       </section>
@@ -76,7 +78,7 @@
           <p>Integramos innovación, tecnología y trabajo territorial en un modelo de acción sistemático y replicable, desarrollando soluciones situadas que se adaptan y activan según cada crisis.</p>
           <a class="link" href="#proyectos">Ver proyectos →</a>
         </div>
-        <img src="assets/fotos/taller-territorial.webp" alt="Equipo CGIC en taller territorial" width="800" height="1066" loading="lazy">
+        <img src="assets/fotos/crisis-incendio.webp" alt="Incendio forestal en una zona de montaña" width="304" height="844" loading="lazy">
       </section>
 
       <section class="existimos" id="por-que-existimos">
@@ -130,30 +132,6 @@
         </div>
       </section>
 
-      <section class="fondo-piedra">
-        <div class="wrap seccion">
-          <p class="etiqueta">Enfoque</p>
-          <h2 class="t2">Tres etapas <b>clave</b></h2>
-          <ol class="etapas">
-            <li class="etapa activa">
-              <span class="etapa__num" aria-hidden="true">01</span>
-              <h3>Prevención</h3>
-              <p>Anticipación y preparación</p>
-            </li>
-            <li class="etapa">
-              <span class="etapa__num" aria-hidden="true">02</span>
-              <h3>Respuesta</h3>
-              <p>Acción inmediata</p>
-            </li>
-            <li class="etapa">
-              <span class="etapa__num" aria-hidden="true">03</span>
-              <h3>Recuperación</h3>
-              <p>Reconstrucción resiliente</p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
       <!-- Aliados: dos filas de logos en movimiento (ver aliados.js) -->
       <section class="aliados" aria-labelledby="aliados-titulo">
         <div class="aliados__cab">
@@ -182,13 +160,12 @@
       </section>
 
       <section class="wrap seccion">
-        <p class="etiqueta">Recorré la web</p>
-        <h2 class="t2">Cuatro espacios para <b>conocernos</b></h2>
-        <div class="grilla grilla--4">
-          <a class="card card--espacio" href="#proyectos"><span class="num">01</span><span class="card__titulo">Proyectos</span><span>Una red de proyectos que se retroalimentan.</span><span class="card__cta">Entrar →</span></a>
-          <a class="card card--espacio" href="#antecedentes"><span class="num">02</span><span class="card__titulo">Antecedentes</span><span>Línea del tiempo, informes de proceso y logros.</span><span class="card__cta">Entrar →</span></a>
-          <a class="card card--espacio" href="#quienes-somos"><span class="num">03</span><span class="card__titulo">Quiénes somos</span><span>Las personas que hacen CGIC.</span><span class="card__cta">Entrar →</span></a>
-          <a class="card card--espacio" href="#sumate"><span class="num">04</span><span class="card__titulo">Sumate</span><span>Articulemos juntos y sumate a nuestra red de aliados.</span><span class="card__cta">Entrar →</span></a>
+        <div class="resultados">
+          <div>
+            <h2 class="etiqueta">Resultados</h2>
+            <p>En nuestro primer año articulamos con <span class="marca marca--amarilla">28&nbsp;instituciones</span> y alcanzamos a <span class="marca marca--amarilla">135&nbsp;personas</span>, con un equipo técnico de&nbsp;<span class="marca marca--amarilla">21</span>.</p>
+          </div>
+          <img src="assets/fotos/equipo.webp" alt="Parte del equipo de CGIC, con las remeras de la organización" width="1400" height="933" loading="lazy">
         </div>
       </section>
     </div>
@@ -207,7 +184,18 @@
       </section>
       <section class="wrap explorar" aria-label="Red interactiva de proyectos">
         <div class="recorrido" id="recorrido">
-          <p class="pista" aria-live="polite"></p>
+          <div class="recorrido__cab">
+            <p class="pista" aria-live="polite"></p>
+            <div class="codigo">
+              <p>El color indica la etapa:</p>
+              <ul class="leyenda">
+                <li><span class="punto" style="--c:#FFFF66"></span>Prevenir</li>
+                <li><span class="punto" style="--c:#FFC4A6"></span>Gestionar</li>
+                <li><span class="punto" style="--c:#CECEAA"></span>Recuperar</li>
+                <li><span class="punto" style="--c:#FF4A4A"></span>Transversal</li>
+              </ul>
+            </div>
+          </div>
           <div class="red" id="red">
             <canvas aria-hidden="true"></canvas>
             <div id="red-nodos"></div>
@@ -220,7 +208,6 @@
             </div>
             <button type="button" class="red__boton red__volver">← Todos los proyectos</button>
             <div class="red__botones">
-              <button type="button" class="red__boton red__reordenar" hidden>Reordenar</button>
               <button type="button" class="red__boton red__pantalla" hidden>Pantalla completa</button>
             </div>
           </div>
@@ -316,17 +303,6 @@
           </div>
         </div>
       </section>
-      <section class="wrap seccion">
-        <p class="etiqueta">Resultados</p>
-        <h2 class="t2">Impacto en nuestro <b>primer año</b></h2>
-        <!-- --v: valor de cada barra; --max: el valor más alto, que marca el largo total. Los pesos van aparte: no se comparan con personas (ver antecedentes.js) -->
-        <ul class="resultados" style="--max:135">
-          <li style="--v:28"><span class="barra"></span><p><strong>28</strong> instituciones articuladas</p></li>
-          <li style="--v:135"><span class="barra"></span><p><strong>135</strong> personas alcanzadas</p></li>
-          <li style="--v:21"><span class="barra"></span><p><strong>21</strong> personas en el equipo</p></li>
-          <li class="resultados__fondos"><p><strong>+AR$9M</strong> gestionados</p></li>
-        </ul>
-      </section>
       <dialog class="visor" aria-label="Fotos del antecedente">
         <figure><img alt=""><figcaption></figcaption></figure>
         <div class="visor__controles">
@@ -352,7 +328,7 @@
       </section>
     </div>
 
-    <!-- ======== NOTICIAS ======== (oculta: se muestra con MOSTRAR_NOTICIAS en data.js) -->
+    <!-- ======== NOTICIAS ======== (se puede ocultar con MOSTRAR_NOTICIAS en data.js) -->
     <div data-vista="noticias" hidden>
       <section class="wrap intro">
         <p class="etiqueta">Noticias</p>
@@ -427,11 +403,9 @@
   <script src="apertura.js"></script>
   <script src="red.js"></script>
   <script src="oportunidades.js"></script>
-  <script src="escena-3d.js"></script>
   <script src="escena.js"></script>
   <script src="aliados.js"></script>
   <script src="existimos.js"></script>
-  <script src="etapas.js"></script>
   <script src="filas.js"></script>
   <script src="trayecto.js"></script>
   <script src="antecedentes.js"></script>

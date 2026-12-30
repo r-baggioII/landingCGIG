@@ -77,7 +77,7 @@ const PROYECTOS = [
     que: "Programa de innovación circular que diseña y desarrolla mobiliario modular y equipamiento a partir de plástico reciclado.",
     alcance: "A través de su laboratorio de innovación aplicada EQUIPA da respuesta a necesidades habitacionales y comunitarias y acompaña procesos de recuperación territorial. Provee el equipamiento que otros proyectos ponen a disposición.",
     orgs: ["Asociación OIKOS Red Ambiental"] },
-  { id: "cinco", slug: "cinco-plazas", nombre: "Cinco Plazas", etapa: "Micelio, transversal", color: COLOR.prevenir,
+  { id: "cinco", slug: "cinco-plazas", nombre: "Cinco Plazas", etapa: "Prevenir · Programa Micelio", color: COLOR.prevenir,
     que: "Plan participativo de gestión del riesgo sísmico para la Ciudad de Mendoza.",
     alcance: "Cadenas de impacto según la fórmula de riesgo del IPCC, mapeo participativo de zonas de mayor riesgo y rutas seguras, y una primera propuesta de plan presentada en un evento final. Es un espacio participativo de relevamiento para conocer cómo funciona una ciudad; entrega a AR.terrIA las rutas de evacuación y de gestión de donaciones y necesidades.",
     orgs: ["Asociación OIKOS Red Ambiental, institución vinculante", "Fondo Juvenil de Acción Climática (Bloomberg Philanthropies), al que se postuló"] },
@@ -153,8 +153,8 @@ const DOCUMENTOS = {
   ]
 };
 
-/* La sección Noticias está oculta. Para volver a mostrarla (menú, pie y página), cambiar false por true. */
-const MOSTRAR_NOTICIAS = false;
+/* Muestra la sección Noticias (menú, pie y página). Para ocultarla, cambiar true por false. */
+const MOSTRAR_NOTICIAS = true;
 const COLOR_NOTICIA = { Prevenir: COLOR.prevenir, Gestionar: COLOR.gestionar, Recuperar: COLOR.recuperar, Institucional: COLOR.micelio };
 /* Tarjetas de ejemplo. Para una noticia real: { categoria, fecha, titulo, resumen, imagen, url } */
 const NOTICIAS = ["Prevenir", "Gestionar", "Recuperar", "Institucional", "Prevenir", "Gestionar"].map((categoria) => ({

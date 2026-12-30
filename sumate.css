@@ -2,9 +2,7 @@
    La animación corre sola cada vez que se entra. Con movimiento reducido se ve ya armado. */
 .sumate{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(32px,5vw,96px);width:var(--bloque);min-height:min(100vh - var(--cab,93px) - 28px,900px);margin-inline:auto;padding-block:clamp(20px,3vw,48px)}
 .sumate__txt{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(16px,2.8vh,30px)}
-[data-vista="sumate"] .sumate h1{font-size:clamp(76px,min(11.6vw,24vh),210px);font-weight:400;line-height:.92;letter-spacing:-.045em;margin-left:-.05em}
-.sumate .grande{max-width:25em;font-size:clamp(20px,min(1.8vw,3.2vh),30px)}
-.sumate .btn{font-size:19px;padding:14px 36px}
+.sumate .grande{max-width:25em}
 .sumate__isotipo{width:min(41vw,100vh - var(--cab,93px) - 110px,720px);height:auto;overflow:visible}
 .pieza{transform-box:fill-box;transform-origin:center;animation:llega 1s cubic-bezier(.2,.75,.2,1) backwards}
 .pieza--1{--de:-46px -60px;animation-delay:.1s}
@@ -20,20 +18,17 @@
 
 /* Las cuatro formas de sumarse, cada una con su pieza */
 .modos__cab{display:grid;grid-template-columns:1fr 2fr;gap:24px clamp(32px,5vw,96px);align-items:start;width:100%}
-[data-vista="sumate"] .modos__cab .t2{font-size:clamp(44px,6vw,96px);line-height:1}
 .modos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.6vw,48px);width:100%;margin-top:clamp(8px,2vw,32px)}
 .modos li{display:flex;flex-direction:column;gap:clamp(18px,2vw,32px);padding-top:clamp(18px,2vw,32px);border-top:2px solid #000}
 .modo__pieza{flex:none;width:clamp(72px,8vw,136px);height:auto;margin-left:2px;overflow:visible;fill:none;stroke:#000;stroke-width:15}
 .modo__pieza .llena{fill:var(--c)}
-.modo__txt{font-size:clamp(25px,2.5vw,42px);font-weight:300;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+.modo__txt{font-size:var(--titulo-3);font-weight:500;line-height:1.18;text-wrap:balance}
 /* Un solo botón para las cuatro */
 .modos__pie{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;width:100%;margin-top:clamp(12px,2vw,32px)}
-.modos__pie p{font-size:clamp(20px,1.7vw,28px);line-height:1.35}
-.modos__pie .btn{font-size:19px;padding:14px 36px}
+.modos__pie p{font-size:var(--texto-1);font-weight:340;line-height:1.4}
 
 @media (max-width:860px){
   .sumate{grid-template-columns:minmax(0,1fr);min-height:0;gap:40px;padding:40px 20px 8px}
-  [data-vista="sumate"] .sumate h1{font-size:clamp(76px,25vw,170px)}
   .sumate__isotipo{width:min(100%,460px);justify-self:center}
   .modos__cab{grid-template-columns:1fr}
   .modos{grid-template-columns:1fr 1fr}

@@ -2,7 +2,7 @@
    - los textos y tarjetas suben y aparecen al entrar en pantalla, una sola vez;
    - los bloques de color se abren hasta ocupar todo el ancho;
    - el propósito se enciende palabra por palabra;
-   - la foto de "¿Qué es CGIC?" se desplaza dentro de su marco. */
+   - las fotos de "¿Qué es CGIC?" se desplazan dentro de su marco. */
 (() => {
   "use strict";
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
@@ -12,8 +12,8 @@
 
   /* ---------- Aparecer ---------- */
   const APARECEN = [
-    ".seccion>:is(.etiqueta,.t2,.t3,.grande,.bajada,.link,.botones)", ".que-es>*>*", ".que-es>img", ".modos__cab>*", ".modos>*", ".existimos__cab>*",
-    ".etapa", ".grilla>*", ".lineas>div", ".docs>li", ".noticia", ".opp", ".aliados__cab>*", ".micelio",
+    ".seccion>:is(.etiqueta,.t2,.t3,.grande,.bajada,.link,.botones)", ".que-es>.pila>*", ".que-es img", ".resultados>*", ".modos__cab>*", ".modos>*", ".existimos__cab>*",
+    ".lineas>div", ".docs>li", ".noticia", ".opp", ".aliados__cab>*", ".micelio",
   ].join(",");
   const vistos = new WeakSet();
   const revelar = (el, orden = 0) => {
@@ -47,7 +47,7 @@
 
   /* ---------- Atados al scroll ---------- */
   const bloques = $$(".existimos__panel,.fondo-amarillo,[data-vista]:not([data-vista='inicio']) .fondo-piedra");
-  const foto = document.querySelector(".que-es>img");
+  const fotos = $$(".que-es img");
   bloques.forEach((b) => b.classList.add("crece"));
   let pedido = 0;
   const mover = () => {
@@ -65,8 +65,10 @@
       const t = tramo(r.top + r.height / 2, H * .82, H * .42) * (palabras.length + 2);
       palabras.forEach((p, i) => { p.style.opacity = .16 + .84 * tramo(t, i, i + 2); });
     }
-    r = foto.getBoundingClientRect();
-    if (cerca(r)) foto.style.objectPosition = `50% ${100 - 70 * tramo(r.top, H, -r.height)}%`;
+    fotos.forEach((foto) => {
+      r = foto.getBoundingClientRect();
+      if (cerca(r)) foto.style.objectPosition = `50% ${100 - 70 * tramo(r.top, H, -r.height)}%`;
+    });
   };
   const pedir = () => { if (!pedido) pedido = requestAnimationFrame(mover); };
   window.addEventListener("scroll", pedir, { passive: true });

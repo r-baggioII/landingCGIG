@@ -22,7 +22,7 @@
   };
 
   orbita.innerHTML = `<svg><ellipse pathLength="1" stroke-dasharray="1 1"/></svg>` +
-    PROYECTOS.map((p) => `<span style="--c:${p.color}"><img src="assets/emblemas/${p.id}.webp" alt="" width="96" height="96"></span>`).join("");
+    PROYECTOS.map((p) => `<span style="--c:${p.color}"><img src="assets/emblemas/${p.id}.webp?v=2" alt="" width="96" height="96"></span>`).join("");
   const linea = orbita.querySelector("ellipse"), circulos = [...orbita.querySelectorAll("span")];
 
   let W, H, D, rx, ry, piezas = [], viva = false;

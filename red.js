@@ -11,14 +11,13 @@
   if (!red) return;
   const $ = (s, el = red) => el.querySelector(s), $$ = (s, el = red) => [...el.querySelectorAll(s)];
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const lienzo = $("canvas"), ctx = lienzo.getContext("2d"), panel = $(".viaje"), volver = $(".red__volver"), reordenar = $(".red__reordenar"), pantalla = $(".red__pantalla");
+  const lienzo = $("canvas"), ctx = lienzo.getContext("2d"), panel = $(".viaje"), volver = $(".red__volver"), pantalla = $(".red__pantalla");
   const recorrido = document.querySelector("#recorrido"), pista = $(".pista", recorrido), cuenta = $(".slider__cuenta");
   const ROJO = COLOR.micelio, TOTAL = PROYECTOS.length, CENTRAL = 1.4;
 
   const mezcla = (a, b, t) => a + (b - a) * t;
   const tramo = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
   const suave = (t) => t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
-  const rebote = (t) => t >= 1 ? 1 : 1 + 2.4 * (t - 1) ** 3 + 1.4 * (t - 1) ** 2;
   const punto = (c) => `<span class="punto" style="--c:${c}"></span>`;
   const vuelta = (v) => ((v + TOTAL / 2) % TOTAL + TOTAL) % TOTAL - TOTAL / 2; // distancia más corta en un slider sin fin
 
@@ -26,7 +25,7 @@
   $("#red-nodos").innerHTML = PROYECTOS.map((p) => `
     <div class="nodo" data-id="${p.id}" style="--c:${p.color}">
       <button type="button" class="nodo__boton">
-        <span class="nodo__emblema"><img src="assets/emblemas/${p.id}.webp" alt="" width="96" height="96" draggable="false"></span>
+        <span class="nodo__emblema"><img src="assets/emblemas/${p.id}.webp?v=2" alt="" width="96" height="96" draggable="false"></span>
         <span class="nodo__texto"><span class="nodo__etapa">${p.etapa}</span><strong>${p.nombre}</strong><span class="nodo__que">${p.que}</span><span class="nodo__cta">Ver conexiones →</span></span>
       </button>
       <span class="nodo__pie" aria-hidden="true"><span class="nodo__nombre">${p.nombre}</span><span class="nodo__lazo"></span></span>
@@ -35,7 +34,7 @@
   const nodos = PROYECTOS.map((p, i) => {
     const el = $(`.nodo[data-id="${p.id}"]`);
     return { ...p, i, el, boton: $(".nodo__boton", el), emblema: $(".nodo__emblema", el), texto: $(".nodo__texto", el), pie: $(".nodo__pie", el), lazo: $(".nodo__lazo", el),
-      x: 0, y: 0, m: 1, s: 1, a: 0, g: 0, de: null, t0: 0, dura: 1, casa: null, prestado: null, resalte: 1, fase: i * 2.4 };
+      x: 0, y: 0, m: 1, s: 1, a: 0, g: 0, de: null, t0: 0, dura: 1, prestado: null, resalte: 1, fase: i * 2.4 };
   });
   const porId = Object.fromEntries(nodos.map((n) => [n.id, n]));
   const aristas = CONEXIONES.map(([a, b, corta, , principal], i) => ({
@@ -45,37 +44,38 @@
   const otro = (e, n) => e.a === n ? e.b : e.a;
 
   /* ---------- Escenario ---------- */
-  let W = 0, H = 0, D = 0, CW = 0, CH = 0, paso = 0, angosto = false, visible = false, reloj = 0, empezo = false;
-  let vista = "slider", centro = null, orbita = [], senalado = null, arrastre = null, desliza = null, recienMovido = false;
+  let W = 0, H = 0, D = 0, CW = 0, CH = 0, LOGO = 0, paso = 0, angosto = false, visible = false, reloj = 0, empezo = false;
+  let vista = "slider", centro = null, orbita = [], senalado = null, desliza = null, recienMovido = false;
   let pos = 0, meta = 0; // lugar del slider: el que se ve y el que se busca
   // Avance solo: PAUSA en cada proyecto y CAMBIO para pasar al siguiente. espera: milisegundos que lleva quieto
   const PAUSA = 2600, CAMBIO = 1300;
   let espera = -1200, cambio = null, pausado = quieto;
   const aguardar = (ms) => { espera = Math.min(espera, -ms); };   // después de tocar algo tarda un poco más en seguir
   const esporas = Array.from({ length: 80 }, () => ({ x: Math.random(), y: Math.random(), z: .25 + Math.random() * 1.1, f: Math.random() * 7 }));
-  const raton = { x: 0, y: 0, sx: 0, sy: 0 };
   const medir = () => {
     W = red.clientWidth; H = red.clientHeight;
     if (!W) return;
     angosto = W < 720;
     D = angosto ? Math.min(68, W * .18) : Math.max(74, Math.min(120, W * .092, H * .14));
-    CW = angosto ? Math.min(260, W * .7) : Math.max(232, Math.min(340, W * .25, H * .46));
-    CH = Math.min(CW * 1.56, H - 150);
+    CW = angosto ? Math.min(300, W * .82) : Math.max(280, Math.min(380, W * .27, H * .6));
+    CH = Math.min(CW * (angosto ? 1.9 : 1.64), H - 128);
     paso = CW * 1.02 + (angosto ? 4 : 14);
     const dpr = Math.min(2, devicePixelRatio || 1);
     lienzo.width = W * dpr; lienzo.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     red.style.setProperty("--d", D + "px"); red.style.setProperty("--cw", CW + "px"); red.style.setProperty("--ch", CH + "px");
+    // El logo ocupa lo que deja libre el texto más largo, para que nunca lo pise
+    const texto = Math.max(...nodos.map((n) => n.texto.offsetHeight - n.texto.firstElementChild.offsetTop));
+    LOGO = Math.max(60, Math.min(CW * .6, (CH - texto - 28) / .9));
     pedir();
   };
-  const dentro = (x, y) => { const l = angosto ? 56 : 92; return { x: Math.min(W - l, Math.max(l, x)), y: Math.min(H - D / 2 - 70, Math.max(D * .7, y)) }; };
 
   /* ---------- Dónde va cada proyecto en cada paso ---------- */
   const casaDe = (n) => {
-    if (n.casa) return { x: n.casa.x * W, y: n.casa.y * H };
-    const arriba = D / 2 + (angosto ? 16 : 26), abajo = H - D / 2 - (angosto ? 122 : 88), cy = (arriba + abajo) / 2;
+    const arriba = D / 2 + (angosto ? 16 : 26), abajo = H - D / 2 - (angosto ? 122 : 108), cy = (arriba + abajo) / 2;
     if (n === centro) return { x: W / 2, y: cy - (angosto ? 14 : 8) };
-    const ang = -Math.PI / 2 + orbita.indexOf(n) / orbita.length * Math.PI * 2, c = Math.cos(ang);
+    // Con cuatro en pantalla angosta van en diagonal: a los costados taparían el nombre del centro
+    const ang = -Math.PI / 2 + (angosto && orbita.length === 4 ? Math.PI / 4 : 0) + orbita.indexOf(n) / orbita.length * Math.PI * 2, c = Math.cos(ang);
     return { x: W / 2 + Math.sign(c) * Math.abs(c) ** (angosto ? .5 : .8) * (angosto ? W / 2 - 64 : Math.min(W * .38, W / 2 - 104, 560)), y: cy + Math.sin(ang) * (abajo - arriba) / 2 };
   };
   const objetivo = (n) => {
@@ -85,9 +85,7 @@
       return { x: W / 2 + o * paso, y: H / 2 - 30 + Math.min(9, o * o) * 7, m: 1, s: .88 + .12 * (1 - Math.min(1, lejos)), a: 1 - tramo(lejos, 3.1, 3.7), g: o * 1.5 };
     }
     if (n !== centro && !orbita.includes(n)) return { x: n.de.x, y: n.de.y + H * .22, m: n.de.m, s: n.de.s * .8, a: 0, g: n.de.g };
-    const c = casaDe(n), r = { x: c.x, y: c.y, m: 0, s: n === centro ? CENTRAL : 1, a: 1, g: 0 };
-    if (arrastre?.movio && arrastre.n === centro && n !== centro) { const h = casaDe(centro); r.x += (centro.x - h.x) * .2; r.y += (centro.y - h.y) * .2; }
-    return r;
+    return { ...casaDe(n), m: 0, s: n === centro ? CENTRAL : 1, a: 1, g: 0 };
   };
   // Cada cambio de paso parte de donde está cada uno y llega, escalonado, a su nuevo lugar
   const partir = (n, demora = 0, dura = 900, curva = suave) => { n.de = { x: n.x, y: n.y, m: n.m, s: n.s, a: n.a, g: n.g }; n.t0 = reloj + (quieto ? 0 : demora); n.dura = quieto ? 1 : dura; n.curva = curva; };
@@ -108,9 +106,6 @@
     cam.z = Math.exp(mezcla(Math.log(a.z), Math.log(b.z), e) * (1 - salto));
     cam.x = mezcla(a.lugar.x, b.lugar.x, e) - mezcla(a.foco.x, b.foco.x, e) * cam.z;
     cam.y = mezcla(a.lugar.y, b.lugar.y, e) - mezcla(a.foco.y, b.foco.y, e) * cam.z;
-    const paseo = quieto || vista !== "grafo" || cam.t < 1 ? 0 : 1;
-    raton.sx += (raton.x * paseo - raton.sx) * .06; raton.sy += (raton.y * paseo - raton.sy) * .06;
-    cam.x -= raton.sx * 10; cam.y -= raton.sy * 10;
   };
   const enPantalla = (x, y) => ({ x: x * cam.z + cam.x, y: y * cam.z + cam.y });
 
@@ -130,14 +125,10 @@
       if (cambio.t === 1) cambio = null;
     } else if (!desliza?.movio) pos = quieto ? meta : pos + (meta - pos) * (1 - .87 ** seg);
     nodos.forEach((n) => {
-      if (arrastre?.n === n && arrastre.movio) { n.x += (arrastre.x - n.x) * .4; n.y += (arrastre.y - n.y) * .4; return; }
       const o = objetivo(n), k = tramo(reloj, n.t0, n.t0 + n.dura), e = n.curva(k);
       for (const c of ["x", "y", "s", "g"]) n[c] = mezcla(n.de[c], o[c], e);
       n.m = mezcla(n.de.m, o.m, suave(tramo(k, 0, .75)));
       n.a = mezcla(n.de.a, o.a, tramo(k, 0, o.a ? .5 : .7));
-      if (quieto || !o.a) return;
-      const flote = e * (1 - n.m);
-      n.x += Math.sin(reloj / 2100 + n.fase) * 5 * flote; n.y += Math.cos(reloj / 1700 + n.fase * 1.7) * 5 * flote;
     });
     aristas.forEach((e) => { e.crece = e.activa ? (quieto ? 1 : Math.max(e.crece, suave(tramo(reloj, e.t0, e.t0 + 650)))) : e.alfa < .02 ? 0 : e.crece; });
   };
@@ -197,17 +188,17 @@
 
     // Proyectos
     nodos.forEach((n) => {
-      const p = enPantalla(n.x, n.y), encima = n === senalado && !arrastre?.movio || arrastre?.n === n && arrastre.movio;
+      const p = enPantalla(n.x, n.y), encima = n === senalado;
       const buscado = encima ? (n.m > .5 ? 1.035 : 1.1) : 1;
       n.resalte = quieto ? buscado : n.resalte + (buscado - n.resalte) * .16;
       const w = mezcla(D * .96, CW, n.m), h = mezcla(D * .96, CH, n.m), a = n.a * (n === foco ? 1 : Math.max(0, 1 - tapa * 2.5));
-      const chico = CW * .56 / D, texto = tramo(n.m, .7, 1);
+      const chico = LOGO / D, texto = tramo(n.m, .7, 1);
       n.el.style.transform = `translate(${p.x.toFixed(2)}px,${(p.y - (n.resalte - 1) * 260 * n.m).toFixed(2)}px) rotate(${n.g.toFixed(3)}deg) scale(${(cam.z * n.s * n.resalte).toFixed(4)})`;
       n.el.style.opacity = a.toFixed(3);
       n.el.style.visibility = a < .01 ? "hidden" : "";
       n.el.style.zIndex = n === foco || n === cam.hacia ? 30 : encima ? 25 : n === centro ? 20 : 10 - Math.round(Math.abs(vuelta(n.i - pos)));
       n.boton.style.cssText = `width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;border-radius:${mezcla(D / 2, 28, n.m).toFixed(1)}px`;
-      n.emblema.style.transform = `translate(-50%,-50%) translateY(${(-(CH / 2 - 20 - CW * .28) * n.m).toFixed(1)}px) scale(${mezcla(1, chico, n.m).toFixed(4)})`;
+      n.emblema.style.transform = `translate(-50%,-50%) translateY(${(-(CH / 2 - 14 - LOGO * .47) * n.m).toFixed(1)}px) scale(${mezcla(1, chico, n.m).toFixed(4)})`;
       n.texto.style.opacity = texto.toFixed(3);
       n.pie.style.opacity = (tramo(n.m, .25, 0) * Math.max(0, 1 - Math.abs(cam.z - 1) * 1.6 - tapa * 2.5)).toFixed(3);
       const e = vista === "slider" ? null : n === centro ? orbita.length && aristas.find((q) => q.activa) : aristas.find((q) => q.activa && (q.a === n || q.b === n));
@@ -243,7 +234,6 @@
     volver.inert = vista === "slider";
     $(".slider").inert = vista !== "slider";
     cuenta.textContent = `${((Math.round(meta) % TOTAL) + TOTAL) % TOTAL + 1} / ${TOTAL}`;
-    reordenar.hidden = vista !== "grafo" || !nodos.some((n) => n.casa);
     nodos.forEach((n) => {
       const enGrafo = vista === "grafo" && (n === centro || orbita.includes(n));
       n.el.inert = !(vista === "slider" || enGrafo);
@@ -262,7 +252,6 @@
     if (cam.t < 1) return;
     vista = "slider"; senalar(null);
     aristas.forEach((e) => { e.activa = false; });
-    nodos.forEach((n) => { n.casa = null; });
     nodos.forEach((n) => partir(n, n === centro ? 0 : 80 + Math.abs(vuelta(n.i - pos)) * 60, 950));
     centro = null; orbita = []; aguardar(1500);
     actualizar();
@@ -312,7 +301,7 @@
   /* ---------- Paso 2: el elegido en el centro y sus conexiones alrededor ---------- */
   const formar = (n) => {
     centro = n; orbita = deNodo(n).map((e) => otro(e, n));
-    nodos.forEach((m) => { m.casa = null; m.prestado = null; });
+    nodos.forEach((m) => { m.prestado = null; });
     aristas.forEach((e) => {
       const seguia = e.activa;
       e.activa = e.a === n || e.b === n;
@@ -343,65 +332,28 @@
     if (r.top < tope || r.bottom > innerHeight) window.scrollTo({ top: scrollY + r.top - tope - Math.max(0, (innerHeight - tope - r.height) / 2), behavior: quieto ? "auto" : "smooth" });
   };
 
-  /* ---------- Señalar, arrastrar, elegir ---------- */
-  const enEscenario = (ev) => { const r = red.getBoundingClientRect(); return { x: (ev.clientX - r.left - cam.x) / cam.z, y: (ev.clientY - r.top - cam.y) / cam.z }; };
-  const ubicar = (n, x, y) => {
-    let d = dentro(x, y);
-    // Nadie queda encimado: si cae sobre otro proyecto, se corre al costado
-    for (let i = 0; i < 6; i++) [centro, ...orbita].filter((m) => m !== n).forEach((m) => {
-      const c = casaDe(m), dx = d.x - c.x || 1, dy = d.y - c.y, l = Math.hypot(dx, dy), falta = D * 1.7 - l;
-      if (falta > 0) d = dentro(d.x + dx / l * falta, d.y + dy / l * falta);
-    });
-    n.casa = { x: d.x / W, y: d.y / H };
-    [centro, ...orbita].forEach((m) => partir(m, 0, 600, rebote));
-    actualizar();
-  };
+  /* ---------- Señalar, elegir ---------- */
   nodos.forEach((n) => {
-    n.el.addEventListener("pointerleave", () => { if (!arrastre) senalar(null); });
+    n.el.addEventListener("pointerleave", () => senalar(null));
     n.el.addEventListener("focusin", (ev) => { if (!ev.target.matches(":focus-visible")) return; senalar(n); if (vista === "slider") irAProyecto(n); });
-    n.el.addEventListener("focusout", () => { if (!arrastre) senalar(null); });
+    n.el.addEventListener("focusout", () => senalar(null));
     n.el.addEventListener("click", () => {
       if (recienMovido || cam.t < 1) return;
       if (vista === "grafo" && n === centro) entrar(n);
       else if (vista !== "ficha") verGrafo(n);
     });
-    n.boton.addEventListener("pointerdown", (ev) => {
-      if (ev.button || vista !== "grafo" || cam.t < 1) return;
-      const p = enEscenario(ev);
-      arrastre = { n, ix: ev.clientX, iy: ev.clientY, dx: n.x - p.x, dy: n.y - p.y, x: n.x, y: n.y, movio: false };
-      n.boton.setPointerCapture(ev.pointerId);
-    });
-    n.boton.addEventListener("pointermove", (ev) => {
-      if (arrastre?.n !== n || !arrastre.movio && Math.hypot(ev.clientX - arrastre.ix, ev.clientY - arrastre.iy) < 7) return;
-      arrastre.movio = true; red.classList.add("arrastrando");
-      const p = enEscenario(ev), d = dentro(p.x + arrastre.dx, p.y + arrastre.dy);
-      arrastre.x = d.x; arrastre.y = d.y;
-    });
-    const soltar = () => {
-      if (arrastre?.n !== n) return;
-      const { movio, x, y } = arrastre;
-      arrastre = null; red.classList.remove("arrastrando");
-      if (movio) { avisarMovido(); ubicar(n, x, y); senalar(null); }
-    };
-    n.boton.addEventListener("pointerup", soltar);
-    n.boton.addEventListener("pointercancel", soltar);
-    // Con teclado: en el slider las flechas pasan de proyecto; en el grafo mueven el nodo
+    // Con teclado: en el slider las flechas pasan de proyecto
     n.boton.addEventListener("keydown", (ev) => {
-      const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[ev.key];
-      if (!d) return;
-      if (vista === "slider") { if (!d[0]) return; ev.preventDefault(); nodos[(n.i + d[0] + TOTAL) % TOTAL].boton.focus({ preventScroll: true }); }
-      else if (vista === "grafo") { ev.preventDefault(); const c = casaDe(n); ubicar(n, c.x + d[0] * 24, c.y + d[1] * 24); }
+      const d = { ArrowLeft: -1, ArrowRight: 1 }[ev.key];
+      if (!d || vista !== "slider") return;
+      ev.preventDefault(); nodos[(n.i + d + TOTAL) % TOTAL].boton.focus({ preventScroll: true });
     });
   });
   red.addEventListener("pointermove", (ev) => {
     if (ev.pointerType !== "mouse") return;
     const id = ev.target.closest?.(".nodo")?.dataset.id;
-    if (id && !arrastre && !desliza?.movio && vista !== "ficha") { senalar(porId[id]); aguardar(1000); }   // da tiempo a leer y elegir
-    const r = red.getBoundingClientRect();
-    raton.x = (ev.clientX - r.left) / r.width * 2 - 1; raton.y = (ev.clientY - r.top) / r.height * 2 - 1;
+    if (id && !desliza?.movio && vista !== "ficha") { senalar(porId[id]); aguardar(1000); }   // da tiempo a leer y elegir
   });
-  red.addEventListener("pointerleave", () => { raton.x = raton.y = 0; });
-  reordenar.addEventListener("click", () => { nodos.forEach((n) => { n.casa = null; }); [centro, ...orbita].forEach((n) => partir(n, 0, 700)); actualizar(); });
 
   /* ---------- Paso 3: la ficha ---------- */
   const iniciales = (n) => n.split(" ").slice(0, 2).map((w) => w[0]).join("").toUpperCase();
@@ -409,7 +361,7 @@
     Alcance: (n) => `<p>${n.alcance}</p>`,
     Conexiones: (n) => `<ul class="viaje__lazos">${deNodo(n).map((e) => {
       const o = otro(e, n);
-      return `<li><button type="button" data-ir="${o.id}"><img src="assets/emblemas/${o.id}.webp" alt="" width="52" height="52"><span><strong>${o.nombre}</strong><span>${e.corta}</span></span></button></li>`;
+      return `<li><button type="button" data-ir="${o.id}"><img src="assets/emblemas/${o.id}.webp?v=2" alt="" width="52" height="52" style="--c:${o.color}"><span><strong>${o.nombre}</strong><span>${e.corta}</span></span></button></li>`;
     }).join("")}</ul>`,
     Organizaciones: (n) => `<ul class="guiones">${n.orgs.map((o) => `<li>${o}</li>`).join("")}</ul>`,
     Equipo: (n) => EQUIPO[n.id] ? `<ul class="viaje__equipo">${EQUIPO[n.id].map((q) => `
@@ -440,7 +392,7 @@
   };
   const viajar = (hacia, dura) => {
     cam.desde = vista === "ficha" ? centro : null; cam.hacia = hacia; cam.t = 0; cam.dura = dura;
-    senalar(null); raton.x = raton.y = 0;
+    senalar(null);
     panel.classList.remove("abierto");
     pedir();
   };
@@ -495,9 +447,9 @@
      #proyectos abre el slider; #proyectos/slug entra directo a la ficha de ese proyecto (así llega "Ver proyecto" desde Quiénes somos). */
   const reiniciar = () => {
     if (vista === "slider") return;
-    vista = "slider"; centro = cam.desde = cam.hacia = cam.luego = arrastre = null; orbita = []; cam.t = 1;
+    vista = "slider"; centro = cam.desde = cam.hacia = cam.luego = null; orbita = []; cam.t = 1;
     aristas.forEach((e) => { e.activa = false; e.alfa = e.crece = 0; });
-    nodos.forEach((n) => { n.casa = n.prestado = null; });
+    nodos.forEach((n) => { n.prestado = null; });
     panel.classList.remove("abierto"); senalar(null); asentar(); actualizar();
   };
   const abrirRuta = () => {
